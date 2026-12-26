@@ -1,0 +1,15 @@
+{
+  "asset_id": "aud_ck1_106",
+  "text": "I have had a sore throat since yesterday.",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 3.1,
+  "sha256": "cc346a59cdade93eb4ab44a45f8271f21e3faf2018ff40fcf0a229a34b41e3a4",
+  "chunk_ref": "ck1_106",
+  "domain": "health"
+}

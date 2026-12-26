@@ -1,0 +1,15 @@
+{
+  "asset_id": "aud_ck1_076",
+  "text": "Spaced repetition helped me retain the phrases longer.",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 4.25,
+  "sha256": "0ee137e98ed19c89e238cdc774d9c2aa5d487bca662b9a2b8c1cd1c8a242292e",
+  "chunk_ref": "ck1_076",
+  "domain": "study"
+}

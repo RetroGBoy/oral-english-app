@@ -1,0 +1,15 @@
+{
+  "asset_id": "aud_ck1_107",
+  "text": "Do I need to take any medicine?",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 2.625,
+  "sha256": "0248bd36c88f8aa725285cd1135071551a22b1707d83c38b22a4b2efd799ad46",
+  "chunk_ref": "ck1_107",
+  "domain": "health"
+}

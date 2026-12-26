@@ -1,0 +1,15 @@
+{
+  "asset_id": "aud_ck1_036",
+  "text": "I have been meaning to tidy up the balcony.",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 3.2,
+  "sha256": "87a615e98a45e2544916504ee73099270f5d9ebbb692fce141648cd6a14074d9",
+  "chunk_ref": "ck1_036",
+  "domain": "daily"
+}

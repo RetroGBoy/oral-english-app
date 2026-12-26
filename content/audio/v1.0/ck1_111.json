@@ -1,0 +1,15 @@
+{
+  "asset_id": "aud_ck1_111",
+  "text": "I have been working out three times a week.",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 3.125,
+  "sha256": "646b5bf19a986fed70a435904c37e7e1cc95ed25f4f98c281cbe78c528a6d4cd",
+  "chunk_ref": "ck1_111",
+  "domain": "health"
+}

@@ -5,9 +5,9 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import com.oralenglish.app.ui.AppShell
+import com.oralenglish.app.ui.OralEnglishTheme
 
 class MainActivity : ComponentActivity() {
     private val requestMic = registerForActivityResult(
@@ -19,7 +19,7 @@ class MainActivity : ComponentActivity() {
         val app = application as OralEnglishApp
         app.audioCapture.requestPermission = { requestMic.launch(Manifest.permission.RECORD_AUDIO) }
         setContent {
-            MaterialTheme {
+            OralEnglishTheme {
                 Surface { AppShell(app) }
             }
         }

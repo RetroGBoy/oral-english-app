@@ -1,0 +1,15 @@
+{
+  "asset_id": "aud_ck1_099",
+  "text": "That came across as a bit abrupt in the message.",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 3.7,
+  "sha256": "33f425b2f938ffe92955b725b8120461649656c75af696987faf35f5d6bf00e7",
+  "chunk_ref": "ck1_099",
+  "domain": "social"
+}

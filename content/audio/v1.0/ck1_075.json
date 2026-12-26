@@ -1,0 +1,15 @@
+{
+  "asset_id": "aud_ck1_075",
+  "text": "I often record myself and listen back.",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 3.425,
+  "sha256": "1f734cf0280486765606582cff931a8f1c866ee4e6e8250e02450df560fdd989",
+  "chunk_ref": "ck1_075",
+  "domain": "study"
+}

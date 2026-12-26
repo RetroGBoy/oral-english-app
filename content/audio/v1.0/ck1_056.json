@@ -1,0 +1,15 @@
+{
+  "asset_id": "aud_ck1_056",
+  "text": "We need to align on the scope before the kickoff.",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 3.5,
+  "sha256": "841291037ec1d039821dc2df0a46310982d678deac9fea39aef29a55ef93a8c4",
+  "chunk_ref": "ck1_056",
+  "domain": "work"
+}

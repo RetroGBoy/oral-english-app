@@ -1,0 +1,16 @@
+{
+  "asset_id": "aud_mp1_019_b",
+  "text": "tree",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 1.05,
+  "sha256": "7b001cde0ac047d249c8cec46e0b8f8b03e089b84c551efd237787f520de464f",
+  "pair_id": "mp1_019",
+  "side": "b",
+  "focus": "/θ/ vs /tr/"
+}

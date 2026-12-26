@@ -1,0 +1,16 @@
+{
+  "asset_id": "aud_mp1_005_b",
+  "text": "pool",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 0.975,
+  "sha256": "193d10a86dd4815856fe01ca1766037b3dd99a555ccd334355934e4cf35412ac",
+  "pair_id": "mp1_005",
+  "side": "b",
+  "focus": "/ʊ/ vs /uː/"
+}

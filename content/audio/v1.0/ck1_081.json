@@ -1,0 +1,15 @@
+{
+  "asset_id": "aud_ck1_081",
+  "text": "Nice to meet you.",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 2.075,
+  "sha256": "6a8b74398923fb2b3c7f9ce171f0b9432bfc6a7d0b91c94636b8040beac5c2ea",
+  "chunk_ref": "ck1_081",
+  "domain": "social"
+}

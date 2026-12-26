@@ -1,0 +1,15 @@
+{
+  "asset_id": "aud_ck1_064",
+  "text": "How do you spell it?",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 2.025,
+  "sha256": "9f7110b0180361dbd126e7e79b1b27aa68ec40cd6de5d2f6952f4811ac85f031",
+  "chunk_ref": "ck1_064",
+  "domain": "study"
+}

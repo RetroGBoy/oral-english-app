@@ -1,0 +1,15 @@
+{
+  "asset_id": "aud_ck1_103",
+  "text": "I have a headache.",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 1.925,
+  "sha256": "ab31c59b339cf9bad06d7e237f8690490369dbfac2b5f1258986567b271ae41b",
+  "chunk_ref": "ck1_103",
+  "domain": "health"
+}

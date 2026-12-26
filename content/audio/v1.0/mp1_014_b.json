@@ -1,0 +1,16 @@
+{
+  "asset_id": "aud_mp1_014_b",
+  "text": "lice",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 1.025,
+  "sha256": "031c5bbf16377337add5ccbe4f4f6b4371224ba32460ac411ecdd7ac7a3bf3f8",
+  "pair_id": "mp1_014",
+  "side": "b",
+  "focus": "/r/ vs /l/"
+}

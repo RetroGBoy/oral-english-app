@@ -1,0 +1,15 @@
+{
+  "asset_id": "aud_ck1_118",
+  "text": "I should avoid staying up late during recovery.",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 3.425,
+  "sha256": "4dbe14eb38e0e1176ebf27d99efde648390d2008cab4f1437c09f02a6c7b5d09",
+  "chunk_ref": "ck1_118",
+  "domain": "health"
+}

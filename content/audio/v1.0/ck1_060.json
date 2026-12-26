@@ -1,0 +1,15 @@
+{
+  "asset_id": "aud_ck1_060",
+  "text": "Her proposal addresses the root cause rather than the symptom.",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 4.5,
+  "sha256": "76fd55f7d5ee139e6e7bd6e0a84acc5f66d9804b982025ede13d1986ccc90fc2",
+  "chunk_ref": "ck1_060",
+  "domain": "work"
+}

@@ -1,0 +1,15 @@
+{
+  "asset_id": "aud_ck1_007",
+  "text": "My luggage did not arrive.",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 2.775,
+  "sha256": "2cd60e120a1c494f4d7adc313ff4559ea2443f1f22b18fd8c5ed5d1f0d7ddb0f",
+  "chunk_ref": "ck1_007",
+  "domain": "travel"
+}

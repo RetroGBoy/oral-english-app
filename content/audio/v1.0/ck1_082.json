@@ -1,0 +1,15 @@
+{
+  "asset_id": "aud_ck1_082",
+  "text": "Where are you from?",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 2.05,
+  "sha256": "77da533a3e5611cd75e8caefef8ba3c9238d22f25506928c86bcd82d0ca91954",
+  "chunk_ref": "ck1_082",
+  "domain": "social"
+}

@@ -1,0 +1,16 @@
+{
+  "asset_id": "aud_mp1_017_a",
+  "text": "think",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 1.025,
+  "sha256": "5dee95bd3a8ccb11f09ac68a0ba78be855ea2085e76b0f5f1ba699548755c8f3",
+  "pair_id": "mp1_017",
+  "side": "a",
+  "focus": "/θ/ vs /s/"
+}

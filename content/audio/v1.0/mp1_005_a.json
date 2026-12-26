@@ -1,0 +1,16 @@
+{
+  "asset_id": "aud_mp1_005_a",
+  "text": "pull",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 0.875,
+  "sha256": "85558285be50a9720477003031d21b43b6277712c6aa8d207440a18b9af70256",
+  "pair_id": "mp1_005",
+  "side": "a",
+  "focus": "/ʊ/ vs /uː/"
+}

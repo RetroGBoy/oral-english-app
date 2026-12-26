@@ -1,0 +1,16 @@
+{
+  "asset_id": "aud_mp1_014_a",
+  "text": "rice",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 1.075,
+  "sha256": "04af20161f07717f5764e3e6943bd96514398f1dbf0218e3f3996b1ed19d76c1",
+  "pair_id": "mp1_014",
+  "side": "a",
+  "focus": "/r/ vs /l/"
+}

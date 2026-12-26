@@ -1,0 +1,15 @@
+{
+  "asset_id": "aud_ck1_029",
+  "text": "Could you take a message for me?",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 2.625,
+  "sha256": "e8c004bd10890d53ba637f73750f65e8f76198506da9d15851f04249dd44bfc6",
+  "chunk_ref": "ck1_029",
+  "domain": "daily"
+}

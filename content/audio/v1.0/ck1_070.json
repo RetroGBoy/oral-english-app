@@ -1,0 +1,15 @@
+{
+  "asset_id": "aud_ck1_070",
+  "text": "I need more practice with listening.",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 2.975,
+  "sha256": "6525ab7b683b87f66e933083abdf855e6e66a48bface4e72ecb0616a7c886306",
+  "chunk_ref": "ck1_070",
+  "domain": "study"
+}

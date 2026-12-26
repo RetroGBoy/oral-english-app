@@ -1,0 +1,15 @@
+{
+  "asset_id": "aud_ck1_114",
+  "text": "It feels better when I stretch slowly.",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 3.1,
+  "sha256": "aa511adf75f48633a2d0ac6082db8dc473cd98971e7fd2ef4b8385ada633241a",
+  "chunk_ref": "ck1_114",
+  "domain": "health"
+}

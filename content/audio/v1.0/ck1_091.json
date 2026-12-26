@@ -1,0 +1,15 @@
+{
+  "asset_id": "aud_ck1_091",
+  "text": "We hit it off right away.",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 2.45,
+  "sha256": "5efc101302df76a3fab117c85b932f452e09acd4db3c1be58c882fbf7f3d2836",
+  "chunk_ref": "ck1_091",
+  "domain": "social"
+}

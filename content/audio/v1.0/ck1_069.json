@@ -1,0 +1,15 @@
+{
+  "asset_id": "aud_ck1_069",
+  "text": "What does this expression mean?",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 2.65,
+  "sha256": "fb988ce2869a627fd0a72e2b911b268d4c444c3393dad9152969e240fa11c3f8",
+  "chunk_ref": "ck1_069",
+  "domain": "study"
+}

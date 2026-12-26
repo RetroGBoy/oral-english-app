@@ -1,0 +1,15 @@
+{
+  "asset_id": "aud_ck1_052",
+  "text": "The deadline was pushed back by two days.",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 3.325,
+  "sha256": "163b1aaefa1e6a54fd52b7d7e4e04dc62f4465917ccc5bf2a08fe768bbd2abc5",
+  "chunk_ref": "ck1_052",
+  "domain": "work"
+}

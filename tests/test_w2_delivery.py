@@ -90,7 +90,18 @@ def test_apk_contains_w2_functional_assets():
             "assets/core/data_contract.json",
             "assets/content/manifest/asset_manifest.v0.2.json",
             "assets/content/lexicon/chunk_seed_v0.2.json",
-            "assets/content/audio/v0.2/ck_001.wav",
-            "assets/content/audio/v0.2/ck_024.wav",
+            # Every immutable content version bundles its own audio dir and audio manifest.
+            "assets/content/audio/0.1/audio_manifest.json",
+            "assets/content/audio/0.1/ck_001.wav",
+            "assets/content/audio/0.2/audio_manifest.json",
+            "assets/content/audio/0.2/ck_001.wav",
+            "assets/content/audio/0.2/ck_024.wav",
+            "assets/content/manifest/asset_manifest.v1.0.json",
+            "assets/content/lexicon/chunk_seed_v1.0.json",
+            "assets/content/audio/1.0/audio_manifest.json",
+            "assets/content/audio/1.0/ck1_001.wav",
         ]:
             assert must in names, must
+        # Guard against the duplicate-nesting regression: version dirs must not contain each other.
+        assert not any(n.startswith("assets/content/audio/0.1/v") for n in names)
+        assert not any(n.startswith("assets/content/audio/core/") for n in names)

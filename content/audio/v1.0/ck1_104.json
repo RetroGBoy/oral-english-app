@@ -1,0 +1,15 @@
+{
+  "asset_id": "aud_ck1_104",
+  "text": "Drink plenty of water.",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 2.425,
+  "sha256": "a8dd855d2e0819127105ca8ba0e1937d017d8c0425935b4592bcfa1830cc8eb1",
+  "chunk_ref": "ck1_104",
+  "domain": "health"
+}

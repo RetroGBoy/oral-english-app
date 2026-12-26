@@ -1,0 +1,15 @@
+{
+  "asset_id": "aud_ck1_105",
+  "text": "I need to rest for a while.",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 2.5,
+  "sha256": "9bff80bee84b1e30573da6763485a5b0c868b67450c36688597bf3c7081aa193",
+  "chunk_ref": "ck1_105",
+  "domain": "health"
+}

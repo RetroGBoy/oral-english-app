@@ -1,0 +1,15 @@
+{
+  "asset_id": "aud_ck1_090",
+  "text": "Congratulations on your new job!",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 3.125,
+  "sha256": "8a8cbc8e32bfae4ef9bf6c01dad27f10da4e3315801b8b6866293475108ca05e",
+  "chunk_ref": "ck1_090",
+  "domain": "social"
+}

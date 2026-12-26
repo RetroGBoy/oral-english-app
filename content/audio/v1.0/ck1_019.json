@@ -1,0 +1,15 @@
+{
+  "asset_id": "aud_ck1_019",
+  "text": "Is it possible to upgrade to business class using miles?",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 4.15,
+  "sha256": "36eaf52ad0017f24b559be2f1eb742e90becd80788c0a67929b6f60aa4053fa1",
+  "chunk_ref": "ck1_019",
+  "domain": "travel"
+}

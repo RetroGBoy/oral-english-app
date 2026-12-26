@@ -18,10 +18,12 @@ data class SceneItem(
 )
 data class PromptItem(
     val id: String, val taskType: String, val enInstruction: String,
-    val prepSeconds: Int, val targetTurns: Int
+    val prepSeconds: Int, val targetTurns: Int,
+    val cefrRef: String = "", val domain: String = "", val sceneRef: String = ""
 )
 data class PairItem(
-    val id: String, val a: String, val b: String, val focus: String, val cefrRef: String
+    val id: String, val a: String, val b: String, val focus: String, val cefrRef: String,
+    val audioA: String? = null, val audioB: String? = null
 )
 data class AudioMeta(
     val assetId: String, val text: String, val modelId: String,
@@ -42,10 +44,10 @@ class ContentIntegrityException(val code: String = "E-2001") : Exception(code)
  * Reads DB-K assets from the APK with SHA-256 verification.
  * Default zh_tap_only is exposed only via explicit call; UI decides when to render it (REQ-01).
  */
-class ContentRepository(private val context: Context, val version: String = "0.2") {
+class ContentRepository(private val context: Context, val version: String = "1.0") {
     private val contentRoot = "content"
 
-    fun load(): ContentPack {
+    fun load(version: String = this.version): ContentPack {
         val manifestPath = "$contentRoot/manifest/asset_manifest.v$version.json"
         val manifest = readJson(manifestPath)
         val sources = manifest.getJSONArray("sources")
@@ -84,24 +86,35 @@ class ContentRepository(private val context: Context, val version: String = "0.2
                     ))
                     path.contains("/prompts/") -> prompts.add(PromptItem(
                         o.getString("id"), o.getString("task_type"), o.getString("en_instruction"),
-                        o.optInt("prep_seconds", 10), o.optInt("target_turns", 2)
+                        o.optInt("prep_seconds", 10), o.optInt("target_turns", 2),
+                        o.optString("cefr_ref", ""), o.optString("domain", ""), o.optString("scene_ref", "")
                     ))
                     path.contains("/minimal_pairs/") -> pairs.add(PairItem(
                         o.getString("id"), o.getString("a"), o.getString("b"),
-                        o.getString("focus"), o.getString("cefr_ref")
+                        o.getString("focus"), o.optString("cefr_ref", "A1"),
+                        o.optString("audio_a", "").ifEmpty { null },
+                        o.optString("audio_b", "").ifEmpty { null }
                     ))
                 }
             }
         }
-        val audioDir = manifest.getJSONObject("audio_synthesis").optString("audio_dir", "content/audio/v$version")
+        // The manifest's audio_dir describes the repository layout; inside the APK every version is
+        // bundled immutably under content/audio/<version> (see syncContentAssets in build.gradle.kts).
+        val audioDir = "content/audio/$version"
         val audioManifest = readJson("$audioDir/audio_manifest.json")
         val audio = mutableMapOf<String, AudioMeta>()
+        var skipCount = 0
         val assets = audioManifest.getJSONArray("assets")
         for (i in 0 until assets.length()) {
             val a = assets.getJSONObject(i)
             val wavName = a.getString("asset_id").removePrefix("aud_") + ".wav"
             val wavPath = "$audioDir/$wavName"
-            val bytes = readAssetBytes(wavPath)
+            // A missing file degrades to "no demo audio" for that item; a hash mismatch is a hard failure.
+            val bytes = readAssetBytesOrNull(wavPath)
+            if (bytes == null) {
+                skipCount++
+                continue
+            }
             if (sha256(bytes) != a.getString("sha256")) throw ContentIntegrityException("E-2001")
             audio[a.getString("asset_id")] = AudioMeta(
                 assetId = a.getString("asset_id"),
@@ -112,7 +125,14 @@ class ContentRepository(private val context: Context, val version: String = "0.2
                 wavPath = wavPath
             )
         }
+        check(audio.isNotEmpty() || assets.length() == 0) { "E-2003: no bundled audio resolved for content $version" }
         return ContentPack(version, chunks, scenes, prompts, pairs, audio)
+    }
+
+    private fun readAssetBytesOrNull(path: String): ByteArray? = try {
+        context.assets.open(path).use { it.readBytes() }
+    } catch (e: java.io.FileNotFoundException) {
+        null
     }
 
     /** Reference samples stay in memory for on-device comparison; never persisted or uploaded. */

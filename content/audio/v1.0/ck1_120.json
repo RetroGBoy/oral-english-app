@@ -1,0 +1,15 @@
+{
+  "asset_id": "aud_ck1_120",
+  "text": "I cut back on caffeine and noticed a calmer sleep.",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 3.9,
+  "sha256": "1d94d849cd00879173f36952a0dc75d64f2891d42eae0cef8ba640dfa8e889d7",
+  "chunk_ref": "ck1_120",
+  "domain": "health"
+}

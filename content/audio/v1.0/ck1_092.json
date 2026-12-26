@@ -1,0 +1,15 @@
+{
+  "asset_id": "aud_ck1_092",
+  "text": "I am afraid I have another commitment that evening.",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 3.9,
+  "sha256": "7c1ae6b5baa510568bc198000e0731fe46a3bed103c1fb6d03bf8653ca1a4ea2",
+  "chunk_ref": "ck1_092",
+  "domain": "social"
+}

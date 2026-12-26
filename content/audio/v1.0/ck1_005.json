@@ -1,0 +1,15 @@
+{
+  "asset_id": "aud_ck1_005",
+  "text": "How much is a single fare?",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 2.675,
+  "sha256": "c014be8813b2c9e2499f951a9a5a108f5ac6a4ef38cb5f2935853a2767e908e0",
+  "chunk_ref": "ck1_005",
+  "domain": "travel"
+}

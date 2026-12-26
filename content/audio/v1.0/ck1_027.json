@@ -1,0 +1,15 @@
+{
+  "asset_id": "aud_ck1_027",
+  "text": "Do you have this in a larger size?",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 3.0,
+  "sha256": "a1327da713f35d5a9cde0b0a5cd26b408a9bb2652babf6d384dc9379caef0098",
+  "chunk_ref": "ck1_027",
+  "domain": "daily"
+}

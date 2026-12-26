@@ -1,0 +1,16 @@
+{
+  "asset_id": "aud_mp1_004_b",
+  "text": "feel",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 1.0,
+  "sha256": "dfd0dbf7f13d92bb1f947e120aa7b5f8da82e5e485f9b655cea570396e86d053",
+  "pair_id": "mp1_004",
+  "side": "b",
+  "focus": "/ɪ/ vs /iː/"
+}

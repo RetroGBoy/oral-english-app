@@ -1,0 +1,16 @@
+{
+  "asset_id": "aud_mp1_021_b",
+  "text": "ferry",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 1.175,
+  "sha256": "0a8892b110a31a9657d8e98c30a98a6aa23f895ac9f32c1df3b6d82db0024cc7",
+  "pair_id": "mp1_021",
+  "side": "b",
+  "focus": "/v/ vs /f/"
+}

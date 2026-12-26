@@ -1,0 +1,15 @@
+{
+  "asset_id": "aud_ck1_004",
+  "text": "Turn left at the corner.",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 2.4,
+  "sha256": "893b0a81aaa727740ede686e48b19710f927bd0352580698a4061533ee217e25",
+  "chunk_ref": "ck1_004",
+  "domain": "travel"
+}

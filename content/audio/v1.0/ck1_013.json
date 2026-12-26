@@ -1,0 +1,15 @@
+{
+  "asset_id": "aud_ck1_013",
+  "text": "The departure has been delayed by an hour.",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 3.325,
+  "sha256": "b0f5ff682a5b9c3c03e6694faeab6d61d7cdf1f37545fba6378c2c8204efadab",
+  "chunk_ref": "ck1_013",
+  "domain": "travel"
+}

@@ -1,0 +1,16 @@
+{
+  "asset_id": "aud_mp1_020_b",
+  "text": "fan",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 0.9,
+  "sha256": "e784fda1ac0670456fa0bf9f56574af234c806448f233f88afda96624d1674e6",
+  "pair_id": "mp1_020",
+  "side": "b",
+  "focus": "/v/ vs /f/"
+}

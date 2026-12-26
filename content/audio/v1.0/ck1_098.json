@@ -1,0 +1,15 @@
+{
+  "asset_id": "aud_ck1_098",
+  "text": "I see where you are coming from, though I see it differently.",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 3.775,
+  "sha256": "9e633a78bbfff97d6e790726b48832164130dfb6949c0cdc57322f2a707eb79f",
+  "chunk_ref": "ck1_098",
+  "domain": "social"
+}

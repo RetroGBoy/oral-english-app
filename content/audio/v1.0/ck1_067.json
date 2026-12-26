@@ -1,0 +1,15 @@
+{
+  "asset_id": "aud_ck1_067",
+  "text": "Could you speak a little more slowly?",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 2.7,
+  "sha256": "70a73e596f2bd0138f78d14a4c7c5ecbcd34a25a13dfcb17720dd3357889f063",
+  "chunk_ref": "ck1_067",
+  "domain": "study"
+}

@@ -1,0 +1,15 @@
+{
+  "asset_id": "aud_ck1_045",
+  "text": "Thank you for your help.",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 2.225,
+  "sha256": "1e79b59d5808de082989f56ac8dee1674e8c26ba9131adb372b4770629e5891c",
+  "chunk_ref": "ck1_045",
+  "domain": "work"
+}

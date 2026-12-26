@@ -1,0 +1,16 @@
+{
+  "asset_id": "aud_mp1_011_b",
+  "text": "cut",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 0.875,
+  "sha256": "b48253baf217d51e2245be2653a0830733a7fcb318a3afc126ed8d9604c38071",
+  "pair_id": "mp1_011",
+  "side": "b",
+  "focus": "/æ/ vs /ʌ/"
+}

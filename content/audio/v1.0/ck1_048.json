@@ -1,0 +1,15 @@
+{
+  "asset_id": "aud_ck1_048",
+  "text": "I attached the updated schedule.",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 2.95,
+  "sha256": "b181c8227bf328871a79a15c402b91a2d0d2516c36321d04e5a443b4d16140b9",
+  "chunk_ref": "ck1_048",
+  "domain": "work"
+}

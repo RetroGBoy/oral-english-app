@@ -1,0 +1,15 @@
+{
+  "asset_id": "aud_ck1_032",
+  "text": "Would it be convenient to meet after five?",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 3.125,
+  "sha256": "1c884a92f740dd755902eb6e4261c0561fb840a7db2a0404d8cc262db3293446",
+  "chunk_ref": "ck1_032",
+  "domain": "daily"
+}

@@ -1,0 +1,15 @@
+{
+  "asset_id": "aud_ck1_086",
+  "text": "How was your weekend?",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 2.375,
+  "sha256": "936e574a1e93188e7dfa12ad2b733e438a5d423377b0a048c00acc26674ffd46",
+  "chunk_ref": "ck1_086",
+  "domain": "social"
+}

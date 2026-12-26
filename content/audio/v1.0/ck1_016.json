@@ -1,0 +1,15 @@
+{
+  "asset_id": "aud_ck1_016",
+  "text": "I would like to request a refund due to the cancellation.",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 4.15,
+  "sha256": "6a35861a59b4cf8dc6f61998115766b42e7dd9dbfb4308ef8bea30101cbbc048",
+  "chunk_ref": "ck1_016",
+  "domain": "travel"
+}

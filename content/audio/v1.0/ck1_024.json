@@ -1,0 +1,15 @@
+{
+  "asset_id": "aud_ck1_024",
+  "text": "Could you help me with this bag?",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 2.55,
+  "sha256": "b1b034ba180e606ccc2a193a1eddebc57af1b77367157e3c0ca7a51a0d24dfa5",
+  "chunk_ref": "ck1_024",
+  "domain": "daily"
+}

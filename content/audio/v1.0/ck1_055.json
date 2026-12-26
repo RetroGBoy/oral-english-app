@@ -1,0 +1,15 @@
+{
+  "asset_id": "aud_ck1_055",
+  "text": "I am handling two projects at the moment.",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 3.275,
+  "sha256": "7a4d9fa3fbe33cbc94ac12bc92053b16733bb768d049daa5c6240259c91b8067",
+  "chunk_ref": "ck1_055",
+  "domain": "work"
+}

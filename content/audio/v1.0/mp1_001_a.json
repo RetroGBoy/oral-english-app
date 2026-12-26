@@ -1,0 +1,16 @@
+{
+  "asset_id": "aud_mp1_001_a",
+  "text": "ship",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 0.775,
+  "sha256": "ac43dc8b3f8a8215225bdb7f714fcab931b7d5b2f396f4b2d17fba1c32d7cffd",
+  "pair_id": "mp1_001",
+  "side": "a",
+  "focus": "/ɪ/ vs /iː/"
+}

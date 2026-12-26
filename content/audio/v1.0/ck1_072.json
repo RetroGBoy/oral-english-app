@@ -1,0 +1,15 @@
+{
+  "asset_id": "aud_ck1_072",
+  "text": "It took me a while to get used to the accent.",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 3.375,
+  "sha256": "f27211a2cd20c1841f5106baa4a39331a36de24ff61ea5d951f99de62c1641b4",
+  "chunk_ref": "ck1_072",
+  "domain": "study"
+}

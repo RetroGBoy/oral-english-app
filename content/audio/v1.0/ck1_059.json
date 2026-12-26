@@ -1,0 +1,15 @@
+{
+  "asset_id": "aud_ck1_059",
+  "text": "I flagged the risk in the weekly report.",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 3.325,
+  "sha256": "4092ac1966e3c51a897b46a1c5d36c3d051351d807558765059c764bdecf4cca",
+  "chunk_ref": "ck1_059",
+  "domain": "work"
+}

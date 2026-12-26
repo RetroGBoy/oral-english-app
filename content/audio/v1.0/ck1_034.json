@@ -1,0 +1,15 @@
+{
+  "asset_id": "aud_ck1_034",
+  "text": "Could you keep an eye on my package?",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 3.025,
+  "sha256": "d79f70e91edeb0075eb28f257c89f31723827b40f17a5fa31e1fd56cb18ab801",
+  "chunk_ref": "ck1_034",
+  "domain": "daily"
+}

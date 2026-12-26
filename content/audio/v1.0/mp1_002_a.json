@@ -1,0 +1,16 @@
+{
+  "asset_id": "aud_mp1_002_a",
+  "text": "sit",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 0.775,
+  "sha256": "da74bee960a474f2aae4b14ea74c8b2d24d5d7792e27db2086a1178a8496f06c",
+  "pair_id": "mp1_002",
+  "side": "a",
+  "focus": "/ɪ/ vs /iː/"
+}

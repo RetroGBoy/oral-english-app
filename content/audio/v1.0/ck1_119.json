@@ -1,0 +1,15 @@
+{
+  "asset_id": "aud_ck1_119",
+  "text": "My family has a history of high blood pressure.",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 3.75,
+  "sha256": "e8b624f29c92909a10cbd560d6b36ad51446ec95d3c711f18beb727cfeecf4ec",
+  "chunk_ref": "ck1_119",
+  "domain": "health"
+}

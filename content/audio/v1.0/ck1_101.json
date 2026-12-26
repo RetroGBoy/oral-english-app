@@ -1,0 +1,15 @@
+{
+  "asset_id": "aud_ck1_101",
+  "text": "I feel tired today.",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 2.425,
+  "sha256": "6d002b4befed8ca621317cd67b701fa10fb47f8a6be44868e49dab9a82532575",
+  "chunk_ref": "ck1_101",
+  "domain": "health"
+}

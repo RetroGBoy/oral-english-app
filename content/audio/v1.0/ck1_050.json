@@ -1,0 +1,15 @@
+{
+  "asset_id": "aud_ck1_050",
+  "text": "We are short of one person for the event.",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 3.275,
+  "sha256": "eb628050bf7379fc3c4c9b9e632118facc9b0b983904697ee5292d6a3c92925d",
+  "chunk_ref": "ck1_050",
+  "domain": "work"
+}

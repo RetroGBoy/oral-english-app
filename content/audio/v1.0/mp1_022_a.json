@@ -1,0 +1,16 @@
+{
+  "asset_id": "aud_mp1_022_a",
+  "text": "bat",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 0.8,
+  "sha256": "c0b1f2aa4c7d9ccf9d9ce3a482619effc460821cb141b3875e1e467ed587065c",
+  "pair_id": "mp1_022",
+  "side": "a",
+  "focus": "/b/ vs /p/"
+}

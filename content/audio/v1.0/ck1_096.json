@@ -1,0 +1,15 @@
+{
+  "asset_id": "aud_ck1_096",
+  "text": "I appreciate you being straightforward with me.",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 3.475,
+  "sha256": "d4f1062d0e4cb21d676ed416b7440ec59f6ef25cd0301003d17f3ecf127eb849",
+  "chunk_ref": "ck1_096",
+  "domain": "social"
+}

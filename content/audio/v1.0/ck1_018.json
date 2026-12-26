@@ -1,0 +1,15 @@
+{
+  "asset_id": "aud_ck1_018",
+  "text": "The hotel confirmed a late check-out at no extra charge.",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 4.45,
+  "sha256": "3b0baa9f3ec471f9635417d9f3c363dc9f7f18f8cf42c3928b0e4b90ece1475a",
+  "chunk_ref": "ck1_018",
+  "domain": "travel"
+}

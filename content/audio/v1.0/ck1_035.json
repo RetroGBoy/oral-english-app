@@ -1,0 +1,15 @@
+{
+  "asset_id": "aud_ck1_035",
+  "text": "The rent includes water and electricity.",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 3.375,
+  "sha256": "b066cdfab975e44817584fd7357301cf68bdc576d4836f34776c0a32e1840738",
+  "chunk_ref": "ck1_035",
+  "domain": "daily"
+}

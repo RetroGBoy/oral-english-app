@@ -1,0 +1,15 @@
+{
+  "asset_id": "aud_ck1_058",
+  "text": "Let us put this on hold until the data comes in.",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 3.875,
+  "sha256": "f51350dd991969d1d9b353bbbecb3ed5b40ac5aac1397e69f0ba3ab06d633610",
+  "chunk_ref": "ck1_058",
+  "domain": "work"
+}

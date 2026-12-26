@@ -1,0 +1,15 @@
+{
+  "asset_id": "aud_ck1_113",
+  "text": "I caught a cold after the trip.",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 2.7,
+  "sha256": "ee459acc8bd7f1e7bf4fa1dc96c20b73ab23f06cc45a7beea7eb55953f4afe51",
+  "chunk_ref": "ck1_113",
+  "domain": "health"
+}

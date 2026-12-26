@@ -1,0 +1,15 @@
+{
+  "asset_id": "aud_ck1_023",
+  "text": "What time is it now?",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 2.25,
+  "sha256": "20a470a6c01052eb6dcab7eabef3604a5d05f9d5b894885e5a2255830c77a7e8",
+  "chunk_ref": "ck1_023",
+  "domain": "daily"
+}

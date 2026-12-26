@@ -41,3 +41,8 @@ content/images/
 # OS
 .DS_Store
 Thumbs.db
+
+# Sync server runtime state (test artifact; never commit user snapshots)
+sync/*.sqlite
+sync/*.sqlite-journal
+sync/*.sqlite-wal

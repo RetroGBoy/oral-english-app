@@ -1,0 +1,15 @@
+{
+  "asset_id": "aud_ck1_043",
+  "text": "Can you send me the file?",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 2.375,
+  "sha256": "a33dbbd015dcf5f6a281fea18357648bfdd74b7067e7bf457d70c5eb6d3dc8a4",
+  "chunk_ref": "ck1_043",
+  "domain": "work"
+}

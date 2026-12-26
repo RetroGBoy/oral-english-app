@@ -238,27 +238,114 @@ class LocalDb(context: Context) : SQLiteOpenHelper(context.applicationContext, "
         }
     }
 
-    /** DB-U payload: strictly 8 whitelisted keys, hour bucket only, no audio/transcript/item trace. */
+    fun recentFeedbackEvidence(limit: Int = 6): List<String> {
+        val out = mutableListOf<String>()
+        readableDatabase.rawQuery(
+            "SELECT evidence_id, dimension, tone_tier, rule_id FROM feedback_evidence ORDER BY created_at DESC LIMIT ?",
+            arrayOf(limit.toString())
+        ).use { c ->
+            while (c.moveToNext()) out.add("${c.getString(0)} · ${c.getString(1)} · ${c.getString(2)} · ${c.getString(3)}")
+        }
+        return out
+    }
+
+    data class ImprovementEvidence(
+        val taskId: String, val firstBand: Int, val latestBand: Int, val sessions: Int
+    )
+
+    fun recentImprovements(limit: Int = 6): List<ImprovementEvidence> {
+        val out = mutableListOf<ImprovementEvidence>()
+        readableDatabase.rawQuery(
+            "SELECT task_id, intelligibility, started_at FROM session_result WHERE intelligibility IS NOT NULL ORDER BY started_at ASC",
+            null
+        ).use { c ->
+            val grouped = LinkedHashMap<String, MutableList<Pair<Long, Int>>>()
+            while (c.moveToNext()) {
+                grouped.getOrPut(c.getString(0)) { mutableListOf() }.add(c.getLong(2) to c.getInt(1))
+            }
+            grouped.map { (task, list) ->
+                val sorted = list.sortedBy { it.first }
+                ImprovementEvidence(task, sorted.first().second, sorted.last().second, sorted.size)
+            }.filter { it.latestBand - it.firstBand >= 1 }
+                .sortedByDescending { it.latestBand - it.firstBand }
+                .take(limit).forEach { out.add(it) }
+        }
+        return out
+    }
+
+    /** DB-U payload: strictly 8 whitelisted keys matching app/core/schema/db_u_sync.json. */
     fun buildWhitelistSnapshot(
-        levelBand: String, levelUncertainty: Double,
-        dimensionVector: Map<String, Double>,
-        masteryProgress: Map<String, Int>,
-        engagementSummary: Map<String, Int>,
+        accountIdHash: String,
+        levelBand: String?,
+        levelUncertainty: Double,
+        dimensionVector: List<Double>,
+        reviewedCount: Int,
+        stableCount: Int,
+        activeSessionsBucket: Int,
+        voluntaryExtraBucket: Int,
+        returnAfterFrustration: Int,
         bucket: String
     ): Map<String, Any?> {
         val seq = (lastSnapshotSeq() ?: 0) + 1
         val payload = mapOf<String, Any?>(
             "snapshot_seq" to seq,
-            "account_id_hash" to "",
+            "account_id_hash" to accountIdHash,
             "level_band" to levelBand,
             "level_uncertainty" to levelUncertainty,
             "dimension_vector" to dimensionVector,
-            "mastery_progress" to masteryProgress,
-            "engagement_summary" to engagementSummary,
+            "mastery_progress" to mapOf(
+                "reviewed_count" to reviewedCount,
+                "stable_count" to stableCount
+            ),
+            "engagement_summary" to mapOf(
+                "active_sessions_bucket" to activeSessionsBucket,
+                "voluntary_extra_bucket" to voluntaryExtraBucket,
+                "return_after_frustration" to returnAfterFrustration
+            ),
             "created_at_bucket" to bucket
         )
         require(payload.size == SNAPSHOT_FIELDS)
         return payload
+    }
+
+    fun setAccountLink(accountIdHash: String, pairingToken: String) {
+        writableDatabase.execSQL(
+            "UPDATE identity SET account_id_hash=?, pairing_token=?",
+            arrayOf<Any>(accountIdHash, pairingToken)
+        )
+    }
+
+    fun accountLink(): Pair<String, String>? {
+        readableDatabase.rawQuery("SELECT account_id_hash, pairing_token FROM identity LIMIT 1", null).use { c ->
+            if (c.moveToFirst() && !c.isNull(0) && !c.isNull(1)) return c.getString(0) to c.getString(1)
+        }
+        return null
+    }
+
+    fun clearAccountLink() {
+        writableDatabase.execSQL("UPDATE identity SET account_id_hash=NULL, pairing_token=NULL")
+    }
+
+    fun enqueueSnapshot(payloadJson: String, bucket: String) {
+        val cv = ContentValues().apply {
+            put("payload_json", payloadJson)
+            put("created_at_bucket", bucket)
+            put("acked", 0)
+        }
+        writableDatabase.insertWithOnConflict("sync_queue", null, cv, SQLiteDatabase.CONFLICT_IGNORE)
+    }
+
+    fun pendingSnapshots(): List<Pair<Int, String>> {
+        val out = mutableListOf<Pair<Int, String>>()
+        readableDatabase.rawQuery("SELECT snapshot_seq, payload_json FROM sync_queue WHERE acked=0 ORDER BY snapshot_seq ASC", null)
+            .use { c ->
+                while (c.moveToNext()) out.add(c.getInt(0) to c.getString(1))
+            }
+        return out
+    }
+
+    fun markSnapshotAcked(seq: Int) {
+        writableDatabase.execSQL("UPDATE sync_queue SET acked=1 WHERE snapshot_seq=?", arrayOf<Any>(seq))
     }
 
     private fun lastSnapshotSeq(): Int? {
@@ -266,6 +353,10 @@ class LocalDb(context: Context) : SQLiteOpenHelper(context.applicationContext, "
             if (c.moveToFirst() && !c.isNull(0)) return c.getInt(0)
         }
         return null
+    }
+
+    fun clearSyncQueue() {
+        writableDatabase.execSQL("DELETE FROM sync_queue")
     }
 
     fun queuedSnapshotCount(): Int {

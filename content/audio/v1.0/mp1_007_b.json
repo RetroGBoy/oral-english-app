@@ -1,0 +1,16 @@
+{
+  "asset_id": "aud_mp1_007_b",
+  "text": "food",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 0.925,
+  "sha256": "aa8bd58d34f4a5308e886e77258cb6a09998d93b7001b82d507f8faced13c528",
+  "pair_id": "mp1_007",
+  "side": "b",
+  "focus": "/ʊ/ vs /uː/"
+}

@@ -1,0 +1,15 @@
+{
+  "asset_id": "aud_ck1_057",
+  "text": "The feedback were mixed, so we revised the rollout plan.",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 4.2,
+  "sha256": "b749717097cfd4ffcf61909cbc40d8d56adbfdeecb71401b8535d54d7b294cc5",
+  "chunk_ref": "ck1_057",
+  "domain": "work"
+}

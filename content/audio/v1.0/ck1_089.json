@@ -1,0 +1,15 @@
+{
+  "asset_id": "aud_ck1_089",
+  "text": "Sorry, I did not catch your name.",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 2.7,
+  "sha256": "5b4df24393bb9fc505b39d5db8cbd984233d8e186558276dcc480f9618391a0d",
+  "chunk_ref": "ck1_089",
+  "domain": "social"
+}

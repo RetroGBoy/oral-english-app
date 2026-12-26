@@ -1,0 +1,15 @@
+{
+  "asset_id": "aud_ck1_001",
+  "text": "Excuse me, where is the nearest station?",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 3.175,
+  "sha256": "bb0784d88aef891ed7c4431f69bd7a7834b3e0720f85234a293d37ea172f8a00",
+  "chunk_ref": "ck1_001",
+  "domain": "travel"
+}

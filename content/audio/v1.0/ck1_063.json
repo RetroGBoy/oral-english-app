@@ -1,0 +1,15 @@
+{
+  "asset_id": "aud_ck1_063",
+  "text": "I do not understand this word.",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 2.825,
+  "sha256": "b6b6aed964744a7713cab4aecdabc92c2b6141d214af933c066aa12820bc8939",
+  "chunk_ref": "ck1_063",
+  "domain": "study"
+}

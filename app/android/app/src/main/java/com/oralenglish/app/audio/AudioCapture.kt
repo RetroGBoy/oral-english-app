@@ -27,6 +27,8 @@ class AudioCapture(private val context: Context) {
     }
 
     var requestPermission: (() -> Unit)? = null
+    /** Normalized 0..1 RMS level for the on-device waveform indicator; never persisted. */
+    var levelListener: ((Float) -> Unit)? = null
 
     private val scope = CoroutineScope(Dispatchers.IO + Job())
     private var record: AudioRecord? = null
@@ -89,7 +91,14 @@ class AudioCapture(private val context: Context) {
                     if (read < 0) errorHandler?.invoke(E_CAPTURE_FAILED)
                     break
                 }
-                for (i in 0 until read) collected.add(chunk[i])
+                var sq = 0.0
+                for (i in 0 until read) {
+                    val v = chunk[i].toDouble() / 32768.0
+                    sq += v * v
+                    collected.add(chunk[i])
+                }
+                val rms = kotlin.math.sqrt(sq / read)
+                levelListener?.invoke((rms * 6.0).coerceIn(0.0, 1.0).toFloat())
             }
             samples = collected.toShortArray()
             releaseRecord()

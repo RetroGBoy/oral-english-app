@@ -1,0 +1,15 @@
+{
+  "asset_id": "aud_ck1_049",
+  "text": "Let me check with the client first.",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 2.9,
+  "sha256": "feaf1a59db812aa76bc09c372ef43d67e76afc3d70114002827727af1dcafad3",
+  "chunk_ref": "ck1_049",
+  "domain": "work"
+}

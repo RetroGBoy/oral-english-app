@@ -20,6 +20,12 @@ VERSION_SOURCES = {
         "content/prompts/prompt_seed_v0.2.json",
         "content/minimal_pairs/minimal_pairs_v0.2.json",
     ],
+    "1.0": [
+        "content/lexicon/chunk_seed_v1.0.json",
+        "content/scenes/scene_seed_v1.0.json",
+        "content/prompts/prompt_seed_v1.0.json",
+        "content/minimal_pairs/minimal_pairs_v1.0.json",
+    ],
 }
 REQUIRED_KEYS = {"origin", "source_id", "license", "review_status", "ai_generated_flag"}
 

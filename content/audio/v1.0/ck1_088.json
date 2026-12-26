@@ -1,0 +1,15 @@
+{
+  "asset_id": "aud_ck1_088",
+  "text": "Would you like to join us for coffee?",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 2.85,
+  "sha256": "e66bb6a8f92c8031acf6373b5787f75dc8cc8cc11b96953b4a69a44cd8d17619",
+  "chunk_ref": "ck1_088",
+  "domain": "social"
+}

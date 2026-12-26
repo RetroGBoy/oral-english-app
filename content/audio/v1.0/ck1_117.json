@@ -1,0 +1,15 @@
+{
+  "asset_id": "aud_ck1_117",
+  "text": "The symptoms eased off after a few days of rest.",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 3.75,
+  "sha256": "fe18e341ec436582f8596600497701d217724e1e4496fc3a4eb8ef45b1e20393",
+  "chunk_ref": "ck1_117",
+  "domain": "health"
+}

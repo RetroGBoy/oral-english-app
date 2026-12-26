@@ -1,0 +1,15 @@
+{
+  "asset_id": "aud_ck1_065",
+  "text": "Let us practise together.",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 2.425,
+  "sha256": "c35f275e85130cbf7496b8ec42a4c16239bcd649efd279f40ccb73ead18a56e4",
+  "chunk_ref": "ck1_065",
+  "domain": "study"
+}

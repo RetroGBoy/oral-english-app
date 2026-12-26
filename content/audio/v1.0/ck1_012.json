@@ -1,0 +1,15 @@
+{
+  "asset_id": "aud_ck1_012",
+  "text": "I booked a room under the name Chen.",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 3.1,
+  "sha256": "6af662a40dadfcc151595c00d2682b01c0de12297698fc94f38c189a7174b6be",
+  "chunk_ref": "ck1_012",
+  "domain": "travel"
+}

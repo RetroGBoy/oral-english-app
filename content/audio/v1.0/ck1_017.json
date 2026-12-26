@@ -1,0 +1,15 @@
+{
+  "asset_id": "aud_ck1_017",
+  "text": "We were rerouted because of the storm.",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 3.075,
+  "sha256": "43733d5b2f504835d20b4064618f3eb80d4fd4639827174b9d8c94da9bed46e6",
+  "chunk_ref": "ck1_017",
+  "domain": "travel"
+}

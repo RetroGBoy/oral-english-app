@@ -1,0 +1,15 @@
+{
+  "asset_id": "aud_ck1_009",
+  "text": "How long does the train take?",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 2.75,
+  "sha256": "13812bfbf603daf16694d15b4db00a2ccb23cec4da8d1a480534edce1cb267dd",
+  "chunk_ref": "ck1_009",
+  "domain": "travel"
+}

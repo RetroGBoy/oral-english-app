@@ -1,0 +1,15 @@
+{
+  "asset_id": "aud_ck1_046",
+  "text": "I will be out of the office tomorrow afternoon.",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 3.425,
+  "sha256": "098611f5063a612bd2b1042041bf012de9db037826f2817e89abb8e765f22bcb",
+  "chunk_ref": "ck1_046",
+  "domain": "work"
+}

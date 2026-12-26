@@ -1,0 +1,15 @@
+{
+  "asset_id": "aud_ck1_074",
+  "text": "The teacher gave us feedback on pronunciation.",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 3.775,
+  "sha256": "7ca8c7b98984265102a6d6047300fbce95ebf5a4d73b25890de2598bb47d7687",
+  "chunk_ref": "ck1_074",
+  "domain": "study"
+}

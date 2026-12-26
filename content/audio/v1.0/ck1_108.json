@@ -1,0 +1,15 @@
+{
+  "asset_id": "aud_ck1_108",
+  "text": "I sleep about seven hours a night.",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 3.05,
+  "sha256": "98f24f45e24175f1b6a9f5c8c92c42398a746028209dae6e4814544d3a2d64fc",
+  "chunk_ref": "ck1_108",
+  "domain": "health"
+}

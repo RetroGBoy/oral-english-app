@@ -1,0 +1,15 @@
+{
+  "asset_id": "aud_ck1_079",
+  "text": "The distinction between those two sounds is subtle.",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 3.675,
+  "sha256": "290192260c9931eaa65589e4c226e9fb7c1c04012414129fb8acccd188474726",
+  "chunk_ref": "ck1_079",
+  "domain": "study"
+}

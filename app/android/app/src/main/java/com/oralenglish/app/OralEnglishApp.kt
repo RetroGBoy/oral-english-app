@@ -7,7 +7,9 @@ import com.oralenglish.app.audio.AudioPlayer
 import com.oralenglish.app.data.ContentIntegrityException
 import com.oralenglish.app.data.ContentPack
 import com.oralenglish.app.data.ContentRepository
+import com.oralenglish.app.data.ContentVersionManager
 import com.oralenglish.app.data.LocalDb
+import com.oralenglish.app.data.SyncClient
 import com.oralenglish.app.data.SyncWhitelist
 import com.oralenglish.app.engine.OnDeviceEval
 import com.oralenglish.app.engine.SessionController
@@ -18,7 +20,11 @@ class OralEnglishApp : Application() {
         private set
     lateinit var syncWhitelist: SyncWhitelist
         private set
+    lateinit var syncClient: SyncClient
+        private set
     lateinit var contentRepository: ContentRepository
+        private set
+    lateinit var contentVersions: ContentVersionManager
         private set
     lateinit var contentPack: ContentPack
         private set
@@ -76,13 +82,25 @@ class OralEnglishApp : Application() {
         get() = prefs.getBoolean("sync_enabled", false)
         set(value) { prefs.edit().putBoolean("sync_enabled", value).apply() }
 
+    var syncEndpoint: String
+        get() = prefs.getString("sync_endpoint", "") ?: ""
+        set(value) { prefs.edit().putString("sync_endpoint", value).apply() }
+
+    var syncStatus: String
+        get() = prefs.getString("sync_status", "未配对 · 默认关闭") ?: "未配对 · 默认关闭"
+        set(value) { prefs.edit().putString("sync_status", value).apply() }
+
     override fun onCreate() {
         super.onCreate()
         localDb = LocalDb(this)
         syncWhitelist = SyncWhitelist(this)
+        syncClient = SyncClient(syncWhitelist)
         contentRepository = ContentRepository(this)
+        contentVersions = ContentVersionManager(this)
         try {
-            contentPack = contentRepository.load()
+            val (pack, fallbackError) = contentVersions.resolveWithFallback(contentRepository)
+            contentPack = pack
+            contentErrorCode = fallbackError
         } catch (e: ContentIntegrityException) {
             contentErrorCode = e.code
             contentPack = ContentPack("0.0.0", emptyList(), emptyList(), emptyList(), emptyList(), emptyMap())
@@ -90,8 +108,7 @@ class OralEnglishApp : Application() {
         audioCapture = AudioCapture(this)
         audioPlayer = AudioPlayer(this)
         val evaluator: OnDeviceEval = SignalCompareEval { id ->
-            val audioId = "aud_" + id
-            contentRepository.referenceSamples(audioId, contentPack)
+            contentRepository.referenceSamples("aud_$id", contentPack)
         }
         sessionController = SessionController(
             db = localDb,

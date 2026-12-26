@@ -1,0 +1,15 @@
+{
+  "asset_id": "aud_ck1_102",
+  "text": "Where does it hurt?",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 1.875,
+  "sha256": "d6eb4b965c0fac5f853a6bfc2761441a09776dc2fe0baa0dc2495e55c62284d8",
+  "chunk_ref": "ck1_102",
+  "domain": "health"
+}

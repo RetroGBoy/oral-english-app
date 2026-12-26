@@ -28,7 +28,8 @@ class FeedbackComposer(private val db: LocalDb) {
         sessionId: String,
         minorMode: Boolean,
         effectLayerEnabled: Boolean,
-        now: Long = System.currentTimeMillis()
+        now: Long = System.currentTimeMillis(),
+        maxToneTier: String = "T3"
     ): FeedbackMessage {
         val band = result.intelligibility
         val history = db.bandHistory(taskId, 5)
@@ -97,8 +98,10 @@ class FeedbackComposer(private val db: LocalDb) {
             }
         }
 
+        if (result.hintText.isNotBlank()) nextStep = result.hintText
         if (minorMode) { tone = "T1"; intensity = "E0" }
         if (!effectLayerEnabled) { tone = "T1"; intensity = "E0" }
+        if (maxToneTier == "T2" && tone == "T3") { tone = "T2"; intensity = "E2" }
 
         db.insertFeedbackEvidence(
             evidenceId = result.evidenceId,

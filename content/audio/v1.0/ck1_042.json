@@ -1,0 +1,15 @@
+{
+  "asset_id": "aud_ck1_042",
+  "text": "I work in the marketing team.",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 2.675,
+  "sha256": "518c382cdb4fd48b482e2c411ba3fab6275673f078b25c6ce4adef26a96d05ca",
+  "chunk_ref": "ck1_042",
+  "domain": "work"
+}

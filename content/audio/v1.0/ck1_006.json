@@ -1,0 +1,15 @@
+{
+  "asset_id": "aud_ck1_006",
+  "text": "I am checking in for the evening flight.",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 3.025,
+  "sha256": "4521b6ec7d4be2fe80543b4ef93673e5bd3ae394beb15c5bf5a84179d5255d56",
+  "chunk_ref": "ck1_006",
+  "domain": "travel"
+}

@@ -1,0 +1,15 @@
+{
+  "asset_id": "aud_ck1_031",
+  "text": "I got used to cooking my own meals on weekdays.",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 3.825,
+  "sha256": "3061838b7b38572b1c2247928be39caed3cea288cf8559d70a65f6629479d902",
+  "chunk_ref": "ck1_031",
+  "domain": "daily"
+}

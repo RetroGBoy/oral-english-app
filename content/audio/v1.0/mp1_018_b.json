@@ -1,0 +1,16 @@
+{
+  "asset_id": "aud_mp1_018_b",
+  "text": "mouse",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 1.025,
+  "sha256": "afda29a6ff5618ee12753621df3dd3a14b42e5276948e93527638c2a47369056",
+  "pair_id": "mp1_018",
+  "side": "b",
+  "focus": "/θ/ vs /s/"
+}

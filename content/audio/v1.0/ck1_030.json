@@ -1,0 +1,15 @@
+{
+  "asset_id": "aud_ck1_030",
+  "text": "We are running a bit late.",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 2.4,
+  "sha256": "7339abb2ef6b5a390325c64ce872e423ccd0bafb80adf452870bcc7c79d21d52",
+  "chunk_ref": "ck1_030",
+  "domain": "daily"
+}

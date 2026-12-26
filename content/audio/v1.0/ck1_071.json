@@ -1,0 +1,15 @@
+{
+  "asset_id": "aud_ck1_071",
+  "text": "I tried to guess the meaning from the context.",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 3.375,
+  "sha256": "b28c3493eae03b237a00b00094e3e85c92a2d616fbdadd8c8a3aef423bc7c99d",
+  "chunk_ref": "ck1_071",
+  "domain": "study"
+}

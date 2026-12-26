@@ -1,0 +1,15 @@
+{
+  "asset_id": "aud_ck1_112",
+  "text": "My doctor advised me to cut down on sugar.",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 3.7,
+  "sha256": "ab83b8513de206d35e90c94dca8df3b91c932b3a4c0c61f10632c9bdc0b3e730",
+  "chunk_ref": "ck1_112",
+  "domain": "health"
+}

@@ -1,0 +1,16 @@
+{
+  "asset_id": "aud_mp1_021_a",
+  "text": "very",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 1.075,
+  "sha256": "2016ee2d7a50afd0116d2a012508465c249dd271be76ac2173165504f447b8d5",
+  "pair_id": "mp1_021",
+  "side": "a",
+  "focus": "/v/ vs /f/"
+}

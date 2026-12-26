@@ -1,0 +1,15 @@
+{
+  "asset_id": "aud_ck1_021",
+  "text": "Good morning, how are you today?",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 2.725,
+  "sha256": "af6cd85988ebdd6b34468c2b78bd4dba778f2b26605a44b54640eab455aa9666",
+  "chunk_ref": "ck1_021",
+  "domain": "daily"
+}

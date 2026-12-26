@@ -1,0 +1,15 @@
+{
+  "asset_id": "aud_ck1_008",
+  "text": "Could you write the address down for me?",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 2.875,
+  "sha256": "00ee038ecc50bd6655416c6e6eac9a7e82f72a9b3006e23f8442aa7eb3c7dc7f",
+  "chunk_ref": "ck1_008",
+  "domain": "travel"
+}

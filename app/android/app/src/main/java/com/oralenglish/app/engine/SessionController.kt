@@ -38,7 +38,8 @@ class SessionController(
     private val capture: AudioCapture,
     private val eval: OnDeviceEval,
     private val minorMode: () -> Boolean,
-    private val effectLayerEnabled: () -> Boolean
+    private val effectLayerEnabled: () -> Boolean,
+    private val engagement: EngagementAnalyzer = EngagementAnalyzer(db)
 ) {
     private val scope = CoroutineScope(Dispatchers.Main + Job())
     private val composer = FeedbackComposer(db)
@@ -108,7 +109,8 @@ class SessionController(
                 taskId = _ui.value.taskId,
                 sessionId = currentSessionId,
                 minorMode = minorMode(),
-                effectLayerEnabled = effectLayerEnabled()
+                effectLayerEnabled = effectLayerEnabled(),
+                maxToneTier = engagement.evaluate().maxToneTier
             )
             db.insertSession(
                 sessionId = currentSessionId,
@@ -140,6 +142,7 @@ class SessionController(
             repaired = true,
             statusMessage = "再试一次：把刚才的提示用上"
         )
+        db.insertEngagement("return_after_frustration", System.currentTimeMillis(), _ui.value.evalResult?.evidenceId)
         scope.launch {
             delay(300)
             enterCapture()

@@ -1,0 +1,15 @@
+{
+  "asset_id": "aud_ck1_003",
+  "text": "Is this seat free?",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 2.175,
+  "sha256": "8f8f86bd04f5884c6275cafd20434fb7455fb55a8a8ed84c2f0bbe936218f136",
+  "chunk_ref": "ck1_003",
+  "domain": "travel"
+}
