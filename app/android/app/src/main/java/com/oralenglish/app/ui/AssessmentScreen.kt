@@ -47,7 +47,7 @@ fun AssessmentScreen(
         SoftCard(tonal = true) {
             if (snapshot.levelBand == "data_accumulating") {
                 Text("数据还在积累", style = MaterialTheme.typography.titleLarge)
-                Text("完成 ${10 - db.sessionCount().coerceAtMost(10)} 次练习后显示等级带；当前不给出确定性等级。",
+                Text("再完成 ${10 - db.sessionCount().coerceAtMost(10)} 次练习后显示等级带（已完成 ${db.sessionCount().coerceAtMost(10)} / 10）；当前不给出确定性等级。",
                     style = MaterialTheme.typography.bodySmall)
                 LinearProgressIndicator(
                     progress = { (db.sessionCount().coerceAtMost(10) / 10f) },

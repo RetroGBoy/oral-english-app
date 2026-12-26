@@ -32,6 +32,8 @@ private val TABS = listOf("今日", "内容", "测评", "成果", "设置")
 
 @Composable
 fun AppShell(app: OralEnglishApp) {
+    // Subscribe to persisted-setting changes so gate/consent/toggle edits redraw the UI.
+    @Suppress("UNUSED_VARIABLE") val settingsRevision = app.settingsRevision
     var tab by remember { mutableStateOf(0) }
     var showSession by remember { mutableStateOf(false) }
     var showPairs by remember { mutableStateOf(false) }
@@ -101,7 +103,7 @@ fun AppShell(app: OralEnglishApp) {
 
     Scaffold(
         bottomBar = {
-            NavigationBar {
+            NavigationBar(containerColor = MaterialTheme.colorScheme.surface) {
                 TABS.forEachIndexed { index, label ->
                     NavigationBarItem(
                         selected = tab == index,
@@ -152,7 +154,7 @@ private fun ConsentScreen(onAccept: () -> Unit, onReadOnly: () -> Unit) {
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         GlyphIcon(Glyph.SHIELD, MaterialTheme.colorScheme.primary, 56.dp, contentDescription = "隐私承诺")
-        Text("我们如何在本机保护您的声音", style = MaterialTheme.typography.headlineSmall)
+        Text("我们如何在本机保护您的声音", style = MaterialTheme.typography.titleLarge)
         SoftCard(tonal = true) {
             Text("录音、声纹、转写与逐题明细只在手机本机处理，不上传。本机加密保存进度；若您主动开启账号同步，仅上传 8 项成绩/进度快照。",
                 style = MaterialTheme.typography.bodyMedium)

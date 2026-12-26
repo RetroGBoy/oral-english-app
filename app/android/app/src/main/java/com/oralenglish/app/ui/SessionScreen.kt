@@ -129,10 +129,7 @@ fun SessionScreen(
                     }
                 }
                 PrimaryAction("再试一次", onClick = { app.sessionController.retryRepair() }, icon = Icons.Filled.Refresh)
-                SecondaryAction("完成并记入本机进度", onClick = {
-                    app.sessionController.complete()
-                    onClose()
-                })
+                SecondaryAction("完成并记入本机进度", onClick = { app.sessionController.complete() })
             }
             SessionState.REPAIR_RETRY -> {
                 Text("再试一次：把刚才的提示用上", style = MaterialTheme.typography.titleSmall)
@@ -153,12 +150,26 @@ fun SessionScreen(
                         }
                     }
                 }
-                PrimaryAction("按自评完成", onClick = {
-                    app.sessionController.complete()
-                    onClose()
-                }, icon = Icons.Filled.Check)
+                PrimaryAction("按自评完成", onClick = { app.sessionController.complete() }, icon = Icons.Filled.Check)
             }
-            SessionState.SUMMARY, SessionState.ABORTED, SessionState.IDLE -> {
+            SessionState.SUMMARY -> {
+                // Every attempt ends with evidence-bound closure before the learner leaves the screen.
+                val result = ui.evalResult
+                SoftCard(tonal = true) {
+                    Text("本次练习已记入本机进度", style = MaterialTheme.typography.titleMedium)
+                    Text(
+                        if (result != null) "可理解度分档 ${result.intelligibility} / 4 · 提示层级 ${result.hintLevel} / 5"
+                        else "本次按你的自评 ${ui.selfRating} / 5 记录，示范音仍可回放对比",
+                        style = MaterialTheme.typography.bodyMedium
+                    )
+                    Text("录音已从内存释放：未保存、未上传。",
+                        style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text("下一步：${ui.feedback?.nextStep ?: "听一遍示范音，对照它的节奏再复述一次。"}",
+                        style = MaterialTheme.typography.bodyMedium)
+                }
+                PrimaryAction("完成并返回", onClick = onClose, icon = Icons.Filled.Check)
+            }
+            SessionState.ABORTED, SessionState.IDLE -> {
                 Text(ui.statusMessage, style = MaterialTheme.typography.bodyMedium)
                 PrimaryAction("返回", onClick = onClose, icon = Icons.Filled.PlayArrow)
             }

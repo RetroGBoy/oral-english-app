@@ -39,18 +39,31 @@ class OralEnglishApp : Application() {
 
     private val prefs by lazy { getSharedPreferences("settings", Context.MODE_PRIVATE) }
 
+    /**
+     * Persisted settings are plain SharedPreferences accessors. Compose only redraws when a state
+     * object it has read changes, so every setter below bumps this counter and the UI root reads it.
+     * Without it the age gate could never be dismissed (found by running on an emulator).
+     */
+    var settingsRevision: Int
+        get() = settingsRevisionState.intValue
+        private set(value) { settingsRevisionState.intValue = value }
+    private val settingsRevisionState by lazy { androidx.compose.runtime.mutableIntStateOf(0) }
+
+    private fun touch() { settingsRevisionState.intValue++ }
+
     var ageGateDone: Boolean
         get() = prefs.getBoolean("age_gate_done", false)
-        set(value) { prefs.edit().putBoolean("age_gate_done", value).apply() }
+        set(value) { prefs.edit().putBoolean("age_gate_done", value).apply(); touch() }
 
     var minorMode: Boolean
         get() = prefs.getBoolean("minor_mode", false)
-        set(value) { prefs.edit().putBoolean("minor_mode", value).apply() }
+        set(value) { prefs.edit().putBoolean("minor_mode", value).apply(); touch() }
 
     var childSensitive: Boolean
         get() = prefs.getBoolean("child_sensitive", false)
         set(value) {
-            prefs.edit().putBoolean("child_sensitive", value).apply()
+            prefs.edit().putBoolean("child_sensitive", value).apply(); touch()
+            touch()
             if (value) {
                 minorMode = true
                 effectLayerEnabled = false
@@ -61,34 +74,35 @@ class OralEnglishApp : Application() {
 
     var readOnlyMode: Boolean
         get() = prefs.getBoolean("read_only", false)
-        set(value) { prefs.edit().putBoolean("read_only", value).apply() }
+        set(value) { prefs.edit().putBoolean("read_only", value).apply(); touch() }
 
     var consentVersion: String
         get() = prefs.getString("consent_version", "") ?: ""
         set(value) {
-            prefs.edit().putString("consent_version", value).apply()
+            prefs.edit().putString("consent_version", value).apply(); touch()
+            touch()
             if (value.isNotEmpty()) localDb.setConsentVersion(value)
         }
 
     var effectLayerEnabled: Boolean
         get() = prefs.getBoolean("effect_layer", true)
-        set(value) { prefs.edit().putBoolean("effect_layer", value).apply() }
+        set(value) { prefs.edit().putBoolean("effect_layer", value).apply(); touch() }
 
     var dbxEnabled: Boolean
         get() = prefs.getBoolean("dbx_enabled", false)
-        set(value) { prefs.edit().putBoolean("dbx_enabled", value).apply() }
+        set(value) { prefs.edit().putBoolean("dbx_enabled", value).apply(); touch() }
 
     var syncEnabled: Boolean
         get() = prefs.getBoolean("sync_enabled", false)
-        set(value) { prefs.edit().putBoolean("sync_enabled", value).apply() }
+        set(value) { prefs.edit().putBoolean("sync_enabled", value).apply(); touch() }
 
     var syncEndpoint: String
         get() = prefs.getString("sync_endpoint", "") ?: ""
-        set(value) { prefs.edit().putString("sync_endpoint", value).apply() }
+        set(value) { prefs.edit().putString("sync_endpoint", value).apply(); touch() }
 
     var syncStatus: String
         get() = prefs.getString("sync_status", "未配对 · 默认关闭") ?: "未配对 · 默认关闭"
-        set(value) { prefs.edit().putString("sync_status", value).apply() }
+        set(value) { prefs.edit().putString("sync_status", value).apply(); touch() }
 
     override fun onCreate() {
         super.onCreate()

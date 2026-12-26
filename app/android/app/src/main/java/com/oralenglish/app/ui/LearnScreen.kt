@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -53,13 +54,13 @@ fun LearnScreen(
         BrandHeader("内容", "英文优先 · 中文释义点选才出现", "v${pack.version}")
         InfoLine("全部为自产语料 + Kokoro 合成示范音，逐条可查溯源与 AI 标识")
 
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        // Filter rows scroll horizontally: chips keep their natural width and never wrap mid-word.
+        Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             KINDS.forEachIndexed { i, label ->
                 FilterChip(
                     selected = kind == i,
                     onClick = { kind = i },
-                    label = { Text(label, style = MaterialTheme.typography.labelSmall) },
-                    modifier = Modifier.weight(1f)
+                    label = { Text(label, style = MaterialTheme.typography.labelSmall, maxLines = 1, softWrap = false) }
                 )
             }
         }
@@ -69,13 +70,13 @@ fun LearnScreen(
                 value = query, onValueChange = { query = it },
                 label = { Text("搜索英文表达") }, singleLine = true, modifier = Modifier.fillMaxWidth()
             )
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 DOMAINS.forEach { d ->
                     FilterChip(selected = domain == d, onClick = { domain = d },
                         label = { Text(d, style = MaterialTheme.typography.labelSmall) })
                 }
             }
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 CEFR.forEach { c ->
                     FilterChip(selected = cefr == c, onClick = { cefr = c },
                         label = { Text(c, style = MaterialTheme.typography.labelSmall) })
