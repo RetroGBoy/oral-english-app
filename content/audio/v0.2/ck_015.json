@@ -1,0 +1,13 @@
+{
+  "asset_id": "aud_ck_015",
+  "text": "Could I get this to go?",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 2.225,
+  "sha256": "9508f89a83125ada0154a41430cbf8ddf669ad65ce55645c102747d2c14d0d2f"
+}

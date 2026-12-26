@@ -13,7 +13,7 @@
       "sample_rate": 16000,
       "channels": 1,
       "duration_sec": 2.175,
-      "sha256": "e382a9c7cd6a51d14c9c9870d95d38cfb8edafbad1f4bf0bd8388e133ab1affe"
+      "sha256": "663e91159404376d64e2724abee7e91ee31bffc3742b3b83e822f45aa8fed38e"
     },
     {
       "asset_id": "aud_ck_002",
@@ -26,7 +26,7 @@
       "sample_rate": 16000,
       "channels": 1,
       "duration_sec": 2.425,
-      "sha256": "7d6afe978fdfa0b5c2b0c19f94863ccc9bc95cff6addcc4ca05e166eb364934a"
+      "sha256": "ca89f31fc3718bbcf682f75f042900e159fbd9b34158140e259a2adbd0d80dcb"
     },
     {
       "asset_id": "aud_ck_003",
@@ -39,7 +39,7 @@
       "sample_rate": 16000,
       "channels": 1,
       "duration_sec": 2.725,
-      "sha256": "d756da12d6ec7c1261b3b034728da50ad2ff980f67b56c88735b66c0f98ff257"
+      "sha256": "1d4454c1659234c84b61819775906a51cb802a89ec60d5dd67f29a0d11556880"
     },
     {
       "asset_id": "aud_ck_004",
@@ -52,7 +52,7 @@
       "sample_rate": 16000,
       "channels": 1,
       "duration_sec": 2.65,
-      "sha256": "d162c65e460e9f60db98a0c142f4a98a46ca49059fa20248cc7d06884acc70e4"
+      "sha256": "2f43f037b4b0b3ea2f9d3f267c3a2bf83c482d27fcd94c5de5fa2ed8a322d3bf"
     },
     {
       "asset_id": "aud_ck_005",
@@ -65,7 +65,7 @@
       "sample_rate": 16000,
       "channels": 1,
       "duration_sec": 2.3,
-      "sha256": "5b83cdef235cc3145e2061808ab97d2593d732b60450a41da95fa323d45fd94a"
+      "sha256": "26c91bccc98a38aa593cc72a838c15a96134302892fab77aa43339dce6928bd8"
     },
     {
       "asset_id": "aud_ck_006",
@@ -78,7 +78,7 @@
       "sample_rate": 16000,
       "channels": 1,
       "duration_sec": 2.325,
-      "sha256": "12e36037d527c4efecf3905cc5fa40025f3091c826e6f7f63c78e796d684749b"
+      "sha256": "d6f804ece52c0779809bac1e00acdeffdc62a4b62aa1d495cb7e67a3ec2fbe66"
     },
     {
       "asset_id": "aud_ck_007",
@@ -91,7 +91,7 @@
       "sample_rate": 16000,
       "channels": 1,
       "duration_sec": 2.425,
-      "sha256": "5536345c964c8e174e5363523313d7b0157ca06e56213d186dcd2e3a9535a07d"
+      "sha256": "3fc8e4e0bcb29b8666dc0c03ba90acd2f536224f7e68a4ca5916e15abc01988e"
     },
     {
       "asset_id": "aud_ck_008",
@@ -104,7 +104,7 @@
       "sample_rate": 16000,
       "channels": 1,
       "duration_sec": 2.175,
-      "sha256": "8208099f4f7630dfee4a2b97cd4b2a03aad3bf812174a808206775733f58ca80"
+      "sha256": "c3dae68aee165fdb19f2bb4293e83f8fec4958ad020b311549d99afa95c25a65"
     }
   ]
 }

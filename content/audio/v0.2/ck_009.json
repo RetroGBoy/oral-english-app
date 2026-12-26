@@ -1,0 +1,13 @@
+{
+  "asset_id": "aud_ck_009",
+  "text": "Could I have a table for two?",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 2.525,
+  "sha256": "efe5112ec2122c176db599d2faac6f65c28c864b06c8c7e44d8a56c6dfab9534"
+}

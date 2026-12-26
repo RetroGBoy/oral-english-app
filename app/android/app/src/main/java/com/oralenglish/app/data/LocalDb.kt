@@ -1,33 +1,46 @@
 package com.oralenglish.app.data
 
+import android.content.ContentValues
 import android.content.Context
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
 import android.security.keystore.KeyGenParameterSpec
 import android.security.keystore.KeyProperties
+import android.util.Base64
 import java.security.KeyStore
+import javax.crypto.Cipher
 import javax.crypto.KeyGenerator
 import javax.crypto.SecretKey
+import javax.crypto.spec.GCMParameterSpec
+
+data class DsrRow(
+    val itemId: String, val difficulty: Double, val stability: Double,
+    val retrievability: Double, val dueAt: Long, val reps: Int, val lapses: Int
+)
 
 /**
  * DB-L: on-device single source of truth.
  * DDL is loaded from assets/core/db_l.sqlite.sql (app/core/schema is the single source).
  * No audio bytes, voiceprints, transcripts or item-level traces are persisted here.
  */
-class LocalDb(context: Context) : SQLiteOpenHelper(context.applicationContext, "db_l_encrypted.sqlite", null, 1) {
+class LocalDb(context: Context) : SQLiteOpenHelper(context.applicationContext, "db_l_encrypted.sqlite", null, DB_VERSION) {
+    companion object {
+        const val DB_VERSION = 1
+        const val ALIAS = "oralenglish_dbl_key"
+        const val SNAPSHOT_FIELDS = 8
+    }
+
     private val appContext: Context = context.applicationContext
 
-    init {
-        ensureKeystoreKey()
-    }
+    init { ensureKeystoreKey() }
 
     private fun ensureKeystoreKey() {
         val ks = KeyStore.getInstance("AndroidKeyStore").apply { load(null) }
-        if (!ks.containsAlias("oralenglish_dbl_key")) {
+        if (!ks.containsAlias(ALIAS)) {
             val gen = KeyGenerator.getInstance(KeyProperties.KEY_ALGORITHM_AES, "AndroidKeyStore")
             gen.init(
                 KeyGenParameterSpec.Builder(
-                    "oralenglish_dbl_key",
+                    ALIAS,
                     KeyProperties.PURPOSE_ENCRYPT or KeyProperties.PURPOSE_DECRYPT
                 ).setBlockModes(KeyProperties.BLOCK_MODE_GCM)
                     .setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE)
@@ -37,6 +50,18 @@ class LocalDb(context: Context) : SQLiteOpenHelper(context.applicationContext, "
         }
     }
 
+    private fun secretKey(): SecretKey =
+        KeyStore.getInstance("AndroidKeyStore").apply { load(null) }.getKey(ALIAS, null) as SecretKey
+
+    /** AES-GCM field-level encryption for optional identity linkage values. */
+    fun encryptMeta(plain: String): String {
+        val cipher = Cipher.getInstance("AES/GCM/NoPadding")
+        cipher.init(Cipher.ENCRYPT_MODE, secretKey())
+        val iv = cipher.iv
+        val ct = cipher.doFinal(plain.toByteArray(Charsets.UTF_8))
+        return Base64.encodeToString(iv + ct, Base64.NO_WRAP)
+    }
+
     override fun onCreate(db: SQLiteDatabase) {
         val ddl = appContext.assets.open("core/db_l.sqlite.sql")
             .bufferedReader(Charsets.UTF_8).use { it.readText() }
@@ -44,13 +69,14 @@ class LocalDb(context: Context) : SQLiteOpenHelper(context.applicationContext, "
     }
 
     override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
-        // W1: schema migration strategy to be defined in 23.5 before public release.
+        // Explicit migration policy: never silently drop user tables.
+        // Future versions add additive ALTER TABLE migrations here with explicit user backup notice.
+        if (newVersion > oldVersion) {
+            db.execSQL("CREATE INDEX IF NOT EXISTS idx_session_completed ON session_result(completed_at)")
+        }
     }
 
-    fun localUserId(): String {
-        // Placeholder bound to first-launch generated local_user_id; never derived from device identifiers.
-        return readOrCreateLocalId()
-    }
+    fun localUserId(): String = readOrCreateLocalId()
 
     private fun readOrCreateLocalId(): String {
         readableDatabase.rawQuery("SELECT local_user_id FROM identity LIMIT 1", null).use { c ->
@@ -59,8 +85,203 @@ class LocalDb(context: Context) : SQLiteOpenHelper(context.applicationContext, "
         val id = "lu_" + java.util.UUID.randomUUID().toString().replace("-", "")
         writableDatabase.execSQL(
             "INSERT INTO identity (local_user_id, created_at, consent_version) VALUES (?, ?, ?)",
-            arrayOf<Any>(id, System.currentTimeMillis(), "w1")
+            arrayOf<Any>(id, System.currentTimeMillis(), "v1.0")
         )
         return id
+    }
+
+    fun setConsentVersion(version: String) {
+        writableDatabase.execSQL("UPDATE identity SET consent_version = ?", arrayOf<Any>(version))
+    }
+
+    fun consentVersion(): String {
+        readableDatabase.rawQuery("SELECT consent_version FROM identity LIMIT 1", null).use { c ->
+            if (c.moveToFirst()) return c.getString(0)
+        }
+        return ""
+    }
+
+    fun upsertDsr(row: DsrRow) {
+        val cv = ContentValues().apply {
+            put("item_id", row.itemId)
+            put("difficulty", row.difficulty)
+            put("stability", row.stability)
+            put("retrievability", row.retrievability)
+            put("due_at", row.dueAt)
+            put("reps", row.reps)
+            put("lapses", row.lapses)
+            put("updated_at", System.currentTimeMillis())
+        }
+        writableDatabase.insertWithOnConflict("dsr_state", null, cv, SQLiteDatabase.CONFLICT_REPLACE)
+    }
+
+    fun dsrRow(itemId: String): DsrRow? {
+        readableDatabase.rawQuery(
+            "SELECT item_id,difficulty,stability,retrievability,due_at,reps,lapses FROM dsr_state WHERE item_id=?",
+            arrayOf(itemId)
+        ).use { c ->
+            if (!c.moveToFirst()) return null
+            return DsrRow(
+                c.getString(0), c.getDouble(1), c.getDouble(2), c.getDouble(3),
+                c.getLong(4), c.getInt(5), c.getInt(6)
+            )
+        }
+    }
+
+    fun dueItems(now: Long = System.currentTimeMillis(), limit: Int = 50): List<String> {
+        val out = mutableListOf<String>()
+        readableDatabase.rawQuery(
+            "SELECT item_id FROM dsr_state WHERE due_at <= ? ORDER BY due_at ASC LIMIT ?",
+            arrayOf(now.toString(), limit.toString())
+        ).use { c ->
+            while (c.moveToNext()) out.add(c.getString(0))
+        }
+        return out
+    }
+
+    fun insertSession(
+        sessionId: String, taskId: String, startedAt: Long, completedAt: Long?,
+        intelligibility: Int?, hintLevel: Int, repaired: Boolean,
+        selfRating: Int?, degradedMode: String?
+    ) {
+        val cv = ContentValues().apply {
+            put("session_id", sessionId)
+            put("task_id", taskId)
+            put("started_at", startedAt)
+            if (completedAt != null) put("completed_at", completedAt)
+            if (intelligibility != null) put("intelligibility", intelligibility)
+            put("hint_level", hintLevel)
+            put("repaired", if (repaired) 1 else 0)
+            if (selfRating != null) put("self_rating", selfRating)
+            if (degradedMode != null) put("degraded_mode", degradedMode)
+        }
+        writableDatabase.insertWithOnConflict("session_result", null, cv, SQLiteDatabase.CONFLICT_IGNORE)
+    }
+
+    fun sessionCount(): Int {
+        readableDatabase.rawQuery("SELECT COUNT(*) FROM session_result", null).use { c ->
+            return if (c.moveToFirst()) c.getInt(0) else 0
+        }
+    }
+
+    fun bandHistory(taskId: String, limit: Int = 5): List<Int> {
+        val out = mutableListOf<Int>()
+        readableDatabase.rawQuery(
+            "SELECT intelligibility FROM session_result WHERE task_id=? AND intelligibility IS NOT NULL ORDER BY started_at DESC LIMIT ?",
+            arrayOf(taskId, limit.toString())
+        ).use { c ->
+            while (c.moveToNext()) out.add(c.getInt(0))
+        }
+        return out
+    }
+
+    fun allBands(): List<Int> {
+        val out = mutableListOf<Int>()
+        readableDatabase.rawQuery(
+            "SELECT intelligibility FROM session_result WHERE intelligibility IS NOT NULL ORDER BY started_at DESC LIMIT 100",
+            null
+        ).use { c ->
+            while (c.moveToNext()) out.add(c.getInt(0))
+        }
+        return out
+    }
+
+    fun insertEngagement(eventType: String, occurredAt: Long, evidenceRef: String? = null) {
+        val cv = ContentValues().apply {
+            put("event_id", "eve_" + java.util.UUID.randomUUID().toString().replace("-", ""))
+            put("event_type", eventType)
+            put("occurred_at", occurredAt)
+            if (evidenceRef != null) put("evidence_ref", evidenceRef)
+        }
+        writableDatabase.insert("engagement_event", null, cv)
+    }
+
+    fun engagementCounts(): Map<String, Int> {
+        val out = mutableMapOf<String, Int>()
+        readableDatabase.rawQuery(
+            "SELECT event_type, COUNT(*) FROM engagement_event GROUP BY event_type", null
+        ).use { c ->
+            while (c.moveToNext()) out[c.getString(0)] = c.getInt(1)
+        }
+        return out
+    }
+
+    fun insertFeedbackEvidence(
+        evidenceId: String, sessionId: String, dimension: String,
+        toneTier: String, intensity: String, ruleId: String, createdAt: Long
+    ) {
+        val cv = ContentValues().apply {
+            put("evidence_id", evidenceId)
+            put("session_id", sessionId)
+            put("dimension", dimension)
+            put("tone_tier", toneTier)
+            put("intensity", intensity)
+            put("rule_id", ruleId)
+            put("created_at", createdAt)
+        }
+        writableDatabase.insertWithOnConflict("feedback_evidence", null, cv, SQLiteDatabase.CONFLICT_IGNORE)
+    }
+
+    fun weeklyT3Count(now: Long = System.currentTimeMillis()): Int {
+        val weekAgo = now - 7L * 24 * 60 * 60 * 1000
+        readableDatabase.rawQuery(
+            "SELECT COUNT(*) FROM feedback_evidence WHERE tone_tier='T3' AND created_at >= ?",
+            arrayOf(weekAgo.toString())
+        ).use { c ->
+            return if (c.moveToFirst()) c.getInt(0) else 0
+        }
+    }
+
+    fun feedbackEvidenceCount(): Int {
+        readableDatabase.rawQuery("SELECT COUNT(*) FROM feedback_evidence", null).use { c ->
+            return if (c.moveToFirst()) c.getInt(0) else 0
+        }
+    }
+
+    /** DB-U payload: strictly 8 whitelisted keys, hour bucket only, no audio/transcript/item trace. */
+    fun buildWhitelistSnapshot(
+        levelBand: String, levelUncertainty: Double,
+        dimensionVector: Map<String, Double>,
+        masteryProgress: Map<String, Int>,
+        engagementSummary: Map<String, Int>,
+        bucket: String
+    ): Map<String, Any?> {
+        val seq = (lastSnapshotSeq() ?: 0) + 1
+        val payload = mapOf<String, Any?>(
+            "snapshot_seq" to seq,
+            "account_id_hash" to "",
+            "level_band" to levelBand,
+            "level_uncertainty" to levelUncertainty,
+            "dimension_vector" to dimensionVector,
+            "mastery_progress" to masteryProgress,
+            "engagement_summary" to engagementSummary,
+            "created_at_bucket" to bucket
+        )
+        require(payload.size == SNAPSHOT_FIELDS)
+        return payload
+    }
+
+    private fun lastSnapshotSeq(): Int? {
+        readableDatabase.rawQuery("SELECT MAX(snapshot_seq) FROM sync_queue", null).use { c ->
+            if (c.moveToFirst() && !c.isNull(0)) return c.getInt(0)
+        }
+        return null
+    }
+
+    fun queuedSnapshotCount(): Int {
+        readableDatabase.rawQuery("SELECT COUNT(*) FROM sync_queue WHERE acked=0", null).use { c ->
+            return if (c.moveToFirst()) c.getInt(0) else 0
+        }
+    }
+
+    /** One-tap deletion of all DB-L learning data; returns to first-launch state. */
+    fun clearAll() {
+        val db = writableDatabase
+        db.execSQL("DELETE FROM feedback_evidence")
+        db.execSQL("DELETE FROM engagement_event")
+        db.execSQL("DELETE FROM session_result")
+        db.execSQL("DELETE FROM dsr_state")
+        db.execSQL("DELETE FROM sync_queue")
+        db.execSQL("DELETE FROM identity")
     }
 }

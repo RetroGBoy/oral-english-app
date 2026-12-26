@@ -8,6 +8,8 @@ plugins {
 
 // Single source of truth: copy platform-neutral contracts from app/core into assets/core.
 val coreSpecDir = file("${project.projectDir}/../../core")
+val contentDir = file("${project.projectDir}/../../../content")
+
 tasks.register<Copy>("syncCoreContracts") {
     val outDir = layout.buildDirectory.dir("generated/assets/core")
     doFirst { delete(outDir) }
@@ -21,6 +23,19 @@ tasks.register<Copy>("syncCoreContracts") {
     into(outDir)
 }
 
+// Bundle self-authored v0.2 DB-K sources and dual-label synthesized audio.
+tasks.register<Copy>("syncContentAssets") {
+    val outDir = layout.buildDirectory.dir("generated/assets/content")
+    doFirst { delete(outDir) }
+    from(File(contentDir, "manifest/asset_manifest.v0.2.json")) { into("manifest") }
+    from(File(contentDir, "lexicon/chunk_seed_v0.2.json")) { into("lexicon") }
+    from(File(contentDir, "scenes/scene_seed_v0.2.json")) { into("scenes") }
+    from(File(contentDir, "prompts/prompt_seed_v0.2.json")) { into("prompts") }
+    from(File(contentDir, "minimal_pairs/minimal_pairs_v0.2.json")) { into("minimal_pairs") }
+    from(File(contentDir, "audio/v0.2")) { into("audio/v0.2") }
+    into(outDir)
+}
+
 android {
     namespace = "com.oralenglish.app"
     compileSdk = 35
@@ -29,12 +44,13 @@ android {
         applicationId = "com.oralenglish.app"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "0.1.0-w1"
+        versionCode = 2
+        versionName = "0.2.0-w2"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     buildFeatures { compose = true }
+    androidResources { noCompress += "wav" }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
@@ -63,4 +79,7 @@ dependencies {
 }
 
 tasks.matching { it.name == "preBuild" || (it.name.startsWith("merge") && it.name.endsWith("Assets")) }
-    .configureEach { dependsOn("syncCoreContracts") }
+    .configureEach {
+        dependsOn("syncCoreContracts")
+        dependsOn("syncContentAssets")
+    }

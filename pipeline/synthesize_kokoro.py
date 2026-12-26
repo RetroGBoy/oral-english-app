@@ -34,6 +34,7 @@ def main() -> int:
     ap.add_argument("--voice", default="af_alloy")
     ap.add_argument("--lang", default="a")
     ap.add_argument("--out", default="content/audio")
+    ap.add_argument("--lexicon", default=LEXICON)
     args = ap.parse_args()
 
     try:
@@ -42,7 +43,7 @@ def main() -> int:
         print("ERROR: kokoro package is required", exc, file=sys.stderr)
         return 2
 
-    items = json.load(open(LEXICON, encoding="utf-8"))["items"][: args.limit]
+    items = json.load(open(os.path.join(ROOT, args.lexicon), encoding="utf-8"))["items"][: args.limit]
     out_dir = os.path.join(ROOT, args.out)
     os.makedirs(out_dir, exist_ok=True)
     pipeline = KPipeline(lang_code=args.lang)

@@ -7,12 +7,20 @@ import os
 import sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-SOURCES = [
-    "content/lexicon/chunk_seed_v0.1.json",
-    "content/scenes/scene_seed_v0.1.json",
-    "content/prompts/prompt_seed_v0.1.json",
-    "content/minimal_pairs/minimal_pairs_v0.1.json",
-]
+VERSION_SOURCES = {
+    "0.1": [
+        "content/lexicon/chunk_seed_v0.1.json",
+        "content/scenes/scene_seed_v0.1.json",
+        "content/prompts/prompt_seed_v0.1.json",
+        "content/minimal_pairs/minimal_pairs_v0.1.json",
+    ],
+    "0.2": [
+        "content/lexicon/chunk_seed_v0.2.json",
+        "content/scenes/scene_seed_v0.2.json",
+        "content/prompts/prompt_seed_v0.2.json",
+        "content/minimal_pairs/minimal_pairs_v0.2.json",
+    ],
+}
 REQUIRED_KEYS = {"origin", "source_id", "license", "review_status", "ai_generated_flag"}
 
 
@@ -27,12 +35,15 @@ def sha256(path):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true", help="only validate & hash, no synthesis")
-    ap.add_argument("--out", default="content/manifest/asset_manifest.v0.1.json")
+    ap.add_argument("--version", default="0.2", choices=sorted(VERSION_SOURCES))
+    ap.add_argument("--out", default=None)
     args = ap.parse_args()
+    out = args.out or f"content/manifest/asset_manifest.v{args.version}.json"
+    sources = VERSION_SOURCES[args.version]
 
     entries = []
     total_items = 0
-    for rel in SOURCES:
+    for rel in sources:
         p = os.path.join(ROOT, rel)
         assert os.path.isfile(p), rel
         data = json.load(open(p, encoding="utf-8"))
@@ -48,24 +59,25 @@ def main():
             "license": "MIT", "origin": "self_authored", "ai_generated_flag": True,
         })
 
-    audio_manifest_path = os.path.join(ROOT, "content", "audio", "audio_manifest.json")
+    audio_rel_dir = "content/audio" if args.version == "0.1" else f"content/audio/v{args.version}"
+    audio_manifest_path = os.path.join(ROOT, audio_rel_dir, "audio_manifest.json")
     audio_assets = []
     if os.path.isfile(audio_manifest_path):
         am = json.load(open(audio_manifest_path, encoding="utf-8"))
         for a in am["assets"]:
-            wav = os.path.join(ROOT, "content", "audio", f"{a['asset_id'].replace('aud_', '')}.wav")
+            wav = os.path.join(ROOT, audio_rel_dir, f"{a['asset_id'].replace('aud_', '')}.wav")
             assert os.path.isfile(wav), wav
             assert sha256(wav) == a["sha256"], a["asset_id"]
             assert a["ai_generated_flag"] is True and a["model_id"] and a["license_id"]
             audio_assets.append(a)
 
     manifest = {
-        "version": "0.1.0",
+        "version": f"{args.version}.0",
         "generated_by": "pipeline/build_assets.py",
         "audio_synthesis": {
             "model_id": "kokoro-82m", "license_id": "Apache-2.0",
             "dual_label": True, "voice_profile_id": "neutral_en_v1",
-            "audio_dir": "content/audio",
+            "audio_dir": audio_rel_dir,
             "status": "synthesized" if audio_assets else ("dry_run" if args.dry_run else "pending_weights"),
         },
         "sources": entries,
@@ -73,12 +85,12 @@ def main():
         "total_authored_items": total_items,
         "capacity_budget_mb": {"core_offline_package": [160, 220], "full_12_domain_packages": [500, 1500]},
     }
-    out = os.path.join(ROOT, args.out)
-    os.makedirs(os.path.dirname(out), exist_ok=True)
-    with open(out, "w", encoding="utf-8") as f:
+    out_path = os.path.join(ROOT, out)
+    os.makedirs(os.path.dirname(out_path), exist_ok=True)
+    with open(out_path, "w", encoding="utf-8") as f:
         json.dump(manifest, f, ensure_ascii=False, indent=2)
         f.write("\n")
-    print(f"OK: {total_items} authored items, {len(entries)} sources hashed -> {args.out}")
+    print(f"OK: {total_items} authored items, {len(entries)} sources hashed -> {out}")
     if not args.dry_run:
         print("NOTE: install kokoro-onnx and pin model weights/sha256 in models/README.md before synthesis.")
     return 0

@@ -1,0 +1,13 @@
+{
+  "asset_id": "aud_ck_024",
+  "text": "I'll pay by card",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 2.3,
+  "sha256": "109ad26ae2414abefa8f53c613e5d2fcaa6a79d8c05af5c3797e1dd5d1780611"
+}

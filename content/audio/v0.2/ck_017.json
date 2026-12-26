@@ -1,0 +1,13 @@
+{
+  "asset_id": "aud_ck_017",
+  "text": "I left my umbrella on the bus",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 2.525,
+  "sha256": "2c57357c05aab56e242a3bf32dc210f2e111090380f530a2a3ab143470f0cf33"
+}

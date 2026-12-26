@@ -1,0 +1,13 @@
+{
+  "asset_id": "aud_ck_007",
+  "text": "I'm afraid I got the wrong train",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 3.025,
+  "sha256": "f86263d3619c3edd7eb5d5ac147c294461ed098ac5aa912ee5813908b5fa9c1f"
+}

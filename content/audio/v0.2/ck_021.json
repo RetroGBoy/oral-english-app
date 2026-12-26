@@ -1,0 +1,13 @@
+{
+  "asset_id": "aud_ck_021",
+  "text": "Does this come in a smaller size?",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 2.875,
+  "sha256": "dfc7f8fb60f052dcc72dfcec339d9268d74e9bc2e5cf53b7b8d00e74f1bfd4de"
+}

@@ -1,0 +1,13 @@
+{
+  "asset_id": "aud_ck_010",
+  "text": "Still or sparkling water?",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 2.65,
+  "sha256": "12605cdd3f4e95173e480e1f846cdb9676c8f9b5dd830195b28c7b619a264b59"
+}

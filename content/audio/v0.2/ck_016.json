@@ -1,0 +1,13 @@
+{
+  "asset_id": "aud_ck_016",
+  "text": "Do you have anything gluten-free?",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 2.825,
+  "sha256": "3cc3385ada22a611d277ade3476785db8c9b284617b1fb877c2df197e19e22cf"
+}

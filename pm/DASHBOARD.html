@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OralEnglish · PM 进度看板（W2）</title>
+<style>
+:root{--bg:#f6f8fb;--card:#fff;--fg:#152238;--muted:#5c6b82;--line:#dfe6f0;--blue:#2563eb;--blue-bg:#eaf1ff;--green:#15803d;--green-bg:#e8f7ee;--amber:#b45309;--amber-bg:#fef3e2;--red:#b91c1c;--red-bg:#feecec}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 20px 60px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:22px}
+h1{font-size:26px;margin:0 0 4px}
+.sub{color:var(--muted);font-size:13px}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600}
+.b-done{background:var(--green-bg);color:var(--green)}
+.b-wip{background:var(--amber-bg);color:var(--amber)}
+.b-open{background:var(--red-bg);color:var(--red)}
+.b-info{background:var(--blue-bg);color:var(--blue)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-bottom:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.kpi .n{font-size:30px;font-weight:700;line-height:1.2}
+.kpi .l{color:var(--muted);font-size:13px;margin-top:4px}
+h2{font-size:18px;margin:28px 0 12px;display:flex;align-items:center;gap:8px}
+h2::before{content:"";width:4px;height:18px;background:var(--blue);border-radius:2px}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:14px}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#f0f4fa;font-weight:600;color:#33445f}
+tr:last-child td{border-bottom:none}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;color:#33445f}
+.note{border-left:3px solid var(--amber);background:var(--amber-bg);padding:12px 16px;border-radius:0 10px 10px 0;margin:12px 0;color:#7c3a06}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+ul{margin:6px 0 0;padding-left:20px}
+li{margin:3px 0}
+code{background:#eef2f8;padding:1px 5px;border-radius:4px;font-size:12.5px}
+footer{margin-top:32px;color:var(--muted);font-size:12px;border-top:1px solid var(--line);padding-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div>
+    <h1>OralEnglish · 项目管理看板</h1>
+    <div class="sub">唯一设计依据：英语口语练习APP完整方案.html v12.0 · 工程契约：app/core/spec · 更新日期 2026-12-26 · 版本 0.2.0-w2</div>
+  </div>
+  <div><span class="badge b-done">W2 功能性 MVP 已构建</span> <span class="badge b-open">真机/法务门禁未执行</span></div>
+</header>
+
+<div class="note">
+  <strong>对 W1 的诚实结论：</strong>W1 的 APK 是<strong>框架性验证文件</strong>，仅含静态 SessionScreen，没有录音、播放、导航、题库、成绩页与门禁；<strong>功能结构当时并未搭建完成</strong>。W2 已按 PM 制补齐治理与 49 份配套，交付 <strong>0.2.0-w2 功能性 MVP APK</strong>（11MB），六条核心用户旅程在代码与自动化层闭环；真机性能、法务与心理测量门禁仍保持 OPEN。
+</div>
+
+<div class="grid">
+  <div class="card kpi"><div class="n">108 条</div><div class="l">自产内容 v0.2（60 词块 / 18 情境 / 18 题卡 / 12 最小对立）</div></div>
+  <div class="card kpi"><div class="n">24 条</div><div class="l">Kokoro-82M 构建期合成示范音（16kHz 单声道，双标识）</div></div>
+  <div class="card kpi"><div class="n">6 / 6</div><div class="l">核心用户旅程 W2 目标（启动/内容/训练/复习/测评/成果）</div></div>
+  <div class="card kpi"><div class="n">29 项</div><div class="l">M0 法务复核 + 真机压测 + 心理测量 = 外部门禁 OPEN</div></div>
+</div>
+
+<h2>四条不可破硬约束与工程落点</h2>
+<table>
+<tr><th style="width:60px">#</th><th>约束</th><th>工程落点</th><th>状态</th></tr>
+<tr><td class="mono">H1</td><td>音频 / 声纹 / ASR 转写 / 逐题行为零上传</td><td><code>AudioHandle</code> 不可序列化且仅内存；DB-U 恰好 8 字段；CI 断言 1/2/3</td><td><span class="badge b-done">自动化已验</span></td></tr>
+<tr><td class="mono">H2</td><td>零外部内容版权与 ZELD 自产溯源</td><td>manifest 逐件必填 7 项元数据；Kokoro(Apache-2.0) 构建期合成 + AI 双标识</td><td><span class="badge b-done">自动化已验</span></td></tr>
+<tr><td class="mono">H3</td><td>数据边界与同意可独立核验；未成年人关闭分享</td><td>年龄门禁、同意版本、8 字段预览、零上传自检、一键删除</td><td><span class="badge b-wip">W2 端侧实现</span></td></tr>
+<tr><td class="mono">H4</td><td>仅以延迟保持与真实迁移结案</td><td>禁用词扫描；七组 A/B 与心理测量方案（外部门禁）</td><td><span class="badge b-open">试测待执行</span></td></tr>
+</table>
+
+<h2>WBS 里程碑进展</h2>
+<table>
+<tr><th style="width:80px">迭代</th><th>主题</th><th>核心交付</th><th>状态</th></tr>
+<tr><td class="mono">W1</td><td>契约与地基</td><td>5 份 spec + 2 份 schema + 8 个参考引擎 + 内容种子 + 框架 APK</td><td><span class="badge b-done">DONE（框架）</span></td></tr>
+<tr><td class="mono">W2</td><td>Android 功能性 MVP</td><td>PM 治理 + 49 份配套 + 内容 v0.2（108 条/24 音频）+ 六条旅程 + 真实录音与端侧比对</td><td><span class="badge b-done">DONE（自动化全绿）</span></td></tr>
+<tr><td class="mono">W3</td><td>端侧识别与纠音</td><td>sherpa-onnx + ORT Mobile；最小对立专项；真机性能基线</td><td><span class="badge b-info">TODO</span></td></tr>
+<tr><td class="mono">W4</td><td>内容与 IRT 深化</td><td>v0.3 全梯度、题库标定、内容原子切换与回滚</td><td><span class="badge b-info">TODO</span></td></tr>
+<tr><td class="mono">W5</td><td>最小同步后端</td><td>8 字段 API、冲突处理、撤回删除级联、抓包复检</td><td><span class="badge b-info">TODO</span></td></tr>
+<tr><td class="mono">W6</td><td>情绪价值校准</td><td>七组 A/B、心理测量信度与 DIF、情绪安全试测</td><td><span class="badge b-info">TODO</span></td></tr>
+<tr><td class="mono">W7</td><td>iOS 接入</td><td>共用 app/core 契约，SwiftUI + Keychain/Core ML</td><td><span class="badge b-info">TODO</span></td></tr>
+<tr><td class="mono">W8</td><td>真机 / 法务 / 发布</td><td>M-1 性能、M0 逐源复核、商店过审</td><td><span class="badge b-open">外部阻塞</span></td></tr>
+</table>
+
+<h2>六条核心用户旅程（W2 验收基线）</h2>
+<table>
+<tr><th style="width:60px">编号</th><th>旅程</th><th>W1</th><th>W2</th></tr>
+<tr><td class="mono">J1</td><td>启动 → 年龄门禁 → 同意 → 本地 ID → 今日训练</td><td>✗</td><td><span class="badge b-done">已实现</span></td></tr>
+<tr><td class="mono">J2</td><td>内容筛选 → 英文直连情境 → 点选释义 → AI 示范音播放与溯源</td><td>部分</td><td><span class="badge b-done">已实现</span></td></tr>
+<tr><td class="mono">J3</td><td>任务 → 准备 → 真实录音 → 本机特征比对 → 证据反馈 → 修复重试 → 总结</td><td>✗</td><td><span class="badge b-done">已实现</span></td></tr>
+<tr><td class="mono">J4</td><td>到期复习队列 → 完成 → DSR 更新 → 重启保留</td><td>✗</td><td><span class="badge b-done">已实现</span></td></tr>
+<tr><td class="mono">J5</td><td>等级测评 → θ 更新 → 样本不足显示 data_accumulating</td><td>✗</td><td><span class="badge b-done">已实现</span></td></tr>
+<tr><td class="mono">J6</td><td>成果四维趋势 → 设置页自检 / 8 字段预览 / 导出 / 删除</td><td>✗</td><td><span class="badge b-done">已实现</span></td></tr>
+</table>
+
+<h2>自动化验证门禁</h2>
+<div class="two">
+<div class="card">
+<strong>五道 CI 断言</strong>
+<ul>
+<li>零上传字段交集为空（<code>validate_contract.py</code>）</li>
+<li>DB-U 载荷恰好 8 字段（<code>test_zero_upload.py</code>）</li>
+<li>禁用词与敏感日志扫描为 0（<code>scan_forbidden.py</code>）</li>
+<li>SBOM / NOTICES 一致（<code>sbom_notice.py</code>）</li>
+<li>APK 契约与 v0.2 资产核验（<code>test_apk_assets.py</code> / <code>test_w2_delivery.py</code>）</li>
+</ul>
+</div>
+<div class="card">
+<strong>验证命令与结果</strong>
+<ul>
+<li><code>python3 -m pytest -q</code> → 29 passed</li>
+<li><code>gradle assembleDebug testDebugUnitTest</code> → BUILD SUCCESSFUL（5 JVM tests）</li>
+<li><code>pipeline/quality_check.py</code> → 8/8 与 24/24 音频达标</li>
+<li>APK：<code>app-debug.apk</code> 0.2.0-w2，含 assets/core + v0.2 内容</li>
+</ul>
+</div>
+</div>
+
+<h2>外部门禁（不以代码或文档替代）</h2>
+<table>
+<tr><th>门禁</th><th>通过条件</th><th>当前</th></tr>
+<tr><td>M-1 真机性能</td><td>中端机内存峰值 / P95 / 电量 / 包容量，见 <code>docs/25_DEVICE_QA_CHECKLIST.md</code></td><td><span class="badge b-open">未执行</span></td></tr>
+<tr><td>M0 法务复核</td><td>29 项逐源复核、上游署名、隐私政策与 PIA 签字</td><td><span class="badge b-open">未执行</span></td></tr>
+<tr><td>心理测量</td><td>信度 / 效度 / DIF / 情绪安全试测报告签字</td><td><span class="badge b-open">未执行</span></td></tr>
+<tr><td>远端托管与上架</td><td>GitHub OAuth 授权、备案、商店素材与过审</td><td><span class="badge b-open">待授权</span></td></tr>
+</table>
+
+<h2>配套文档集（49 份，均为具体可执行需求）</h2>
+<div class="two">
+<div class="card">
+<strong>PM 治理（14 份）</strong>
+<p class="mono">pm/00_CHARTER · 01_WBS · 02_BACKLOG(57条需求/42条P0/36条P0已DONE) · 03_SPRINT_PLAN · 04_STATUS · 05_RISK_REGISTER(13项) · 06_DEFINITION_OF_DONE · 07_ACCEPTANCE_MATRIX · 08_ISSUE_LOG(8项) · 09_DECISION_LOG(10条ADR) · 10_RESOURCE_PLAN · 11_RELEASE_PLAN · 12_MEETING_CADENCE · DASHBOARD.html</p>
+</div>
+<div class="card">
+<strong>产品 / 技术 / 合规 / 测试（26 份）</strong>
+<p class="mono">docs/00_README … 25_DEVICE_QA_CHECKLIST：PRD、信息架构、UI/UX、内容生产、音频、数据字典、同步契约、隐私政策、同意文案、PIA、未成年人保护、测试策略、测试用例库、发布运维、七组A/B、心理测量、错误码、文案台账、无障碍、崩溃日志、商店素材、客服申诉、内容审核SOP、开源治理、真机清单</p>
+</div>
+</div>
+<div class="two" style="margin-top:14px">
+<div class="card">
+<strong>模块级需求规格（5 份）</strong>
+<p class="mono">requirements/SRS-01 身份与隐私 · SRS-02 内容浏览 · SRS-03 会话与端侧评测 · SRS-04 DSR/等级/成果 · SRS-05 同步预览</p>
+</div>
+<div class="card">
+<strong>架构与状态机（2 份）</strong>
+<p class="mono">design/01_STATE_FLOWS.md（会话/同步/版本/年龄门禁 Mermaid） · design/02_ARCHITECTURE.md（数据边界图）</p>
+</div>
+</div>
+
+<footer>本看板与仓库代码同源；凡外部门禁均保持 OPEN，不计入完成率。唯一设计事实源：英语口语练习APP完整方案.html v12.0。</footer>
+</div>
+</body>
+</html>

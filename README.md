@@ -47,11 +47,21 @@ compliance/            # SBOM、NOTICES.md、PIA、29 项 M0 待补核
 tests/                 # 契约、零上传、禁用词与合成质检断言
 ```
 
-## 5. W1 起步状态与本地运行
+## 5. 当前状态（0.2.0-w2）与本地运行
 
-已落地：许可白名单与台账、SBOM/NOTICES 生成、五道 CI 断言脚本、DB-L/DB-U 契约、Android 骨架、首批自产内容 v0.1 样例、合成流水线 dry-run。
+**W1（0.1.0-w1）是框架性验证 APK**：仅静态 `SessionScreen`，无录音、播放、导航、题库、成绩页与门禁。
+**W2（0.2.0-w2）是功能性 MVP APK（11MB）**：5 Tab 导航、年龄门禁/同意、内容点选释义与 AI 示范音播放、真实 AudioRecord 录音、端侧信号特征比对与证据绑定反馈、修复重试/降级自评、DSR 复习队列、等级模拟、成果四维、设置/自检/8 字段预览/导出/一键删除；内置 108 条自产内容与 24 条双标识合成音频。
+**外部门禁仍 OPEN**：中端真机压测、法务 29 项 M0 复核、心理测量、云同步（W5）。详见 `pm/04_STATUS.md` 与 `pm/DASHBOARD.html`。
+
+配套体系：`pm/`（14 份治理 + 看板）、`docs/`（26 份产品/技术/合规/测试）、`requirements/`（5 份 SRS）、`design/`（2 份状态机与架构图）。
 
 ```bash
+# 全新 clone 首次构建前：用开放许可模型构建期合成示范音（WAV 不入库）
+python3 pipeline/synthesize_kokoro.py --lexicon content/lexicon/chunk_seed_v0.1.json --limit 8 --out content/audio
+python3 pipeline/synthesize_kokoro.py --lexicon content/lexicon/chunk_seed_v0.2.json --limit 24 --out content/audio/v0.2
+python3 pipeline/build_assets.py --version 0.1 --dry-run
+python3 pipeline/build_assets.py --version 0.2 --dry-run
+
 python3 app/core/scripts/validate_contract.py
 python3 app/core/scripts/sbom_notice.py
 python3 app/core/scripts/scan_forbidden.py

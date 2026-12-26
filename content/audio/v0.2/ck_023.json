@@ -1,0 +1,13 @@
+{
+  "asset_id": "aud_ck_023",
+  "text": "Is there a fitting room?",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 2.3,
+  "sha256": "0fd8e847f1de054e58c503633a28108a053bd48cc259b2ff196cdcff2fcaa222"
+}

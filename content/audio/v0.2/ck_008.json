@@ -1,0 +1,13 @@
+{
+  "asset_id": "aud_ck_008",
+  "text": "Is there a lift to the exit?",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 2.65,
+  "sha256": "60d9b4dd18289a83a70dbd2a13748d46e86baa8eaac4ae43fd7ea710a46c2760"
+}

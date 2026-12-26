@@ -1,0 +1,13 @@
+{
+  "asset_id": "aud_ck_019",
+  "text": "Could you hold this for a moment?",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 2.625,
+  "sha256": "8e261feb7421aea0b4b3024e890b46c28fe1532a2aa96501f50e2b76d48fcace"
+}

@@ -1,0 +1,13 @@
+{
+  "asset_id": "aud_ck_022",
+  "text": "Can I try this on?",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 2.3,
+  "sha256": "99e63cfb4aa4f0b006bb4b339ff7aef5223a8cffff6ca73e02b99c9e5a69377e"
+}

@@ -1,0 +1,13 @@
+{
+  "asset_id": "aud_ck_005",
+  "text": "I'd like a one-way ticket, please",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 3.05,
+  "sha256": "821c61c2b1be3610850a53f20eb335dd8adbaabe5367739faed0f990b01b5b08"
+}

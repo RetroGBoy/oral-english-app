@@ -1,0 +1,13 @@
+{
+  "asset_id": "aud_ck_014",
+  "text": "I'll go with the house special",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 2.575,
+  "sha256": "b20cb1c7dc43482cda8ed7458475978358cbbada59c94dbb7ae82783a0a66363"
+}
