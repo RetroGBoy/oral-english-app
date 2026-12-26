@@ -1,0 +1,75 @@
+#!/usr/bin/env python3
+"""Build-time asset pipeline: hash authored sources, emit manifest, optionally synthesize audio."""
+import argparse
+import hashlib
+import json
+import os
+import sys
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+SOURCES = [
+    "content/lexicon/chunk_seed_v0.1.json",
+    "content/scenes/scene_seed_v0.1.json",
+    "content/prompts/prompt_seed_v0.1.json",
+    "content/minimal_pairs/minimal_pairs_v0.1.json",
+]
+REQUIRED_KEYS = {"origin", "source_id", "license", "review_status", "ai_generated_flag"}
+
+
+def sha256(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(65536), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--dry-run", action="store_true", help="only validate & hash, no synthesis")
+    ap.add_argument("--out", default="content/manifest/asset_manifest.v0.1.json")
+    args = ap.parse_args()
+
+    entries = []
+    total_items = 0
+    for rel in SOURCES:
+        p = os.path.join(ROOT, rel)
+        assert os.path.isfile(p), rel
+        data = json.load(open(p, encoding="utf-8"))
+        items = data.get("items", [])
+        for item in items:
+            missing = REQUIRED_KEYS - set(item)
+            assert not missing, (rel, item.get("id"), missing)
+            assert item["origin"] == "self_authored", (rel, item.get("id"))
+            assert item["ai_generated_flag"] is True, (rel, item.get("id"))
+        total_items += len(items)
+        entries.append({
+            "path": rel, "sha256": sha256(p), "item_count": len(items),
+            "license": "MIT", "origin": "self_authored", "ai_generated_flag": True,
+        })
+
+    manifest = {
+        "version": "0.1.0",
+        "generated_by": "pipeline/build_assets.py",
+        "audio_synthesis": {
+            "model_id": "kokoro-82m", "license_id": "Apache-2.0",
+            "dual_label": True, "voice_profile_id": "neutral_en_v1",
+            "audio_dir": "content/audio", "status": "dry_run" if args.dry_run else "pending_weights",
+        },
+        "sources": entries,
+        "total_authored_items": total_items,
+        "capacity_budget_mb": {"core_offline_package": [160, 220], "full_12_domain_packages": [500, 1500]},
+    }
+    out = os.path.join(ROOT, args.out)
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    with open(out, "w", encoding="utf-8") as f:
+        json.dump(manifest, f, ensure_ascii=False, indent=2)
+        f.write("\n")
+    print(f"OK: {total_items} authored items, {len(entries)} sources hashed -> {args.out}")
+    if not args.dry_run:
+        print("NOTE: install kokoro-onnx and pin model weights/sha256 in models/README.md before synthesis.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

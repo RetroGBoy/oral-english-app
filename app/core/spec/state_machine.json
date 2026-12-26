@@ -1,0 +1,63 @@
+{
+  "version": "1.0.0",
+  "machines": {
+    "session": {
+      "states": ["IDLE", "PREPARE", "CAPTURE", "ON_DEVICE_EVAL", "FEEDBACK", "REPAIR_RETRY", "SUMMARY", "DEGRADED", "ABORTED"],
+      "transitions": [
+        {"from": "IDLE", "to": "PREPARE", "event": "start_task"},
+        {"from": "PREPARE", "to": "CAPTURE", "event": "ready"},
+        {"from": "CAPTURE", "to": "ON_DEVICE_EVAL", "event": "audio_handle_in_memory"},
+        {"from": "ON_DEVICE_EVAL", "to": "FEEDBACK", "event": "eval_ok"},
+        {"from": "ON_DEVICE_EVAL", "to": "DEGRADED", "event": "eval_failed_or_low_battery"},
+        {"from": "FEEDBACK", "to": "REPAIR_RETRY", "event": "user_repair"},
+        {"from": "REPAIR_RETRY", "to": "FEEDBACK", "event": "repaired_eval"},
+        {"from": "FEEDBACK", "to": "SUMMARY", "event": "complete"},
+        {"from": "DEGRADED", "to": "SUMMARY", "event": "self_compare_complete"},
+        {"from": "CAPTURE", "to": "ABORTED", "event": "incoming_call_or_consent_revoked"}
+      ],
+      "invariants": [
+        "audio_handle is released on every terminal transition",
+        "no transition serializes audio_handle, mfcc, asr_transcript or item_level_sequence",
+        "DEGRADED mode = self_rating + original_audio_playback only, never cloud fallback"
+      ]
+    },
+    "sync": {
+      "states": ["LOCAL_ONLY", "QUEUED", "IN_FLIGHT", "ACKED", "CONFLICT", "REVOKED"],
+      "transitions": [
+        {"from": "LOCAL_ONLY", "to": "QUEUED", "event": "whitelist_validated"},
+        {"from": "QUEUED", "to": "IN_FLIGHT", "event": "network_ok_and_consent"},
+        {"from": "IN_FLIGHT", "to": "ACKED", "event": "server_ack"},
+        {"from": "IN_FLIGHT", "to": "QUEUED", "event": "network_error"},
+        {"from": "ACKED", "to": "CONFLICT", "event": "older_snapshot_received"},
+        {"from": "ANY", "to": "REVOKED", "event": "consent_revoked_or_account_deleted"}
+      ],
+      "invariants": [
+        "never silently overwrite DB-L with older cloud snapshot",
+        "conflict resolved by snapshot_seq + device priority + explicit user confirmation",
+        "REVOKED triggers cascading cloud deletion of all account_id_hash snapshots"
+      ]
+    },
+    "content_version": {
+      "states": ["ACTIVE", "VERIFYING", "STAGED", "SWITCHING", "ROLLBACK"],
+      "transitions": [
+        {"from": "ACTIVE", "to": "VERIFYING", "event": "new_manifest"},
+        {"from": "VERIFYING", "to": "STAGED", "event": "sha256_all_ok"},
+        {"from": "STAGED", "to": "SWITCHING", "event": "atomic_pointer_swap"},
+        {"from": "SWITCHING", "to": "ACTIVE", "event": "swap_ok"},
+        {"from": "SWITCHING", "to": "ROLLBACK", "event": "integrity_failure"},
+        {"from": "ROLLBACK", "to": "ACTIVE", "event": "previous_manifest_restored"}
+      ],
+      "invariants": ["dual directory + atomic pointer swap", "one-tap rollback to previous asset_manifest"]
+    },
+    "age_gate": {
+      "states": ["UNKNOWN", "ADULT", "MINOR", "CHILD_SENSITIVE"],
+      "transitions": [
+        {"from": "UNKNOWN", "to": "ADULT", "event": "age>=18"},
+        {"from": "UNKNOWN", "to": "MINOR", "event": "14<=age<18"},
+        {"from": "UNKNOWN", "to": "CHILD_SENSITIVE", "event": "age<14"},
+        {"from": "MINOR", "to": "CHILD_SENSITIVE", "event": "birthday_update"}
+      ],
+      "invariants": ["MINOR and CHILD_SENSITIVE permanently disable audio sharing and stranger social"]
+    }
+  }
+}

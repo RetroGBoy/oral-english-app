@@ -1,0 +1,57 @@
+{
+  "version": "0.1.0",
+  "generated_by": "pipeline/build_assets.py",
+  "audio_synthesis": {
+    "model_id": "kokoro-82m",
+    "license_id": "Apache-2.0",
+    "dual_label": true,
+    "voice_profile_id": "neutral_en_v1",
+    "audio_dir": "content/audio",
+    "status": "dry_run"
+  },
+  "sources": [
+    {
+      "path": "content/lexicon/chunk_seed_v0.1.json",
+      "sha256": "800c934a1bdd9b35cf7963940c5856006890e7d3385996f4cf6b177d607af714",
+      "item_count": 20,
+      "license": "MIT",
+      "origin": "self_authored",
+      "ai_generated_flag": true
+    },
+    {
+      "path": "content/scenes/scene_seed_v0.1.json",
+      "sha256": "d7f6ab5548265d84d164fff1b7d1de2ad6db69f9d795c6df9afe4d94bb4cbea5",
+      "item_count": 6,
+      "license": "MIT",
+      "origin": "self_authored",
+      "ai_generated_flag": true
+    },
+    {
+      "path": "content/prompts/prompt_seed_v0.1.json",
+      "sha256": "8fe39cfa94e8e46b5a450ce2d5debce941b8f5c329582b01e610f8db35d99aac",
+      "item_count": 6,
+      "license": "MIT",
+      "origin": "self_authored",
+      "ai_generated_flag": true
+    },
+    {
+      "path": "content/minimal_pairs/minimal_pairs_v0.1.json",
+      "sha256": "af0551af6d6488bea1da57619841ae2b1951f5384e579381565282135eb53cc4",
+      "item_count": 6,
+      "license": "MIT",
+      "origin": "self_authored",
+      "ai_generated_flag": true
+    }
+  ],
+  "total_authored_items": 38,
+  "capacity_budget_mb": {
+    "core_offline_package": [
+      160,
+      220
+    ],
+    "full_12_domain_packages": [
+      500,
+      1500
+    ]
+  }
+}

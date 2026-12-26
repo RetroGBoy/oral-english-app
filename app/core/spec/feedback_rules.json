@@ -1,0 +1,17 @@
+{
+  "version": "1.0.0",
+  "positioning": "Emotional value is a motivation mechanism that increases learning engagement; praise, celebration, results page and sharing are by-product layers.",
+  "constitution": ["fact_truth", "controllable_attribution", "no_comparison_to_others", "next_step_after_celebration"],
+  "intensity": {"E0": "support", "E1": "light_affirmation", "E2": "uplift", "E3": "highlight", "E4": "narrative"},
+  "tone_tiers": {"T1": "bright_restrained", "T2": "vivid_uplift", "T3": "slightly_exaggerated"},
+  "budget": {"T3_per_week_max": 2, "minor_mode_max_tone": "T1", "low_achievement_high_anxiety_max_tone": "T2"},
+  "engagement_dimensions": ["energy", "interest", "persistence", "emotional_safety"],
+  "forbidden_terms": [
+    "击败 ", "超过 85%", "好友榜第", "全服第", "接近母语者", "像母语者",
+    "ASR 裸分", "连续打卡碾压", "断签清零", "裂变系数", "拉新奖励",
+    "官方等效分", "预测雅思", "三天速成", "你真有天赋", "最棒", "第一名的实力"
+  ],
+  "required_evidence_binding": true,
+  "public_ranking_default": false,
+  "audio_share_default": false
+}

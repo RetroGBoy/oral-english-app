@@ -1,0 +1,83 @@
+{
+  "version": "0.1.0",
+  "items": [
+    {
+      "id": "sc_001",
+      "title": "At the station",
+      "en_prompt": "You need to reach Platform 4 but the sign is unclear. Ask a staff member.",
+      "domain": "travel",
+      "cefr_ref": "A1",
+      "origin": "self_authored",
+      "review_status": "draft",
+      "ai_generated_flag": true,
+      "source_id": "self_v0.1",
+      "license": "MIT",
+      "version": "0.1.0"
+    },
+    {
+      "id": "sc_002",
+      "title": "In a small cafe",
+      "en_prompt": "Order a drink and ask whether it is available without sugar.",
+      "domain": "daily",
+      "cefr_ref": "A1",
+      "origin": "self_authored",
+      "review_status": "draft",
+      "ai_generated_flag": true,
+      "source_id": "self_v0.1",
+      "license": "MIT",
+      "version": "0.1.0"
+    },
+    {
+      "id": "sc_003",
+      "title": "Hotel check-in",
+      "en_prompt": "Confirm your reservation time and ask about breakfast hours.",
+      "domain": "travel",
+      "cefr_ref": "A2",
+      "origin": "self_authored",
+      "review_status": "draft",
+      "ai_generated_flag": true,
+      "source_id": "self_v0.1",
+      "license": "MIT",
+      "version": "0.1.0"
+    },
+    {
+      "id": "sc_004",
+      "title": "Clarifying a plan",
+      "en_prompt": "Your friend spoke too fast. Ask for the last part again and confirm.",
+      "domain": "communication",
+      "cefr_ref": "A2",
+      "origin": "self_authored",
+      "review_status": "draft",
+      "ai_generated_flag": true,
+      "source_id": "self_v0.1",
+      "license": "MIT",
+      "version": "0.1.0"
+    },
+    {
+      "id": "sc_005",
+      "title": "Getting directions",
+      "en_prompt": "Ask whether the museum is walkable and which turn to take.",
+      "domain": "travel",
+      "cefr_ref": "A1",
+      "origin": "self_authored",
+      "review_status": "draft",
+      "ai_generated_flag": true,
+      "source_id": "self_v0.1",
+      "license": "MIT",
+      "version": "0.1.0"
+    },
+    {
+      "id": "sc_006",
+      "title": "Repairing a misunderstanding",
+      "en_prompt": "You were given the wrong exit. Clarify politely and confirm.",
+      "domain": "communication",
+      "cefr_ref": "B1",
+      "origin": "self_authored",
+      "review_status": "draft",
+      "ai_generated_flag": true,
+      "source_id": "self_v0.1",
+      "license": "MIT",
+      "version": "0.1.0"
+    }
+  ]
+}

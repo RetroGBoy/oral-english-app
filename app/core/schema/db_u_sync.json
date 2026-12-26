@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DB-U minimal snapshot (8 whitelisted fields only)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "snapshot_seq", "account_id_hash", "level_band", "level_uncertainty",
+    "dimension_vector", "mastery_progress", "engagement_summary", "created_at_bucket"
+  ],
+  "properties": {
+    "snapshot_seq": {"type": "integer", "minimum": 1},
+    "account_id_hash": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "level_band": {"type": ["string", "null"], "enum": ["A1", "A2", "B1", "B2", "C1", "data_accumulating", null]},
+    "level_uncertainty": {"type": "number", "minimum": 0, "maximum": 1},
+    "dimension_vector": {
+      "type": "array", "minItems": 5, "maxItems": 5,
+      "items": {"type": "number", "minimum": 0, "maximum": 4}
+    },
+    "mastery_progress": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "reviewed_count": {"type": "integer", "minimum": 0},
+        "stable_count": {"type": "integer", "minimum": 0}
+      },
+      "required": ["reviewed_count", "stable_count"]
+    },
+    "engagement_summary": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "active_sessions_bucket": {"type": "integer", "minimum": 0},
+        "voluntary_extra_bucket": {"type": "integer", "minimum": 0},
+        "return_after_frustration": {"type": "integer", "minimum": 0}
+      },
+      "required": ["active_sessions_bucket", "voluntary_extra_bucket", "return_after_frustration"]
+    },
+    "created_at_bucket": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:00:00Z$"}
+  }
+}

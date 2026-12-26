@@ -1,0 +1,70 @@
+# OralEnglish — 英语口语练习 APP 开发仓
+
+> 唯一设计依据：`/workspace/英语口语练习APP完整方案.html`（v12.0，28 节、91 张表、76 条一手链接）。
+> 本仓实现其硬约束，不另立口径。
+
+## 1. 一句话定位
+
+不是背词 App，而是把已学词汇转化为「可理解、可迁移、敢开口」的口语训练系统。
+情绪价值是**通过积极正面反馈引导学习投入度**的动机主机制；夸赞、成绩页、分享与传播均为**附带效果层**。
+
+## 2. 四条不可破的硬约束
+
+| # | 硬约束 | 工程落点 |
+|---|---|---|
+| H1 | 音频、声纹、ASR 转写、逐题行为**零上传**；端侧完成全部评测与校准 | `app/core/spec/data_contract.json`、`tests/test_zero_upload.py`、CI 断言 1/2/3 |
+| H2 | 零外部内容版权、零采购、零真人录音、零声音克隆（ZELD） | `app/core/spec/license_whitelist.json`、`pipeline/`、`compliance/NOTICES.md` |
+| H3 | 数据边界与同意可由用户独立核验；未成年人不承接原声分享 | `app/core/schema/db_u_sync.json`、`app/core/spec/feedback_rules.json` |
+| H4 | 能力效果仅由延迟保持与真实迁移结案；禁用满意度/转发/点赞结案 | `app/core/spec/REQ.md`、`compliance/pending_checklist.md` |
+
+## 3. iOS / Android 文件结构是否共用？
+
+**规格与资产共用，原生工程不共用。**
+
+| 层 | 目录 | 是否共用 | 理由 |
+|---|---|---|---|
+| 契约与规格 | `app/core/spec/`、`app/core/schema/` | ✅ 完全共用 | REQ、字段白名单、状态机、反馈规则、DB-L/DB-U schema 是平台无关单一事实源 |
+| 内容与资产 | `content/`、`pipeline/`、`models/`、`compliance/` | ✅ 完全共用 | 构建期产物为平台无关 JSON/WAV/OPUS/manifest，双端按 `asset_manifest` 消费 |
+| 原生工程 | `app/android/`、`app/ios/` | ❌ 不共用 | SwiftUI/Core ML/Keychain 与 Compose/ORT Mobile/Keystore 的构建、生命周期与加密实现不同 |
+
+**起步顺序**：先开发 Android（`app/android/`），`app/core` 从第一行起按双端契约编写；Android 跑通「听→说→本机比对→反馈」零上传闭环后，iOS 按同一 `data_contract.json` 与 `state_machine.json` 接入。禁止把 Android 专有代码复制进 `app/core`。
+
+## 4. 目录结构
+
+```
+app/
+  core/                # 平台无关单一事实源（双端共用）
+    spec/              # REQ、端云白名单、状态机、反馈规则、许可白名单
+    schema/            # DB-L SQLite DDL、DB-U 最小快照 JSON Schema
+    scripts/           # 契约校验、SBOM/NOTICE 生成、禁用词与脱敏扫描
+  android/             # 先开发：Gradle + Kotlin + Compose 骨架
+  ios/                 # 后续：SwiftUI + Core ML / ORT（契约与 Android 相同）
+content/               # 100% 自产表达层源文件 + 原创性抽检记录
+pipeline/              # 构建期合成、编码、双标识、SHA-256、asset_manifest
+models/                # 仅开放许可白名单模型，权重不入库，记录 URL/哈希/许可
+compliance/            # SBOM、NOTICES.md、PIA、29 项 M0 待补核
+tests/                 # 契约、零上传、禁用词与合成质检断言
+```
+
+## 5. W1 起步状态与本地运行
+
+已落地：许可白名单与台账、SBOM/NOTICES 生成、五道 CI 断言脚本、DB-L/DB-U 契约、Android 骨架、首批自产内容 v0.1 样例、合成流水线 dry-run。
+
+```bash
+python3 app/core/scripts/validate_contract.py
+python3 app/core/scripts/sbom_notice.py
+python3 app/core/scripts/scan_forbidden.py
+python3 pipeline/build_assets.py --dry-run
+python3 -m pytest -q
+```
+
+> 沙箱无 Android SDK/Xcode，Gradle 编译与真机压测须在装有 Android Studio / Xcode 的机器执行；沙箱已完成契约、内容、合成与合规断言的全量验证。
+
+## 6. GitHub 推送（待授权）
+
+当前会话未接通 GitHub 连接器，故先以本地 Git 仓托管。授权后执行：
+
+```bash
+git remote add origin <your-repo-url>
+git push -u origin main
+```

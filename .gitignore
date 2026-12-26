@@ -1,0 +1,42 @@
+# Build outputs
+.gradle/
+build/
+**/build/
+*.apk
+*.aab
+*.ipa
+local.properties
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.xcodeproj/xcuserdata/
+
+# Secrets & signing
+*.jks
+*.keystore
+*.p12
+.env
+google-services.json
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+
+# Large binary assets are fetched by pipeline, not committed
+*.wav
+*.mp3
+*.opus
+*.onnx
+*.bin
+*.pt
+models/*/*.onnx
+content/audio/
+content/images/
+
+# OS
+.DS_Store
+Thumbs.db

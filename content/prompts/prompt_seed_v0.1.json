@@ -1,0 +1,83 @@
+{
+  "version": "0.1.0",
+  "items": [
+    {
+      "id": "pr_001",
+      "task_type": "picture_impromptu",
+      "en_instruction": "Describe what you see and say what the person might need.",
+      "prep_seconds": 10,
+      "target_turns": 2,
+      "origin": "self_authored",
+      "review_status": "draft",
+      "ai_generated_flag": true,
+      "source_id": "self_v0.1",
+      "license": "MIT",
+      "version": "0.1.0"
+    },
+    {
+      "id": "pr_002",
+      "task_type": "interview_followup",
+      "en_instruction": "Answer two follow-up questions about your travel plan.",
+      "prep_seconds": 10,
+      "target_turns": 2,
+      "origin": "self_authored",
+      "review_status": "draft",
+      "ai_generated_flag": true,
+      "source_id": "self_v0.1",
+      "license": "MIT",
+      "version": "0.1.0"
+    },
+    {
+      "id": "pr_003",
+      "task_type": "monologue_taskcard",
+      "en_instruction": "Give a 45-second monologue about your neighbourhood.",
+      "prep_seconds": 10,
+      "target_turns": 2,
+      "origin": "self_authored",
+      "review_status": "draft",
+      "ai_generated_flag": true,
+      "source_id": "self_v0.1",
+      "license": "MIT",
+      "version": "0.1.0"
+    },
+    {
+      "id": "pr_004",
+      "task_type": "opinion_argument",
+      "en_instruction": "State one opinion on walking vs taking a bus, with one reason.",
+      "prep_seconds": 10,
+      "target_turns": 2,
+      "origin": "self_authored",
+      "review_status": "draft",
+      "ai_generated_flag": true,
+      "source_id": "self_v0.1",
+      "license": "MIT",
+      "version": "0.1.0"
+    },
+    {
+      "id": "pr_005",
+      "task_type": "roleplay_infogap",
+      "en_instruction": "You and the partner hold different pieces of train timetable info.",
+      "prep_seconds": 10,
+      "target_turns": 2,
+      "origin": "self_authored",
+      "review_status": "draft",
+      "ai_generated_flag": true,
+      "source_id": "self_v0.1",
+      "license": "MIT",
+      "version": "0.1.0"
+    },
+    {
+      "id": "pr_006",
+      "task_type": "shadow_retell",
+      "en_instruction": "Listen once, then retell the message in your own words.",
+      "prep_seconds": 10,
+      "target_turns": 2,
+      "origin": "self_authored",
+      "review_status": "draft",
+      "ai_generated_flag": true,
+      "source_id": "self_v0.1",
+      "license": "MIT",
+      "version": "0.1.0"
+    }
+  ]
+}

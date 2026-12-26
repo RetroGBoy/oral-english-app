@@ -1,0 +1,83 @@
+{
+  "version": "0.1.0",
+  "items": [
+    {
+      "id": "mp_001",
+      "a": "ship",
+      "b": "sheep",
+      "focus": "/ɪ/ vs /iː/",
+      "cefr_ref": "A1",
+      "origin": "self_authored",
+      "review_status": "draft",
+      "ai_generated_flag": true,
+      "source_id": "self_v0.1",
+      "license": "MIT",
+      "version": "0.1.0"
+    },
+    {
+      "id": "mp_002",
+      "a": "sit",
+      "b": "seat",
+      "focus": "/ɪ/ vs /iː/",
+      "cefr_ref": "A1",
+      "origin": "self_authored",
+      "review_status": "draft",
+      "ai_generated_flag": true,
+      "source_id": "self_v0.1",
+      "license": "MIT",
+      "version": "0.1.0"
+    },
+    {
+      "id": "mp_003",
+      "a": "bed",
+      "b": "bad",
+      "focus": "/e/ vs /æ/",
+      "cefr_ref": "A1",
+      "origin": "self_authored",
+      "review_status": "draft",
+      "ai_generated_flag": true,
+      "source_id": "self_v0.1",
+      "license": "MIT",
+      "version": "0.1.0"
+    },
+    {
+      "id": "mp_004",
+      "a": "think",
+      "b": "sink",
+      "focus": "/θ/ vs /s/",
+      "cefr_ref": "A2",
+      "origin": "self_authored",
+      "review_status": "draft",
+      "ai_generated_flag": true,
+      "source_id": "self_v0.1",
+      "license": "MIT",
+      "version": "0.1.0"
+    },
+    {
+      "id": "mp_005",
+      "a": "very",
+      "b": "wary",
+      "focus": "/v/ vs /w/",
+      "cefr_ref": "A2",
+      "origin": "self_authored",
+      "review_status": "draft",
+      "ai_generated_flag": true,
+      "source_id": "self_v0.1",
+      "license": "MIT",
+      "version": "0.1.0"
+    },
+    {
+      "id": "mp_006",
+      "a": "rice",
+      "b": "lice",
+      "focus": "/r/ vs /l/",
+      "cefr_ref": "A1",
+      "origin": "self_authored",
+      "review_status": "draft",
+      "ai_generated_flag": true,
+      "source_id": "self_v0.1",
+      "license": "MIT",
+      "version": "0.1.0"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+name: OralEnglish CI - Five Assertions
+
+on: [push, pull_request]
+
+jobs:
+  contracts-and-compliance:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - name: Assertion 1 & 2 - contract and DB-U whitelist unit tests
+        run: |
+          python3 app/core/scripts/validate_contract.py
+          python3 -m pytest -q
+      - name: Assertion 3 - sensitive log redaction scan
+        run: python3 app/core/scripts/scan_forbidden.py
+      - name: Assertion 4 - SBOM and NOTICE provenance 100%
+        run: |
+          python3 app/core/scripts/sbom_notice.py
+          python3 pipeline/build_assets.py --dry-run
+          python3 pipeline/quality_check.py
+      - name: Assertion 5 - zero upload static audit
+        run: python3 -m pytest -q tests/test_zero_upload.py

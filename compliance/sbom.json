@@ -1,0 +1,77 @@
+{
+  "bomFormat": "custom-whitelist-sbom",
+  "version": "1.0.0",
+  "policy": "ZELD: zero external content copyright, zero procurement, zero human voice recording, zero voice cloning. Only permissive licenses entering main bundle; copyleft limited to build-time or isolated processes.",
+  "components": [
+    {
+      "id": "kokoro-82m",
+      "role": "offline TTS build-time synthesis",
+      "license": "Apache-2.0",
+      "notes": "upstream training-data attributions (CC BY 3.0/4.0) must be verified in M0; non-specific-voiceprint audit required"
+    },
+    {
+      "id": "piper-voices-cc0",
+      "role": "fallback TTS voices",
+      "license": "CC0-1.0 / Public Domain",
+      "notes": "verify each voice card individually"
+    },
+    {
+      "id": "sherpa-onnx",
+      "role": "on-device ASR/VAD/alignment",
+      "license": "Apache-2.0",
+      "notes": "verify per-model upstream license"
+    },
+    {
+      "id": "onnxruntime",
+      "role": "inference runtime",
+      "license": "MIT",
+      "notes": ""
+    },
+    {
+      "id": "executorch",
+      "role": "optional mobile inference",
+      "license": "BSD-3-Clause",
+      "notes": ""
+    },
+    {
+      "id": "cmudict",
+      "role": "phoneme lexicon",
+      "license": "Simplified BSD",
+      "notes": "attribution required; commercial unrestricted"
+    },
+    {
+      "id": "ipa-chart",
+      "role": "IPA symbol chart only",
+      "license": "CC BY-SA 4.0",
+      "notes": "isolated to symbol chart; SA must not contaminate product"
+    },
+    {
+      "id": "lucide",
+      "role": "UI icons",
+      "license": "ISC",
+      "notes": "keep LICENSE"
+    },
+    {
+      "id": "tabler-icons",
+      "role": "UI icons",
+      "license": "MIT",
+      "notes": "keep LICENSE"
+    },
+    {
+      "id": "simple-icons",
+      "role": "brand icons",
+      "license": "CC0-1.0",
+      "notes": "trademark check separately"
+    }
+  ],
+  "excluded_from_main_bundle": [
+    "GPL-3.0",
+    "AGPL-3.0",
+    "CC BY-NC",
+    "CC BY-SA (except isolated IPA chart)"
+  ],
+  "build_time_only": [
+    "piper1-gpl",
+    "espeak-ng (GPL-3.0)"
+  ]
+}

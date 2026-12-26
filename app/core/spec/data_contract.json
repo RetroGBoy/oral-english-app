@@ -1,0 +1,41 @@
+{
+  "contract_version": "1.0.0",
+  "principle": "DB-L is the single source of truth. Audio, voiceprint, ASR transcript and item-level behavior never leave the device.",
+  "databases": {
+    "DB_K": {"location": "bundled + incremental download", "content": "authored lexicon, scenes, prompts, minimal pairs, audio assets, license ledger"},
+    "DB_L": {"location": "on-device encrypted SQLite", "content": "DSR state, session results, calibration, engagement signals, feedback evidence"},
+    "DB_U": {"location": "cloud minimal", "content": "whitelisted score/progress snapshot only"},
+    "DB_X": {"location": "anonymous statistics", "default": "disabled"}
+  },
+  "identity": {
+    "local_user_id": {"generated_on": "first launch", "storage": "DB-L", "upload": false},
+    "account_id": {"generated_on": "optional explicit sign-up", "storage": "DB-L + DB-U", "upload": true, "pairing": "signed pairing token, no plaintext device id"}
+  },
+  "on_device_only_fields": [
+    "audio_path", "audio_bytes", "audio_handle", "mfcc", "log_mel", "pitch_track",
+    "asr_transcript", "user_utterance", "voiceprint", "speaker_embedding",
+    "item_level_sequence", "hint_level_trace", "repair_attempt_trace", "raw_calibration"
+  ],
+  "db_u_whitelist": [
+    "snapshot_seq", "account_id_hash", "level_band", "level_uncertainty",
+    "dimension_vector", "mastery_progress", "engagement_summary", "created_at_bucket"
+  ],
+  "invariants": [
+    "on_device_only_fields INTERSECT db_u_whitelist == EMPTY",
+    "DB-U payload keys MUST BE EXACTLY db_u_whitelist",
+    "audio_handle lives in memory only and MUST NOT be serialized in any layer",
+    "DB-X default disabled and requires separate opt-in"
+  ],
+  "min_sample_rules": {
+    "level_band_min_sessions": 10,
+    "below_min_display": "data_accumulating",
+    "percentile_display": "self_reference_only_by_default"
+  },
+  "age_gate": {
+    "adult_first_release": true,
+    "minimum_age": 18,
+    "under_18": "mandatory_minor_mode",
+    "under_14": "sensitive_personal_information_handling",
+    "minor_audio_share": "disabled_permanently"
+  }
+}
