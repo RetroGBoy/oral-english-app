@@ -24,7 +24,7 @@
 | Android 端 | 18 个 Kotlin 源文件 + 2 个 JVM 单测类（5 项） | **功能性 MVP**（W2） |
 | 内容库 | v0.2 共 108 条自产内容 + 24 条 Kokoro 合成音频 | 规模扩展完成，人工抽检待教研 |
 | 合规与台账 | SBOM/NOTICES、29 项 M0 清单、隐私政策/PIA/同意文案 | 文档齐备，逐源复核待法务 |
-| PM 与配套 | 14 份 PM + 26 份 docs + 5 份 SRS + 2 份 design + 看板 | 49 份，均为具体可执行需求 |
+| PM 与配套 | 14 份 PM + 26 份 docs + 5 份 SRS + 2 份 design + 看板 | 48 份，均为具体可执行需求 |
 | 测试 | 11 个 Python 测试文件、29 项断言 + 5 项 JVM | W2 范围全绿 |
 
 ## 3. 需求与旅程完成率（严格口径）
@@ -44,7 +44,7 @@
 - `gradle assembleDebug testDebugUnitTest` → **BUILD SUCCESSFUL**，JVM 5 tests / 0 failures / 0 errors
 - `validate_contract.py` / `scan_forbidden.py` / `sbom_notice.py` → 五道 CI 断言全绿
 - `quality_check.py` → v0.1 8/8、v0.2 24/24 音频达标
-- `test_apk_assets.py` + `test_w2_delivery.py` → APK 契约、108 条内容、24 条音频、49 份文档闭环全过
+- `test_apk_assets.py` + `test_w2_delivery.py` → APK 契约、108 条内容、24 条音频、48 份文档闭环全过
 
 ## 5. 阻塞与外部依赖（保持 OPEN）
 
