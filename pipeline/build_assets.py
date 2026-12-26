@@ -48,15 +48,28 @@ def main():
             "license": "MIT", "origin": "self_authored", "ai_generated_flag": True,
         })
 
+    audio_manifest_path = os.path.join(ROOT, "content", "audio", "audio_manifest.json")
+    audio_assets = []
+    if os.path.isfile(audio_manifest_path):
+        am = json.load(open(audio_manifest_path, encoding="utf-8"))
+        for a in am["assets"]:
+            wav = os.path.join(ROOT, "content", "audio", f"{a['asset_id'].replace('aud_', '')}.wav")
+            assert os.path.isfile(wav), wav
+            assert sha256(wav) == a["sha256"], a["asset_id"]
+            assert a["ai_generated_flag"] is True and a["model_id"] and a["license_id"]
+            audio_assets.append(a)
+
     manifest = {
         "version": "0.1.0",
         "generated_by": "pipeline/build_assets.py",
         "audio_synthesis": {
             "model_id": "kokoro-82m", "license_id": "Apache-2.0",
             "dual_label": True, "voice_profile_id": "neutral_en_v1",
-            "audio_dir": "content/audio", "status": "dry_run" if args.dry_run else "pending_weights",
+            "audio_dir": "content/audio",
+            "status": "synthesized" if audio_assets else ("dry_run" if args.dry_run else "pending_weights"),
         },
         "sources": entries,
+        "audio_assets": audio_assets,
         "total_authored_items": total_items,
         "capacity_budget_mb": {"core_offline_package": [160, 220], "full_12_domain_packages": [500, 1500]},
     }

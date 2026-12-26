@@ -1,0 +1,13 @@
+{
+  "asset_id": "aud_ck_006",
+  "text": "I'd like to check in",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 2.325,
+  "sha256": "12e36037d527c4efecf3905cc5fa40025f3091c826e6f7f63c78e796d684749b"
+}

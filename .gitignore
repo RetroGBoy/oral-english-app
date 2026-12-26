@@ -34,7 +34,7 @@ __pycache__/
 *.bin
 *.pt
 models/*/*.onnx
-content/audio/
+content/audio/*.wav
 content/images/
 
 # OS

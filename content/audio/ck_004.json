@@ -1,0 +1,13 @@
+{
+  "asset_id": "aud_ck_004",
+  "text": "Could you say that a bit slower?",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 2.65,
+  "sha256": "d162c65e460e9f60db98a0c142f4a98a46ca49059fa20248cc7d06884acc70e4"
+}

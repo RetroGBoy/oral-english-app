@@ -36,6 +36,7 @@ app/
   core/                # 平台无关单一事实源（双端共用）
     spec/              # REQ、端云白名单、状态机、反馈规则、许可白名单
     schema/            # DB-L SQLite DDL、DB-U 最小快照 JSON Schema
+    engine/            # 可运行参考引擎：DSR、反馈规则、DB-U 白名单、能力模型、版本原子切换、年龄门禁、端侧评测
     scripts/           # 契约校验、SBOM/NOTICE 生成、禁用词与脱敏扫描
   android/             # 先开发：Gradle + Kotlin + Compose 骨架
   ios/                 # 后续：SwiftUI + Core ML / ORT（契约与 Android 相同）
@@ -55,10 +56,15 @@ python3 app/core/scripts/validate_contract.py
 python3 app/core/scripts/sbom_notice.py
 python3 app/core/scripts/scan_forbidden.py
 python3 pipeline/build_assets.py --dry-run
+python3 pipeline/quality_check.py
 python3 -m pytest -q
+
+# Android Debug 编译与 JVM 单元测试（需 Android SDK 35 + JDK 17+）
+cd app/android && gradle assembleDebug testDebugUnitTest
 ```
 
-> 沙箱无 Android SDK/Xcode，Gradle 编译与真机压测须在装有 Android Studio / Xcode 的机器执行；沙箱已完成契约、内容、合成与合规断言的全量验证。
+> 沙箱已完成契约、核心引擎、端到端离线闭环、内容流水线与合规断言的全量验证，并完成 Android Debug APK 编译与 JVM 单测。
+> **真机性能压测（内存峰值 / P95 延迟 / 电量 / 离线包容量）、心理测量试测与法务逐源复核，仍须按方案 M-1 / M0 门禁在真实设备与法务流程完成，沙箱不能替代。**
 
 ## 6. GitHub 推送（待授权）
 

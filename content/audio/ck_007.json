@@ -1,0 +1,13 @@
+{
+  "asset_id": "aud_ck_007",
+  "text": "What time does it close?",
+  "model_id": "kokoro-82m",
+  "license_id": "Apache-2.0",
+  "voice_profile_id": "neutral_en_v1",
+  "ai_generated_flag": true,
+  "explicit_label": "AI 合成示范音",
+  "sample_rate": 16000,
+  "channels": 1,
+  "duration_sec": 2.425,
+  "sha256": "5536345c964c8e174e5363523313d7b0157ca06e56213d186dcd2e3a9535a07d"
+}

@@ -21,7 +21,17 @@ def main():
         with wave.open(os.path.join(d, f), "rb") as w:
             assert w.getframerate() == 16000, f
             assert w.getnchannels() == 1, f
+            assert w.getsampwidth() == 2, f
+            frames = w.readframes(w.getnframes())
             assert 0.3 <= w.getnframes() / w.getframerate() <= 30.0, f
+        import array
+        pcm = array.array("h")
+        pcm.frombytes(frames)
+        peak = max(abs(x) for x in pcm) if pcm else 0
+        rms = (sum(x * x for x in pcm) / max(1, len(pcm))) ** 0.5
+        assert peak < 32767, f"{f}: clipping"
+        assert rms > 100.0, f"{f}: near-silent"
+        assert "voice_profile_id" in m and "sha256" in m, meta
     print(f"OK: audio quality checked ({len(files)} files)")
     return 0
 

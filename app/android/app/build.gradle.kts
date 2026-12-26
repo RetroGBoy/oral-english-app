@@ -6,15 +6,19 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
-// Single source of truth: copy platform-neutral contracts from app/core into assets.
+// Single source of truth: copy platform-neutral contracts from app/core into assets/core.
 val coreSpecDir = file("${project.projectDir}/../../core")
 tasks.register<Copy>("syncCoreContracts") {
-    from(File(coreSpecDir, "schema/db_l.sqlite.sql")) { into("core") }
-    from(File(coreSpecDir, "schema/db_u_sync.json")) { into("core") }
-    from(File(coreSpecDir, "spec/data_contract.json")) { into("core") }
-    from(File(coreSpecDir, "spec/feedback_rules.json")) { into("core") }
-    from(File(coreSpecDir, "spec/state_machine.json")) { into("core") }
-    into(layout.buildDirectory.dir("generated/assets/core"))
+    val outDir = layout.buildDirectory.dir("generated/assets/core")
+    doFirst { delete(outDir) }
+    from(
+        File(coreSpecDir, "schema/db_l.sqlite.sql"),
+        File(coreSpecDir, "schema/db_u_sync.json"),
+        File(coreSpecDir, "spec/data_contract.json"),
+        File(coreSpecDir, "spec/feedback_rules.json"),
+        File(coreSpecDir, "spec/state_machine.json")
+    )
+    into(outDir)
 }
 
 android {
@@ -35,9 +39,14 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
-    kotlinOptions { jvmTarget = "17" }
     sourceSets {
         getByName("main").assets.srcDir(layout.buildDirectory.dir("generated/assets"))
+    }
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
     }
 }
 
@@ -53,6 +62,5 @@ dependencies {
     testImplementation("junit:junit:4.13.2")
 }
 
-tasks.withType<AbstractTask>().configureEach {
-    if (name.contains("preBuild")) dependsOn("syncCoreContracts")
-}
+tasks.matching { it.name == "preBuild" || (it.name.startsWith("merge") && it.name.endsWith("Assets")) }
+    .configureEach { dependsOn("syncCoreContracts") }

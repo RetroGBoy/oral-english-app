@@ -22,3 +22,18 @@ jobs:
           python3 pipeline/quality_check.py
       - name: Assertion 5 - zero upload static audit
         run: python3 -m pytest -q tests/test_zero_upload.py
+
+  android-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.9' }
+      - uses: android-actions/setup-android@v3
+      - name: Install Android platform 35
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - name: Assemble Debug APK and run JVM unit tests
+        working-directory: app/android
+        run: gradle assembleDebug testDebugUnitTest
