@@ -42,19 +42,19 @@ footer{margin-top:32px;color:var(--muted);font-size:12px;border-top:1px solid va
 <header>
   <div>
     <h1>OralEnglish · 项目管理看板</h1>
-    <div class="sub">唯一设计依据：英语口语练习APP完整方案.html v12.0 · 工程契约：app/core/spec · 更新日期 2026-12-26 · 版本 0.2.0-w2</div>
+    <div class="sub">唯一设计依据：英语口语练习APP完整方案.html v12.0 · 工程契约：app/core/spec · 更新日期 2026-12-26 · 版本 1.0.0-rc1</div>
   </div>
-  <div><span class="badge b-done">W2 功能性 MVP 已构建</span> <span class="badge b-open">真机/法务门禁未执行</span></div>
+  <div><span class="badge b-wip">1.0.0-rc1 · 自动化全绿，未做真机验证</span> <span class="badge b-open">真机/法务门禁未执行</span></div>
 </header>
 
 <div class="note">
-  <strong>对 W1 的诚实结论：</strong>W1 的 APK 是<strong>框架性验证文件</strong>，仅含静态 SessionScreen，没有录音、播放、导航、题库、成绩页与门禁；<strong>功能结构当时并未搭建完成</strong>。W2 已按 PM 制补齐治理与 48 份配套，交付 <strong>0.2.0-w2 功能性 MVP APK</strong>（11MB），六条核心用户旅程在代码与自动化层闭环；真机性能、法务与心理测量门禁仍保持 OPEN。
+  <strong>对 W1 的诚实结论：</strong>W1 的 APK 是<strong>框架性验证文件</strong>，仅含静态 SessionScreen，没有录音、播放、导航、题库、成绩页与门禁；<strong>功能结构当时并未搭建完成</strong>。当前为 <strong>1.0.0-rc1 候选版本</strong>：内容 v1.0、声学与韵律评测、最小对立听辨、版本切换回滚、同步后端与端侧入口均已在代码层实现，自动化检查全部通过；<strong>但界面行为尚未在真机或模拟器上运行验证，离线语音识别尚未接入</strong>。真机性能、法务与心理测量门禁仍保持 OPEN。
 </div>
 
 <div class="grid">
-  <div class="card kpi"><div class="n">108 条</div><div class="l">自产内容 v0.2（60 词块 / 18 情境 / 18 题卡 / 12 最小对立）</div></div>
-  <div class="card kpi"><div class="n">24 条</div><div class="l">Kokoro-82M 构建期合成示范音（16kHz 单声道，双标识）</div></div>
-  <div class="card kpi"><div class="n">6 / 6</div><div class="l">核心用户旅程 W2 目标（启动/内容/训练/复习/测评/成果）</div></div>
+  <div class="card kpi"><div class="n">216 条</div><div class="l">自产内容 v1.0（120 词块 / 36 情境 / 36 题卡 / 24 最小对立）</div></div>
+  <div class="card kpi"><div class="n">168 条</div><div class="l">Kokoro-82M 构建期合成音频 v1.0（16kHz 单声道，双标识）</div></div>
+  <div class="card kpi"><div class="n">6 / 6</div><div class="l">核心用户旅程代码已实现（启动/内容/训练/复习/测评/成果）；真机验证未做</div></div>
   <div class="card kpi"><div class="n">29 项</div><div class="l">M0 法务复核 + 真机压测 + 心理测量 = 外部门禁 OPEN</div></div>
 </div>
 
@@ -63,7 +63,7 @@ footer{margin-top:32px;color:var(--muted);font-size:12px;border-top:1px solid va
 <tr><th style="width:60px">#</th><th>约束</th><th>工程落点</th><th>状态</th></tr>
 <tr><td class="mono">H1</td><td>音频 / 声纹 / ASR 转写 / 逐题行为零上传</td><td><code>AudioHandle</code> 不可序列化且仅内存；DB-U 恰好 8 字段；CI 断言 1/2/3</td><td><span class="badge b-done">自动化已验</span></td></tr>
 <tr><td class="mono">H2</td><td>零外部内容版权与 ZELD 自产溯源</td><td>manifest 逐件必填 7 项元数据；Kokoro(Apache-2.0) 构建期合成 + AI 双标识</td><td><span class="badge b-done">自动化已验</span></td></tr>
-<tr><td class="mono">H3</td><td>数据边界与同意可独立核验；未成年人关闭分享</td><td>年龄门禁、同意版本、8 字段预览、零上传自检、一键删除</td><td><span class="badge b-wip">W2 端侧实现</span></td></tr>
+<tr><td class="mono">H3</td><td>数据边界与同意可独立核验；未成年人关闭分享</td><td>年龄门禁、同意版本、8 字段预览、零上传自检、一键删除</td><td><span class="badge b-wip">代码已实现，未经真机验证</span></td></tr>
 <tr><td class="mono">H4</td><td>仅以延迟保持与真实迁移结案</td><td>禁用词扫描；七组 A/B 与心理测量方案（外部门禁）</td><td><span class="badge b-open">试测待执行</span></td></tr>
 </table>
 
@@ -72,15 +72,15 @@ footer{margin-top:32px;color:var(--muted);font-size:12px;border-top:1px solid va
 <tr><th style="width:80px">迭代</th><th>主题</th><th>核心交付</th><th>状态</th></tr>
 <tr><td class="mono">W1</td><td>契约与地基</td><td>5 份 spec + 2 份 schema + 8 个参考引擎 + 内容种子 + 框架 APK</td><td><span class="badge b-done">DONE（框架）</span></td></tr>
 <tr><td class="mono">W2</td><td>Android 功能性 MVP</td><td>PM 治理 + 48 份配套 + 内容 v0.2（108 条/24 音频）+ 六条旅程 + 真实录音与端侧比对</td><td><span class="badge b-done">DONE（自动化全绿）</span></td></tr>
-<tr><td class="mono">W3</td><td>端侧识别与纠音</td><td>sherpa-onnx + ORT Mobile；最小对立专项；真机性能基线</td><td><span class="badge b-info">TODO</span></td></tr>
-<tr><td class="mono">W4</td><td>内容与 IRT 深化</td><td>v0.3 全梯度、题库标定、内容原子切换与回滚</td><td><span class="badge b-info">TODO</span></td></tr>
-<tr><td class="mono">W5</td><td>最小同步后端</td><td>8 字段 API、冲突处理、撤回删除级联、抓包复检</td><td><span class="badge b-info">TODO</span></td></tr>
-<tr><td class="mono">W6</td><td>情绪价值校准</td><td>七组 A/B、心理测量信度与 DIF、情绪安全试测</td><td><span class="badge b-info">TODO</span></td></tr>
-<tr><td class="mono">W7</td><td>iOS 接入</td><td>共用 app/core 契约，SwiftUI + Keychain/Core ML</td><td><span class="badge b-info">TODO</span></td></tr>
+<tr><td class="mono">W3</td><td>端侧识别与纠音</td><td>已做：MFCC/韵律声学比对、最小对立听辨、降级自评。未做：离线语音识别（sherpa-onnx）、真机性能基线</td><td><span class="badge b-wip">部分（T-301 / T-304 未完成）</span></td></tr>
+<tr><td class="mono">W4</td><td>内容与 IRT 深化</td><td>已做：内容 v1.0（216 条 / 168 条音频）、交错练习调度、内容版本切换与回滚、本机内容包导入校验。未做：人工抽检、题库标定数据</td><td><span class="badge b-wip">部分</span></td></tr>
+<tr><td class="mono">W5</td><td>最小同步后端</td><td>已做：服务端 8 字段白名单、配对令牌、小时桶、冲突不覆盖、撤回级联删除，均有边界测试；端侧配对/上传/撤回。未做：抓包与渗透复核</td><td><span class="badge b-wip">部分（T-504 外部）</span></td></tr>
+<tr><td class="mono">W6</td><td>情绪价值校准</td><td>已做：投入度四维信号聚合、证据绑定反馈与语气强度上限。未做：T3 周预算计数器、七组 A/B 埋点、心理测量试测</td><td><span class="badge b-wip">部分</span></td></tr>
+<tr><td class="mono">W7</td><td>iOS 接入</td><td>共用 app/core 契约已就绪；SwiftUI 工程尚未开始</td><td><span class="badge b-info">未开始</span></td></tr>
 <tr><td class="mono">W8</td><td>真机 / 法务 / 发布</td><td>M-1 性能、M0 逐源复核、商店过审</td><td><span class="badge b-open">外部阻塞</span></td></tr>
 </table>
 
-<h2>六条核心用户旅程（W2 验收基线）</h2>
+<h2>六条核心用户旅程（代码已实现；界面行为尚未在真机上验证）</h2>
 <table>
 <tr><th style="width:60px">编号</th><th>旅程</th><th>W1</th><th>W2</th></tr>
 <tr><td class="mono">J1</td><td>启动 → 年龄门禁 → 同意 → 本地 ID → 今日训练</td><td>✗</td><td><span class="badge b-done">已实现</span></td></tr>
@@ -107,9 +107,10 @@ footer{margin-top:32px;color:var(--muted);font-size:12px;border-top:1px solid va
 <strong>验证命令与结果</strong>
 <ul>
 <li><code>python3 -m pytest -q</code> → 29 passed</li>
-<li><code>gradle assembleDebug testDebugUnitTest</code> → BUILD SUCCESSFUL（5 JVM tests）</li>
-<li><code>pipeline/quality_check.py</code> → 8/8 与 24/24 音频达标</li>
-<li>APK：<code>app-debug.apk</code> 0.2.0-w2，含 assets/core + v0.2 内容</li>
+<li><code>sync/test_sync_server.py</code> → 同步后端边界测试通过</li>
+<li><code>gradle assembleDebug testDebugUnitTest</code> → BUILD SUCCESSFUL（11 JVM tests，含 APK 成品音频路径核验）</li>
+<li><code>pipeline/quality_check.py</code> → 8/8、24/24、168/168 音频达标</li>
+<li>APK：<code>app-debug.apk</code> 1.0.0-rc1（约 39MB），含 assets/core 契约与 v0.1 / v0.2 / v1.0 三个内容版本</li>
 </ul>
 </div>
 </div>
