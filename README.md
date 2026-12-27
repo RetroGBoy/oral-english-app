@@ -38,30 +38,30 @@ app/
     schema/            # DB-L SQLite DDL、DB-U 最小快照 JSON Schema
     engine/            # 可运行参考引擎：DSR、反馈规则、DB-U 白名单、能力模型、版本原子切换、年龄门禁、端侧评测
     scripts/           # 契约校验、SBOM/NOTICE 生成、禁用词与脱敏扫描
-  android/             # 先开发：Gradle + Kotlin + Compose 骨架
+  android/             # Gradle + Kotlin + Compose 完整 Android 工程（端侧 ASR、双通道评分、OTA）
   ios/                 # 后续：SwiftUI + Core ML / ORT（契约与 Android 相同）
-content/               # 100% 自产表达层源文件 + 原创性抽检记录
-pipeline/              # 构建期合成、编码、双标识、SHA-256、asset_manifest
-models/                # 仅开放许可白名单模型，权重不入库，记录 URL/哈希/许可
+content/               # 100% 自产表达层 v0.1 / v0.2 / v1.0 + 168 条示范音 + 逐件 SHA-256
+pipeline/              # 构建期合成、质检、SHA-256、asset_manifest、OTA update.json 生成
+models/                # 仅开放许可白名单模型，权重/AAR 不入库，由 fetch_model.sh 按哈希拉取
 compliance/            # SBOM、NOTICES.md、PIA、29 项 M0 待补核
-tests/                 # 契约、零上传、禁用词与合成质检断言
+tests/                 # 契约、零上传、禁用词、OTA 与内容资产断言
 ```
 
-## 5. 当前状态（0.2.0-w2）与本地运行
+## 5. 当前状态（1.0.0-20261227.1）与本地运行
 
-**W1（0.1.0-w1）是框架性验证 APK**：仅静态 `SessionScreen`，无录音、播放、导航、题库、成绩页与门禁。
-**W2（0.2.0-w2）是功能性 MVP APK（11MB）**：5 Tab 导航、年龄门禁/同意、内容点选释义与 AI 示范音播放、真实 AudioRecord 录音、端侧信号特征比对与证据绑定反馈、修复重试/降级自评、DSR 复习队列、等级模拟、成果四维、设置/自检/8 字段预览/导出/一键删除；内置 108 条自产内容与 24 条双标识合成音频。
-**外部门禁仍 OPEN**：中端真机压测、法务 29 项 M0 复核、心理测量、云同步（W5）。详见 `pm/04_STATUS.md` 与 `pm/DASHBOARD.html`。
+版本编号融合更新日期与当日迭代：`versionName = <base>-yyyyMMdd.<seq>`、`versionCode = yyyyMMdd * 100 + seq`。当前版本 `1.0.0-20261227.1`（`versionCode=2026122701`）。
+
+**已实现**：5 Tab（今日 / 内容 / 测评 / 成果 / 设置）、年龄门与同意、内容 v1.0（362 条自产条目、168 条 Kokoro 合成示范音、逐件溯源与哈希）、离线 ASR（sherpa-onnx + Moonshine 量化模型）、听词 + 声学双通道评分、最小对立听辨、DSR 间隔调度与交错、投入度四维与趋势、等级模拟、可选同步（8 字段白名单、默认关闭）、应用内 OTA 更新（更新日期展示、HTTPS 清单、SHA-256 与签名证书校验、FileProvider 安装）、统一视觉锤设计系统。
+
+**验证边界**：JVM 48 项 + Python 32 项单测、内容全量哈希、契约与禁用词扫描、debug/签名 release 构建及验签全部通过；真机性能压测、心理测量试测、法务逐源复核与模拟器端到端 OTA 安装仍需在真实环境完成，沙箱不能替代。详见 `pm/04_STATUS.md` 与 `CHANGELOG.md`。
 
 配套体系：`pm/`（14 份治理 + 看板）、`docs/`（26 份产品/技术/合规/测试）、`requirements/`（5 份 SRS）、`design/`（2 份状态机与架构图）。
 
 ```bash
-# 全新 clone 首次构建前：用开放许可模型构建期合成示范音（WAV 不入库）
-python3 pipeline/synthesize_kokoro.py --lexicon content/lexicon/chunk_seed_v0.1.json --limit 8 --out content/audio
-python3 pipeline/synthesize_kokoro.py --lexicon content/lexicon/chunk_seed_v0.2.json --limit 24 --out content/audio/v0.2
-python3 pipeline/build_assets.py --version 0.1 --dry-run
-python3 pipeline/build_assets.py --version 0.2 --dry-run
+# 1. 首次构建前拉取哈希锁定的端侧 ASR 模型与 AAR（不入库）
+sh models/asr/fetch_model.sh
 
+# 2. 契约、内容、合规与 Python 测试
 python3 app/core/scripts/validate_contract.py
 python3 app/core/scripts/sbom_notice.py
 python3 app/core/scripts/scan_forbidden.py
@@ -69,18 +69,16 @@ python3 pipeline/build_assets.py --dry-run
 python3 pipeline/quality_check.py
 python3 -m pytest -q
 
-# Android Debug 编译与 JVM 单元测试（需 Android SDK 35 + JDK 17+）
-cd app/android && gradle assembleDebug testDebugUnitTest
+# 3. Android Debug / 签名 Release 与 JVM 单测（需 Android SDK 35 + JDK 17+）
+cd app/android && gradle :app:testDebugUnitTest :app:assembleDebug :app:assembleRelease
+
+# 4. 发布 OTA 清单（APK 上传到 HTTPS 目录后生成 update.json）
+python3 pipeline/release_update_manifest.py \
+  --apk <签名APK路径> --base-url https://<更新域名>/releases/ --notes "更新说明" --out update.json
 ```
 
-> 沙箱已完成契约、核心引擎、端到端离线闭环、内容流水线与合规断言的全量验证，并完成 Android Debug APK 编译与 JVM 单测。
-> **真机性能压测（内存峰值 / P95 延迟 / 电量 / 离线包容量）、心理测量试测与法务逐源复核，仍须按方案 M-1 / M0 门禁在真实设备与法务流程完成，沙箱不能替代。**
+> 版本复现构建可用 `-PversionBase=1.0.0 -PbuildDate=20261227 -PversionSeq=1`；ota 地址可用 `-PupdateManifestUrl` 或环境变量 `ORAL_ENGLISH_UPDATE_URL` 预置。
 
-## 6. GitHub 推送（待授权）
+## 6. 仓库与发布
 
-当前会话未接通 GitHub 连接器，故先以本地 Git 仓托管。授权后执行：
-
-```bash
-git remote add origin <your-repo-url>
-git push -u origin main
-```
+源码由 Git 托管；签名密钥、APK、ASR 权重与 AAR 按 `.gitignore` 排除。安装包通过 GitHub Releases 发布，详见 `docs/14_RELEASE_OPS.md`。
