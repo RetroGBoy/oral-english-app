@@ -25,7 +25,8 @@ fun TodayScreen(
     app: OralEnglishApp,
     onStartTask: (taskId: String, targetText: String?, referenceAssetId: String?, instruction: String) -> Unit,
     onOpenContent: () -> Unit,
-    onOpenMinimalPairs: () -> Unit = {}
+    onOpenMinimalPairs: () -> Unit = {},
+    onOpenImport: () -> Unit = {}
 ) {
     val due = app.localDb.dueItems()
     val pack = app.contentPack
@@ -65,6 +66,7 @@ fun TodayScreen(
                 PrimaryAction("开始今日练习",
                     onClick = { onStartTask(firstId, firstPrompt, firstAudio, "") },
                     icon = Icons.Filled.PlayArrow)
+                SecondaryAction("导入自己的句子", onClick = onOpenImport)
             }
         }
 
@@ -73,6 +75,7 @@ fun TodayScreen(
         }
         recommended.forEach { id ->
             val chunk = pack.chunks.firstOrNull { it.id == id } ?: return@forEach
+            val lastScore = app.localDb.accuracyHistory(chunk.id, 1).firstOrNull()
             SoftCard(accent = due.contains(id)) {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     Column(
@@ -83,9 +86,10 @@ fun TodayScreen(
                             EvidencePill(chunk.cefrRef, EvidenceTone.ACCENT)
                             EvidencePill(chunk.domain, EvidenceTone.NEUTRAL)
                             if (due.contains(id)) EvidencePill("到期复习", EvidenceTone.WARM)
+                            if (lastScore != null) EvidencePill("上次 $lastScore 分", EvidenceTone.SAFE)
                         }
                         Text(chunk.en, style = MaterialTheme.typography.titleMedium)
-                        Text("准备 5 秒，再说给自己听", style = MaterialTheme.typography.labelSmall,
+                        Text("听一遍示范音，再逐词核对", style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                     Spacer(Modifier.width(DesignTokens.Space3))

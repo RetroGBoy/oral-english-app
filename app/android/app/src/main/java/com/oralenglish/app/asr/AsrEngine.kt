@@ -15,7 +15,7 @@ import com.k2fsa.sherpa.onnx.OfflineRecognizerConfig
  * comparison with the target phrase and is then dropped. It is never logged, shown, persisted or
  * uploaded, and this class keeps no reference to it.
  */
-class AsrEngine(private val assets: AssetManager) {
+class AsrEngine(private val assets: AssetManager) : com.oralenglish.app.engine.WordListener {
 
     enum class Status { UNTRIED, READY, UNAVAILABLE }
 
@@ -30,7 +30,7 @@ class AsrEngine(private val assets: AssetManager) {
     private val lock = Any()
 
     /** Loads the model on first use. Blocking; call from a background thread. */
-    fun ensureLoaded(): Boolean {
+    override fun ensureLoaded(): Boolean {
         synchronized(lock) {
             if (recognizer != null) return true
             if (status == Status.UNAVAILABLE) return false
@@ -66,7 +66,7 @@ class AsrEngine(private val assets: AssetManager) {
      * Transcribes 16 kHz mono PCM16 samples. Blocking; call from a background thread.
      * Returns null when the engine is unavailable; an empty string when nothing was recognized.
      */
-    fun transcribe(samples: ShortArray): String? {
+    override fun transcribe(samples: ShortArray): String? {
         synchronized(lock) {
             val rec = recognizer ?: return null
             val floats = FloatArray(samples.size) { samples[it] / 32768.0f }

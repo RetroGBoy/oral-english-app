@@ -28,6 +28,7 @@ CREATE TABLE IF NOT EXISTS session_result (
     started_at      INTEGER NOT NULL,
     completed_at    INTEGER,
     intelligibility INTEGER CHECK (intelligibility BETWEEN 0 AND 4),
+    accuracy        INTEGER CHECK (accuracy BETWEEN 0 AND 100),
     hint_level      INTEGER CHECK (hint_level BETWEEN 0 AND 5),
     repaired        INTEGER CHECK (repaired IN (0, 1)),
     self_rating     INTEGER CHECK (self_rating BETWEEN 1 AND 5),
@@ -81,6 +82,14 @@ CREATE TABLE IF NOT EXISTS local_crash_record (
     os_sdk         INTEGER NOT NULL,
     exception_type TEXT NOT NULL,
     stack_hash     TEXT NOT NULL
+);
+
+-- User-imported practice sentences, kept on device only. Never contains audio or transcripts.
+CREATE TABLE IF NOT EXISTS imported_item (
+    item_id        TEXT PRIMARY KEY,
+    text           TEXT NOT NULL,
+    source_name    TEXT,
+    created_at     INTEGER NOT NULL
 );
 
 CREATE INDEX IF NOT EXISTS idx_experiment_time ON experiment_event(occurred_at);

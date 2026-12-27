@@ -30,7 +30,9 @@ data class SessionUiState(
     /** True while the on-device word listener is still running, so the UI can say so. */
     val analyzing: Boolean = false,
     /** True when the task is "repeat this sentence"; false for a free-speaking task. */
-    val isRepeat: Boolean = true
+    val isRepeat: Boolean = true,
+    /** Accuracy of the previous attempt on this same sentence, for retry comparison. */
+    val previousAccuracy: Int? = null
 )
 
 /**
@@ -95,7 +97,7 @@ class SessionController(
             isRepeat = targetText != null,
             prepSecondsLeft = prepSeconds,
             statusMessage = if (targetText == null) "准备开口：按自己的节奏说"
-                else "准备开口：按自己的节奏说，录音只在手机里比对"
+                else "先听一遍示范音，再按自己的节奏跟读"
         )
         timerJob = scope.launch {
             for (s in prepSeconds downTo 1) {
@@ -167,7 +169,8 @@ class SessionController(
                 hintLevel = result.hintLevel,
                 repaired = _ui.value.repaired,
                 selfRating = null,
-                degradedMode = null
+                degradedMode = null,
+                accuracy = result.accuracy
             )
             val quality = result.intelligibility ?: 2
             val at = System.currentTimeMillis()
@@ -181,13 +184,13 @@ class SessionController(
             val updated = DsrScheduler.update(db.dsrRow(_ui.value.taskId), quality, at, intervalScale())
             db.upsertDsr(updated.copy(itemId = _ui.value.taskId))
             _ui.value = _ui.value.copy(
-                // Group B of AB-03 meets its feedback on the summary card rather than a step earlier.
-                state = if (deferredFeedback()) SessionState.SUMMARY else SessionState.FEEDBACK,
+                // Pronunciation corrections are core training now: every round shows accuracy and
+                // per-word feedback immediately (2.0 product decision supersedes delayed AB-03).
+                state = SessionState.FEEDBACK,
                 analyzing = false,
                 evalResult = result,
                 feedback = feedback,
-                statusMessage = if (deferredFeedback()) "本轮已结束，反馈见下方汇总"
-                    else "分档 ${quality} / 4"
+                statusMessage = result.verdictTitle.ifBlank { "准确度 ${result.accuracy ?: quality * 25} 分" }
             )
         }
     }
@@ -197,7 +200,8 @@ class SessionController(
         _ui.value = _ui.value.copy(
             state = SessionState.REPAIR_RETRY,
             repaired = true,
-            statusMessage = "再试一次：把刚才的提示用上"
+            previousAccuracy = _ui.value.evalResult?.accuracy,
+            statusMessage = "再试一次：把刚才标出的词读准"
         )
         db.insertEngagement("return_after_frustration", System.currentTimeMillis(), _ui.value.evalResult?.evidenceId)
         logScoped(listOf("AB-03", "AB-04"), "repair_retry")

@@ -18,6 +18,10 @@ data class DsrRow(
     val retrievability: Double, val dueAt: Long, val reps: Int, val lapses: Int
 )
 
+data class ImportedItem(
+    val itemId: String, val text: String, val sourceName: String?, val createdAt: Long
+)
+
 /**
  * DB-L: on-device single source of truth.
  * DDL is loaded from assets/core/db_l.sqlite.sql (app/core/schema is the single source).
@@ -25,7 +29,7 @@ data class DsrRow(
  */
 class LocalDb(context: Context) : SQLiteOpenHelper(context.applicationContext, "db_l_encrypted.sqlite", null, DB_VERSION) {
     companion object {
-        const val DB_VERSION = 2
+        const val DB_VERSION = 3
         const val ALIAS = "oralenglish_dbl_key"
         const val SNAPSHOT_FIELDS = 8
     }
@@ -72,15 +76,23 @@ class LocalDb(context: Context) : SQLiteOpenHelper(context.applicationContext, "
     }
 
     override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
-        // Explicit migration policy: never silently drop user tables.
-        // Future versions add additive ALTER TABLE migrations here with explicit user backup notice.
+        // Explicit additive migration policy: never silently drop or rename user tables.
         if (newVersion > oldVersion) {
-            // Additive only: every statement in the schema is "IF NOT EXISTS", so re-running it
-            // creates the new tables (v2: experiment_event, local_crash_record) and leaves
-            // existing rows untouched. Nothing is ever dropped or renamed here.
+            if (oldVersion < 3 && !hasColumn(db, "session_result", "accuracy")) {
+                db.execSQL("ALTER TABLE session_result ADD COLUMN accuracy INTEGER")
+            }
+            // Every statement in the schema is "IF NOT EXISTS": re-running creates v2 and v3
+            // tables (experiment_event, local_crash_record, imported_item) and leaves rows intact.
             onCreate(db)
         }
     }
+
+    private fun hasColumn(db: SQLiteDatabase, table: String, column: String): Boolean =
+        db.rawQuery("PRAGMA table_info($table)", null).use { c ->
+            val idx = c.getColumnIndex("name")
+            while (c.moveToNext()) if (c.getString(idx) == column) return true
+            false
+        }
 
     fun localUserId(): String = readOrCreateLocalId()
 
@@ -148,7 +160,7 @@ class LocalDb(context: Context) : SQLiteOpenHelper(context.applicationContext, "
     fun insertSession(
         sessionId: String, taskId: String, startedAt: Long, completedAt: Long?,
         intelligibility: Int?, hintLevel: Int, repaired: Boolean,
-        selfRating: Int?, degradedMode: String?
+        selfRating: Int?, degradedMode: String?, accuracy: Int? = null
     ) {
         val cv = ContentValues().apply {
             put("session_id", sessionId)
@@ -156,6 +168,7 @@ class LocalDb(context: Context) : SQLiteOpenHelper(context.applicationContext, "
             put("started_at", startedAt)
             if (completedAt != null) put("completed_at", completedAt)
             if (intelligibility != null) put("intelligibility", intelligibility)
+            if (accuracy != null) put("accuracy", accuracy)
             put("hint_level", hintLevel)
             put("repaired", if (repaired) 1 else 0)
             if (selfRating != null) put("self_rating", selfRating)
@@ -189,6 +202,60 @@ class LocalDb(context: Context) : SQLiteOpenHelper(context.applicationContext, "
             while (c.moveToNext()) out.add(c.getInt(0))
         }
         return out
+    }
+
+    fun accuracyHistory(taskId: String, limit: Int = 5): List<Int> {
+        val out = mutableListOf<Int>()
+        readableDatabase.rawQuery(
+            "SELECT accuracy FROM session_result WHERE task_id=? AND accuracy IS NOT NULL ORDER BY started_at DESC LIMIT ?",
+            arrayOf(taskId, limit.toString())
+        ).use { c ->
+            while (c.moveToNext()) out.add(c.getInt(0))
+        }
+        return out
+    }
+
+    fun allAccuracies(limit: Int = 30): List<Int> {
+        val out = mutableListOf<Int>()
+        readableDatabase.rawQuery(
+            "SELECT accuracy FROM session_result WHERE accuracy IS NOT NULL ORDER BY started_at DESC LIMIT ?",
+            arrayOf(limit.toString())
+        ).use { c ->
+            while (c.moveToNext()) out.add(c.getInt(0))
+        }
+        return out
+    }
+
+    fun insertImportedItem(
+        itemId: String, text: String, sourceName: String? = null,
+        createdAt: Long = System.currentTimeMillis()
+    ) {
+        writableDatabase.insertWithOnConflict("imported_item", null, ContentValues().apply {
+            put("item_id", itemId)
+            put("text", text)
+            if (sourceName != null) put("source_name", sourceName)
+            put("created_at", createdAt)
+        }, SQLiteDatabase.CONFLICT_REPLACE)
+    }
+
+    fun importedItems(): List<ImportedItem> {
+        val out = mutableListOf<ImportedItem>()
+        readableDatabase.rawQuery(
+            "SELECT item_id, text, source_name, created_at FROM imported_item ORDER BY created_at DESC LIMIT 100",
+            null
+        ).use { c ->
+            while (c.moveToNext()) {
+                out.add(ImportedItem(
+                    c.getString(0), c.getString(1),
+                    if (c.isNull(2)) null else c.getString(2), c.getLong(3)
+                ))
+            }
+        }
+        return out
+    }
+
+    fun deleteImportedItem(itemId: String) {
+        writableDatabase.delete("imported_item", "item_id=?", arrayOf(itemId))
     }
 
     fun allBands(): List<Int> {
@@ -390,6 +457,7 @@ class LocalDb(context: Context) : SQLiteOpenHelper(context.applicationContext, "
         db.execSQL("DELETE FROM dsr_state")
         db.execSQL("DELETE FROM sync_queue")
         db.execSQL("DELETE FROM identity")
+        db.execSQL("DELETE FROM imported_item")
     }
     // ------------------------------------------------------------------ engagement over time
 

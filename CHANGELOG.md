@@ -1,5 +1,24 @@
 # 变更日志（Changelog）
 
+## 2.0.0-20261227.2 · 2026-12-27 · 发音纠错闭环与内容导入（产品架构重构）
+
+按产品经理视角重设功能框架与目标，详见 `docs/26_PRODUCT_REDESIGN.md`；同步更新 `docs/01_PRD.md`、`docs/02_IA_NAVIGATION.md`、`requirements/SRS-03_SESSION_EVAL.md`。
+
+### 重设的闭环
+- 选句 / 导入 → 听示范音 → 录音 → 逐词比对与准确度评分 → 错词复听与针对性纠正 → 再试一次（显示与上轮差值）→ 入库复习。
+- 判定口径改为 0–100 准确度 + 明确结论（读准了 / 基本准确 / 需要再练 / 先听再跟），替代原先只给 0–4 模糊分档、无对错定位的反馈。
+
+### 新增与改造
+- `PronunciationScorer` 输出逐词状态（✓ 准确 / ≈ 需打磨 / × 未读出或读错）与疑似替代词；`PronunciationAssessment` 合成准确度、完整度、节奏流畅度与示范接近度，并生成指向具体词的纠正建议。识别原文仍只在内存比对后丢弃。
+- `SessionScreen` 重做反馈区：大号准确度、判定、维度条、可点击逐词标签（点击朗读该词）、纠正清单、重练进步对比；`FeedbackComposer`、`TodayScreen`、`ProgressScreen` 同步改为准确度口径，新增准确度趋势卡。
+- 新增导入闭环：`ImportedSentenceParser`（粘贴/.txt 自动分句、去重、限长）、`ImportedVoiceSynthesizer`（设备英语语音合成 16 kHz PCM16 示范音，临时 WAV 即读即删）、`ImportedContentStore`、`ImportScreen`；导入句与内置句共用同一评分链路，无英语音色时仍可做逐词识别评分。
+- 数据库 v3：追加 `session_result.accuracy` 列与 `imported_item` 表，v1→v2→v3 仅追加迁移，一键删除同步清理导入内容。
+- 版本默认升至 `2.0.0-20261227.2`（`versionCode=2026122702`），高于上一版以支持 OTA 升级识别。
+
+### 验证
+- JVM 单测 56 项（新增 8 项逐词判定、准确度映射、导入分句与重采样测试）、Python 32 项全过；debug 与签名 release 构建成功，`lintVitalRelease` 通过，`apksigner` 验签有效。
+- 模拟器装机走查受限于纯软件模拟与损坏的 AVD 快照，见 `pm/04_STATUS.md` 的验证边界。
+
 ## 1.0.0-20261227.1 · 2026-12-27 · 日期化版本与 OTA 更新
 
 ### 新增

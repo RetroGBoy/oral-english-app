@@ -36,8 +36,29 @@ data class EvalResult(
     val heardWordCount: Int? = null,
     /** Open-ended tasks only: descriptive speaking rate in words per minute. */
     val wordsPerMinute: Int? = null,
-    val pauseRatio: Double? = null
+    val pauseRatio: Double? = null,
+    /** 0-100 pronunciation accuracy; null for free-speaking or degraded rounds. */
+    val accuracy: Int? = null,
+    val completeness: Int? = null,
+    val fluency: Int? = null,
+    /** 0-100 acoustic similarity to the demo; null when no demo audio exists. */
+    val similarity: Int? = null,
+    /** "accurate" / "almost" / "needs_practice" / "start_with_listening". */
+    val verdict: String = "",
+    val verdictTitle: String = "",
+    /** One status per target word; empty when the word listener was unavailable. */
+    val wordVerdicts: List<PronunciationScorer.WordVerdict> = emptyList(),
+    val targetWords: List<String> = emptyList(),
+    /** At most three concrete, word-specific fixes. */
+    val corrections: List<String> = emptyList(),
+    val asrAvailable: Boolean = false
 )
+
+/** Minimal word-listener contract so the full scoring pipeline is testable without native ASR. */
+interface WordListener {
+    fun ensureLoaded(): Boolean
+    fun transcribe(samples: ShortArray): String?
+}
 
 interface OnDeviceEval {
     suspend fun evaluate(
@@ -62,7 +83,7 @@ interface OnDeviceEval {
  */
 class HybridEval(
     private val referenceProvider: (String) -> ShortArray?,
-    private val asr: AsrEngine?,
+    private val asr: WordListener?,
     private val asrTimeoutMs: Long = 20_000L,
     /** True for the group that receives every hint at once instead of one step at a time (AB-04). */
     private val fullHints: () -> Boolean = { false }
@@ -83,9 +104,9 @@ class HybridEval(
             if (features.voicedRatio < MIN_VOICED_RATIO || features.durationSec < MIN_DURATION_SEC) {
                 return degraded(taskId)
             }
-            val breakdown = referenceAssetId?.let(referenceProvider)
-                ?.takeIf { it.size >= MIN_SAMPLES }
-                ?.let { ref -> features.breakdownTo(SignalFeatures.extract(ref)) }
+            val refSamples = referenceAssetId?.let(referenceProvider)?.takeIf { it.size >= MIN_SAMPLES }
+            val refFeatures = refSamples?.let { SignalFeatures.extract(it) }
+            val breakdown = refFeatures?.let { features.breakdownTo(it) }
             val distance = breakdown?.overall ?: 0.45
             val acousticBand = if (breakdown != null) bandFromDistance(distance) else null
 
@@ -127,13 +148,18 @@ class HybridEval(
             // The recognized sentence is not referenced from here on.
             recognized = null
             val asrScored = report != null && report.targetWords.isNotEmpty()
-
-            val band = combine(
-                contentBand = if (asrScored) coverageBand(report!!.coverage) else null,
-                acousticBand = acousticBand
+            val assessment = PronunciationAssessment.assess(
+                report, features, breakdown, refFeatures?.pauseRatio
             )
+            val band = PronunciationAssessment.accuracyToBand(assessment.accuracy)
             val hint = (5 - band).coerceIn(0, 5)
             val diagnosis = diagnose(asrScored, report, breakdown)
+            val hintText = when {
+                !asrScored -> "这次先听一遍示范音，再分小段跟着说"
+                fullHints() -> assessment.corrections.joinToString("；").ifBlank { fullHint(diagnosis) } +
+                    "；${assessment.nextStep}"
+                else -> assessment.nextStep
+            }
             return EvalResult(
                 outcome = EvalOutcome.EVAL_OK,
                 intelligibility = band,
@@ -142,7 +168,7 @@ class HybridEval(
                 evidenceId = "ev_${taskId}_${System.currentTimeMillis()}",
                 distance = distance,
                 diagnosis = diagnosis.first,
-                hintText = if (fullHints()) fullHint(diagnosis) else steppedHint(hint, diagnosis, features),
+                hintText = hintText,
                 missingWords = if (asrScored) report!!.missingWords else emptyList(),
                 heardInstead = if (asrScored) report!!.confusions.firstOrNull()?.heard else null,
                 engine = when {
@@ -150,7 +176,17 @@ class HybridEval(
                     asrScored -> "asr"
                     else -> "acoustic"
                 },
-                pauseRatio = features.pauseRatio
+                pauseRatio = features.pauseRatio,
+                accuracy = assessment.accuracy,
+                completeness = assessment.completeness,
+                fluency = assessment.fluency,
+                similarity = assessment.similarity,
+                verdict = assessment.verdict.name.lowercase(),
+                verdictTitle = assessment.title,
+                wordVerdicts = if (asrScored) report!!.verdicts else emptyList(),
+                targetWords = if (asrScored) report!!.targetWords else emptyList(),
+                corrections = assessment.corrections,
+                asrAvailable = asrScored
             )
         } finally {
             handle.release()

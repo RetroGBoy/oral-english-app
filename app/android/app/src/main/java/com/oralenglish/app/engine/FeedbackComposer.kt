@@ -15,7 +15,9 @@ data class FeedbackMessage(
 /**
  * Evidence-bound positive feedback supporting learning engagement (energy/interest/persistence/safety).
  * Praise, celebration and sharing are by-product layers and can be disabled without affecting training.
- * Copy ledger: docs/18_USER_ONBOARDING_COPY.md. Never emits ASR裸分, personality praise or social comparison.
+ * Copy ledger: docs/18_USER_ONBOARDING_COPY.md. Accuracy and word-level corrections come from
+ * EvalResult; this composer only adds the motivational line and caps praise. Never emits
+ * personality praise or social comparison.
  */
 class FeedbackComposer(private val db: LocalDb) {
     companion object {
@@ -44,47 +46,48 @@ class FeedbackComposer(private val db: LocalDb) {
         var intensity = "E0"
         var nextStep: String
 
+        val accuracy = result.accuracy
         when {
             result.outcome == EvalOutcome.DEGRADED_SELF_COMPARE -> {
                 ruleId = "FB-DEGRADED"
-                text = "本机分析暂时受限，改用自评与原音对比继续"
-                nextStep = "听一遍示范音，再用 1–5 分自评记录感受"
+                text = "这次没能听清，先听一遍示范音，再用 1–5 分记下感受"
+                nextStep = "靠近一点麦克风，放慢再说一遍"
                 dimension = "safety"
             }
-            band == null -> {
+            accuracy == null && band == null -> {
                 ruleId = "FB-DEGRADED"
                 text = "这次没太听清，换个安静一点的地方再试一次就好"
                 nextStep = "先听示范音，再放慢重录"
                 dimension = "safety"
             }
-            band >= 3 && !minorMode && effectLayerEnabled &&
-                previousBest > 0 && band - previousBest >= 2 && db.weeklyT3Count(now) < T3_WEEKLY_MAX -> {
+            (accuracy ?: 0) >= 90 && !minorMode && effectLayerEnabled &&
+                previousBest > 0 && band != null && band - previousBest >= 1 &&
+                db.weeklyT3Count(now) < T3_WEEKLY_MAX -> {
                 ruleId = "FB-04"
-                text = "这一句简直像把路线图直接说给大家听了！"
+                text = "这次读得又准又稳，比第一次利落多了"
                 tone = "T3"
                 intensity = "E3"
                 dimension = "interest"
                 nextStep = "用这个词块造一个自己的句子"
             }
-            band >= 3 -> {
-                if (previousBest in 1..2 && band - previousBest >= 1) {
-                    ruleId = "FB-02"
-                    text = "这个词块这次说得清楚多了，比起第一次更连贯"
-                    tone = "T2"
-                    intensity = "E2"
-                    dimension = "persistence"
-                    nextStep = "把它放进明天的复习队列"
-                } else {
-                    ruleId = "FB-01"
-                    text = "这句的节奏很稳，关键短语也送到了"
-                    tone = "T1"
-                    intensity = "E1"
-                    nextStep = "再挑战一个更长的情境句"
-                }
+            (accuracy ?: 0) >= 90 -> {
+                ruleId = "FB-01"
+                text = "这句读准了，每个词都送到了"
+                tone = "T1"
+                intensity = "E1"
+                nextStep = "再挑战一个更长的情境句"
             }
-            result.repaired -> {
+            (accuracy ?: 0) >= 75 -> {
+                ruleId = "FB-02"
+                text = "基本准确，把标出来的几处再打磨一下就到位了"
+                tone = "T1"
+                intensity = "E1"
+                dimension = "persistence"
+                nextStep = "点开标出的词听一遍，再跟读一次"
+            }
+            result.repaired && (accuracy ?: 0) >= 60 -> {
                 ruleId = "FB-06"
-                text = "刚才那次调整起作用了，连读比上一遍顺"
+                text = "刚才那次调整起作用了，比上一遍更清楚"
                 tone = "T2"
                 intensity = "E2"
                 dimension = "persistence"
@@ -92,7 +95,7 @@ class FeedbackComposer(private val db: LocalDb) {
             }
             else -> {
                 ruleId = "FB-05"
-                text = "意思大致能跟上，把关键词块放慢半拍会更清楚"
+                text = "方向对了，先听示范音，对着标出的词再跟一遍就好"
                 tone = "T1"
                 intensity = "E0"
                 dimension = "safety"

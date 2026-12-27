@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.lazy.LazyColumn
@@ -43,7 +44,8 @@ private val CEFR = listOf("全部", "A1", "A2", "B1", "B2")
 fun LearnScreen(
     app: OralEnglishApp,
     onStartTask: (taskId: String, targetText: String?, referenceAssetId: String?, instruction: String) -> Unit,
-    onOpenMinimalPairs: (String?) -> Unit = {}
+    onOpenMinimalPairs: (String?) -> Unit = {},
+    onOpenImport: () -> Unit = {}
 ) {
     var kind by remember { mutableStateOf(0) }
     var domain by remember { mutableStateOf("全部") }
@@ -78,6 +80,18 @@ fun LearnScreen(
         item(key = "header") {
             Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(DesignTokens.Space3)) {
                 BrandHeader("内容", "词块、情境与题卡")
+                SoftCard(tonal = true) {
+                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                        Column(Modifier.weight(DesignTokens.MAJOR)) {
+                            Text("练自己的句子", style = MaterialTheme.typography.titleMedium)
+                            Text("粘贴英文或导入文件，自动生成示范音并逐词纠正",
+                                style = MaterialTheme.typography.bodySmall)
+                        }
+                        Spacer(Modifier.width(DesignTokens.Space2))
+                        SecondaryAction("去导入", onClick = onOpenImport,
+                            fillWidth = false, modifier = Modifier.weight(DesignTokens.MINOR))
+                    }
+                }
                 Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
                     horizontalArrangement = Arrangement.spacedBy(DesignTokens.Space2)) {
                     KINDS.forEachIndexed { i, label ->

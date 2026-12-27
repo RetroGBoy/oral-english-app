@@ -43,6 +43,7 @@ fun AppShell(app: OralEnglishApp) {
     var tab by remember { mutableStateOf(0) }
     var showSession by remember { mutableStateOf(false) }
     var showPairs by remember { mutableStateOf(false) }
+    var showImport by remember { mutableStateOf(false) }
     var pairInitialId by remember { mutableStateOf<String?>(null) }
     var activeTaskId by remember { mutableStateOf("ck1_001") }
     var activePrompt by remember { mutableStateOf<String?>(null) }
@@ -64,16 +65,17 @@ fun AppShell(app: OralEnglishApp) {
         showPairs = true
     }
 
-    BackHandler(enabled = showSession || showPairs) {
+    BackHandler(enabled = showSession || showImport || showPairs) {
         if (showSession && (app.sessionController.ui.value.state == SessionState.CAPTURE ||
                     app.sessionController.ui.value.state == SessionState.ON_DEVICE_EVAL)) {
             app.sessionController.abort()
         }
         // System back closes one layer at a time, like the on-screen buttons do.
-        if (showSession) {
-            app.sessionController.noteClosed()
-            showSession = false
-        } else showPairs = false
+        when {
+            showSession -> { app.sessionController.noteClosed(); showSession = false }
+            showImport -> showImport = false
+            else -> showPairs = false
+        }
     }
 
     if (!app.ageGateDone) {
@@ -156,8 +158,10 @@ fun AppShell(app: OralEnglishApp) {
             }
             when (tab) {
                 0 -> TodayScreen(app = app, onStartTask = ::openTask,
-                    onOpenContent = { tab = 1 }, onOpenMinimalPairs = { openPairs() })
-                1 -> LearnScreen(app = app, onStartTask = ::openTask, onOpenMinimalPairs = { openPairs(it) })
+                    onOpenContent = { tab = 1 }, onOpenMinimalPairs = { openPairs() },
+                    onOpenImport = { showImport = true })
+                1 -> LearnScreen(app = app, onStartTask = ::openTask,
+                    onOpenMinimalPairs = { openPairs(it) }, onOpenImport = { showImport = true })
                 2 -> AssessmentScreen(app = app, onStartTask = ::openTask, onOpenMinimalPairs = { openPairs() })
                 3 -> ProgressScreen(app = app)
                 4 -> SettingsScreen(app = app)
@@ -172,6 +176,15 @@ fun AppShell(app: OralEnglishApp) {
             MinimalPairScreen(app = app, initialPairId = pairInitialId,
                 onShadow = { word, assetId -> openTask("pair_${assetId.removePrefix("aud_")}", word, assetId) },
                 onClose = { showPairs = false })
+        }
+    }
+    if (showImport) {
+        Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
+            ImportScreen(
+                app = app,
+                onStartTask = { id, text, ref -> openTask(id, text, ref) },
+                onClose = { showImport = false }
+            )
         }
     }
     if (showSession) {

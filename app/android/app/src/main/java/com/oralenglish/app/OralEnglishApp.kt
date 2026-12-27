@@ -8,6 +8,8 @@ import com.oralenglish.app.data.ContentIntegrityException
 import com.oralenglish.app.data.ContentPack
 import com.oralenglish.app.data.ContentRepository
 import com.oralenglish.app.data.ContentVersionManager
+import com.oralenglish.app.data.ImportedContentStore
+import com.oralenglish.app.data.ImportedVoiceSynthesizer
 import com.oralenglish.app.data.LocalDb
 import com.oralenglish.app.data.SyncClient
 import com.oralenglish.app.data.SyncWhitelist
@@ -18,6 +20,7 @@ import com.oralenglish.app.engine.PronunciationScorer
 import com.oralenglish.app.engine.ExperimentAssigner
 import com.oralenglish.app.engine.SessionController
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 class OralEnglishApp : Application() {
     lateinit var localDb: LocalDb
@@ -30,6 +33,10 @@ class OralEnglishApp : Application() {
         private set
     lateinit var contentVersions: ContentVersionManager
         private set
+    lateinit var importedContent: ImportedContentStore
+        private set
+    lateinit var wordSpeaker: ImportedVoiceSynthesizer
+        private set
     /** The active content pack; an empty pack until [contentReady] turns true. */
     var contentPack: ContentPack = EMPTY_PACK
         private set
@@ -39,7 +46,7 @@ class OralEnglishApp : Application() {
         private set
     private var evaluator: OnDeviceEval? = null
     /** Longest time the word listener may take before scoring continues with the sound listener alone. */
-    var asrTimeoutMs: Long = if (BuildConfig.DEBUG) 600_000L else 20_000L
+    var asrTimeoutMs: Long = if (BuildConfig.DEBUG) 60_000L else 20_000L
     private val _contentReady = kotlinx.coroutines.flow.MutableStateFlow(false)
     val contentReady: kotlinx.coroutines.flow.StateFlow<Boolean> = _contentReady
     private val appScope = kotlinx.coroutines.CoroutineScope(
@@ -260,9 +267,14 @@ class OralEnglishApp : Application() {
         contentVersions = ContentVersionManager(this)
         audioCapture = AudioCapture(this)
         audioPlayer = AudioPlayer()
+        wordSpeaker = ImportedVoiceSynthesizer(this)
+        importedContent = ImportedContentStore(localDb, wordSpeaker)
         asrEngine = com.oralenglish.app.asr.AsrEngine(assets)
         evaluator = HybridEval(
-            referenceProvider = { assetId -> contentRepository.referenceSamples(assetId, contentPack) },
+            referenceProvider = { assetId ->
+                if (assetId.startsWith("imp_")) importedContent.referenceSamples(assetId)
+                else contentRepository.referenceSamples(assetId, contentPack)
+            },
             asr = asrEngine,
             asrTimeoutMs = asrTimeoutMs,
             fullHints = { variant("AB-04") == "B" }
@@ -315,6 +327,12 @@ class OralEnglishApp : Application() {
      * The log carries the asset id and a reason code only, never any user audio.
      */
     fun playDemo(audioAssetId: String?, onUnavailable: () -> Unit = {}) {
+        if (audioAssetId?.startsWith("imp_") == true) {
+            val clip = importedContent.referenceSamples(audioAssetId)
+            if (clip == null) onUnavailable()
+            else audioPlayer.playPcm(clip, 16000, tag = audioAssetId, onError = { onUnavailable() })
+            return
+        }
         val meta = audioAssetId?.let { id ->
             runCatching { contentRepository.verifiedAudio(id, contentPack) }
                 .onFailure { android.util.Log.w(TAG, "demo clip rejected id=$id reason=${it.message}") }
@@ -334,6 +352,17 @@ class OralEnglishApp : Application() {
         if (!audioPlayer.playPcm(clip, SAMPLE_RATE, tag = audioAssetId, onError = { onUnavailable() })) {
             android.util.Log.w(TAG, "demo clip not played id=$audioAssetId reason=audio_output_refused")
             onUnavailable()
+        }
+    }
+
+    /** Speaks one target word so the learner can compare a specific sound. */
+    fun speakWord(word: String, onUnavailable: () -> Unit = {}) {
+        appScope.launch(kotlinx.coroutines.Dispatchers.IO) {
+            val pcm = wordSpeaker.synthesize(word)
+            withContext(kotlinx.coroutines.Dispatchers.Main) {
+                if (pcm == null) onUnavailable()
+                else audioPlayer.playPcm(pcm, 16000, tag = "word", onError = { onUnavailable() })
+            }
         }
     }
 

@@ -78,10 +78,10 @@ tasks.register<Copy>("syncAsrAssets") {
 // - versionCode: yyyyMMdd * 100 + seq, strictly increasing across days and same-day releases
 // Both can be fixed from the command line for reproducible builds:
 //   -PversionBase=1.0.0 -PbuildDate=20261227 -PversionSeq=1
-val versionBase: String = (project.findProperty("versionBase") as String?) ?: "1.0.0"
+val versionBase: String = (project.findProperty("versionBase") as String?) ?: "2.0.0"
 val zone = ZoneId.of("Asia/Shanghai")
 val buildDate: String = (project.findProperty("buildDate") as String?) ?: LocalDate.now(zone).format(DateTimeFormatter.BASIC_ISO_DATE)
-val versionSeq: Int = ((project.findProperty("versionSeq") as String?) ?: "1").toInt()
+val versionSeq: Int = ((project.findProperty("versionSeq") as String?) ?: "2").toInt()
 require(versionBase.matches(Regex("\\d+\\.\\d+\\.\\d+"))) { "versionBase must be major.minor.patch" }
 require(buildDate.matches(Regex("\\d{8}"))) { "buildDate must be yyyyMMdd" }
 require(versionSeq in 1..99) { "versionSeq must be between 1 and 99" }
