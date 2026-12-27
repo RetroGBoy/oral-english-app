@@ -46,3 +46,8 @@ Thumbs.db
 sync/*.sqlite
 sync/*.sqlite-journal
 sync/*.sqlite-wal
+
+# On-device ASR binaries (fetched by models/asr/fetch_model.sh, hash-pinned in the build)
+*.ort
+app/android/app/libs/*.aar
+app/android/app/keystore.properties

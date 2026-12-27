@@ -6,9 +6,12 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
@@ -18,7 +21,9 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -27,6 +32,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.oralenglish.app.OralEnglishApp
 import com.oralenglish.app.engine.SessionState
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
 private val TABS = listOf("今日", "内容", "测评", "成果", "设置")
 
@@ -39,12 +45,19 @@ fun AppShell(app: OralEnglishApp) {
     var showPairs by remember { mutableStateOf(false) }
     var pairInitialId by remember { mutableStateOf<String?>(null) }
     var activeTaskId by remember { mutableStateOf("ck1_001") }
-    var activePrompt by remember { mutableStateOf("Excuse me, where is the nearest station?") }
+    var activePrompt by remember { mutableStateOf<String?>(null) }
+    var activeReference by remember { mutableStateOf<String?>(null) }
+    var activeInstruction by remember { mutableStateOf("") }
+    val contentReady by app.contentReady.collectAsStateWithLifecycle()
 
-    fun openTask(id: String, prompt: String) {
+    /** [targetText] null means a free-speaking task; [instruction] is what the learner is asked to do. */
+    fun openTask(id: String, targetText: String?, referenceAssetId: String? = null, instruction: String = "") {
         activeTaskId = id
-        activePrompt = prompt
+        activePrompt = targetText
+        activeReference = referenceAssetId ?: targetText?.let { "aud_$id" }
+        activeInstruction = instruction
         showSession = true
+        app.audioPlayer.stop()
     }
     fun openPairs(pairId: String? = null) {
         pairInitialId = pairId
@@ -56,8 +69,11 @@ fun AppShell(app: OralEnglishApp) {
                     app.sessionController.ui.value.state == SessionState.ON_DEVICE_EVAL)) {
             app.sessionController.abort()
         }
-        showSession = false
-        showPairs = false
+        // System back closes one layer at a time, like the on-screen buttons do.
+        if (showSession) {
+            app.sessionController.noteClosed()
+            showSession = false
+        } else showPairs = false
     }
 
     if (!app.ageGateDone) {
@@ -85,21 +101,36 @@ fun AppShell(app: OralEnglishApp) {
     if (app.readOnlyMode) {
         Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
             Row(
-                Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp),
+                Modifier.fillMaxWidth().padding(horizontal = DesignTokens.Space4, vertical = DesignTokens.Space3),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Text("仅浏览内容模式 · 未创建本机身份记录", modifier = Modifier.weight(1f),
+                VisualHammer(MaterialTheme.colorScheme.primary, DesignTokens.Space4)
+                Spacer(Modifier.width(DesignTokens.Space2))
+                Text("仅浏览模式", modifier = Modifier.weight(1f),
                     style = MaterialTheme.typography.bodySmall)
                 TextButton(onClick = {
                     app.consentVersion = "v1.0"
                     app.readOnlyMode = false
                     app.localDb.localUserId()
-                }) { Text("同意并开启训练") }
+                }) { Text("开始练习") }
             }
-            LearnScreen(app = app, onStartTask = { _, _ -> /* read-only browsing only */ })
+            LearnScreen(app = app, onStartTask = { _, _, _, _ -> /* read-only browsing only */ })
         }
         return
     }
+
+    // Content is verified on a background thread; show a plain loading state until it is ready.
+    if (!contentReady) {
+        Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background), contentAlignment = Alignment.Center) {
+            Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(DesignTokens.Space3)) {
+                VisualHammer(MaterialTheme.colorScheme.primary, DesignTokens.Space6)
+                Text("加载中…", style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center)
+            }
+        }
+        return
+    }
+
+    LaunchedEffect(Unit) { app.markFirstFrame() }
 
     Scaffold(
         bottomBar = {
@@ -116,9 +147,10 @@ fun AppShell(app: OralEnglishApp) {
         }
     ) { padding ->
         Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).padding(padding)) {
-            app.contentErrorCode?.let { code ->
-                Box(Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.errorContainer).padding(12.dp)) {
-                    Text("$code：内容包校验未通过，已自动回退到上一可用版本",
+            if (app.contentErrorCode != null) {
+                Box(Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.errorContainer)
+                    .padding(horizontal = DesignTokens.Space4, vertical = DesignTokens.Space3)) {
+                    Text("内容加载遇到问题，已切换到可用版本",
                         color = MaterialTheme.colorScheme.onErrorContainer, style = MaterialTheme.typography.bodySmall)
                 }
             }
@@ -133,15 +165,20 @@ fun AppShell(app: OralEnglishApp) {
         }
     }
 
-    if (showSession) {
-        Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
-            SessionScreen(app = app, taskId = activeTaskId, prompt = activePrompt,
-                onClose = { showSession = false })
-        }
-    }
+    // A practice round opened from the listening page is drawn above it; closing the round
+    // (button or system back) returns the learner to the pair they were on.
     if (showPairs) {
         Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
-            MinimalPairScreen(app = app, initialPairId = pairInitialId, onClose = { showPairs = false })
+            MinimalPairScreen(app = app, initialPairId = pairInitialId,
+                onShadow = { word, assetId -> openTask("pair_${assetId.removePrefix("aud_")}", word, assetId) },
+                onClose = { showPairs = false })
+        }
+    }
+    if (showSession) {
+        Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
+            SessionScreen(app = app, taskId = activeTaskId, targetText = activePrompt,
+                instruction = activeInstruction, referenceAssetId = activeReference,
+                onClose = { app.sessionController.noteClosed(); showSession = false })
         }
     }
 }
@@ -150,23 +187,15 @@ fun AppShell(app: OralEnglishApp) {
 private fun ConsentScreen(onAccept: () -> Unit, onReadOnly: () -> Unit) {
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState())
-            .padding(horizontal = 24.dp, vertical = 40.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp)
+            .padding(horizontal = DesignTokens.Space5, vertical = DesignTokens.Space6),
+        verticalArrangement = Arrangement.spacedBy(DesignTokens.Space4)
     ) {
-        GlyphIcon(Glyph.SHIELD, MaterialTheme.colorScheme.primary, 56.dp, contentDescription = "隐私承诺")
-        Text("我们如何在本机保护您的声音", style = MaterialTheme.typography.titleLarge)
-        SoftCard(tonal = true) {
-            Text("录音、声纹、转写与逐题明细只在手机本机处理，不上传。本机加密保存进度；若您主动开启账号同步，仅上传 8 项成绩/进度快照。",
-                style = MaterialTheme.typography.bodyMedium)
-        }
-        SoftCard {
-            CheckRow("随机 local_user_id，不读取设备标识符", true)
-            CheckRow("音频句柄仅在内存，录音不落盘", true)
-            CheckRow("可随时导出或一键删除全部本机数据", true)
-        }
-        Text("本机字段：随机 local_user_id、复习状态、可理解度分档、投入度事件与反馈证据。",
-            style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        PrimaryAction("同意并继续", onClick = onAccept)
-        SecondaryAction("仅浏览内容", onClick = onReadOnly)
+        VisualHammer(MaterialTheme.colorScheme.primary, 88.dp)
+        Text("把学过的词，真正说出来", style = MaterialTheme.typography.displayLarge)
+        Text("每天几分钟，跟着示范音练一句，慢慢说成自己的话。",
+            style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Spacer(Modifier.height(DesignTokens.Space3))
+        PrimaryAction("开始使用", onClick = onAccept)
+        SecondaryAction("先随便看看", onClick = onReadOnly)
     }
 }

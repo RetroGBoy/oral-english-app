@@ -26,7 +26,11 @@ data class SessionUiState(
     val feedback: FeedbackMessage? = null,
     val selfRating: Int = 3,
     val errorCode: String? = null,
-    val repaired: Boolean = false
+    val repaired: Boolean = false,
+    /** True while the on-device word listener is still running, so the UI can say so. */
+    val analyzing: Boolean = false,
+    /** True when the task is "repeat this sentence"; false for a free-speaking task. */
+    val isRepeat: Boolean = true
 )
 
 /**
@@ -39,7 +43,20 @@ class SessionController(
     private val eval: OnDeviceEval,
     private val minorMode: () -> Boolean,
     private val effectLayerEnabled: () -> Boolean,
-    private val engagement: EngagementAnalyzer = EngagementAnalyzer(db)
+    private val engagement: EngagementAnalyzer = EngagementAnalyzer(db),
+    /** Records a coarse event for every experiment; never words or item traces. */
+    private val logEvent: (type: String, value: Double?) -> Unit = { _, _ -> },
+    /** Records a coarse event for some experiments only. */
+    private val logScoped: (ids: List<String>, type: String) -> Unit = { _, _ -> },
+    /** Called after a scored round is stored. */
+    private val onScored: (taskId: String, band: Int, at: Long, firstAttempt: Boolean, durationSec: Int) -> Unit =
+        { _, _, _, _, _ -> },
+    /** AB-03 group B: the round's feedback is shown once at the end instead of straight after speaking. */
+    private val deferredFeedback: () -> Boolean = { false },
+    /** AB-07 group B: reviews come back sooner. */
+    private val intervalScale: () -> Double = { 1.0 },
+    /** True when today's plan is already complete, so this round is an extra the learner chose. */
+    private val voluntaryExtra: () -> Boolean = { false }
 ) {
     private val scope = CoroutineScope(Dispatchers.Main + Job())
     private val composer = FeedbackComposer(db)
@@ -49,18 +66,36 @@ class SessionController(
     private var startedAt = 0L
     private var currentSessionId = ""
     private var timerJob: Job? = null
+    private var referenceAssetId: String? = null
+    private var targetText: String? = null
 
-    fun startTask(taskId: String, prompt: String, prepSeconds: Int = 5) {
+    /**
+     * [targetText] is the sentence to repeat. Pass null for an open-ended task such as a role-play,
+     * where there is no correct answer and the learner speaks freely.
+     */
+    fun startTask(
+        taskId: String, targetText: String?,
+        referenceAssetId: String? = targetText?.let { "aud_$taskId" }, prepSeconds: Int = 5
+    ) {
+        this.referenceAssetId = referenceAssetId
+        this.targetText = targetText
         timerJob?.cancel()
         capture.abort()
         currentSessionId = "ses_" + java.util.UUID.randomUUID().toString().replace("-", "")
         startedAt = System.currentTimeMillis()
+        logEvent("session_start", null)
+        if (voluntaryExtra()) {
+            logScoped(listOf("AB-05", "AB-06"), "voluntary_extra")
+            db.insertEngagement("voluntary_extra", System.currentTimeMillis())
+        }
         _ui.value = SessionUiState(
             state = SessionState.PREPARE,
             taskId = taskId,
-            taskPrompt = prompt,
+            taskPrompt = targetText ?: "",
+            isRepeat = targetText != null,
             prepSecondsLeft = prepSeconds,
-            statusMessage = "准备开口：按自己的节奏说，录音只在手机里比对"
+            statusMessage = if (targetText == null) "准备开口：按自己的节奏说"
+                else "准备开口：按自己的节奏说，录音只在手机里比对"
         )
         timerJob = scope.launch {
             for (s in prepSeconds downTo 1) {
@@ -76,18 +111,24 @@ class SessionController(
         timerJob?.cancel()
         _ui.value = _ui.value.copy(
             state = SessionState.CAPTURE,
-            statusMessage = "正在录音（最多 10 秒）· 不会上传"
+            statusMessage = "正在录音（最多 10 秒）"
         )
-        capture.start { code ->
-            scope.launch {
-                val degraded = code == AudioCapture.E_CAPTURE_FAILED
-                _ui.value = _ui.value.copy(
-                    state = if (degraded) SessionState.DEGRADED else _ui.value.state,
-                    errorCode = code,
-                    statusMessage = if (degraded) "E-1002：改用自评与原音对比继续" else "E-1001：请授予麦克风权限，或改用自评"
-                )
-            }
-        }
+        // Whatever ends the recording (maximum length reached, silent microphone, watchdog), the
+        // round moves on by itself; the learner never has to press anything to leave "recording".
+        capture.start(
+            onError = { code ->
+                scope.launch {
+                    val degraded = code == AudioCapture.E_CAPTURE_FAILED
+                    _ui.value = _ui.value.copy(
+                        state = if (degraded) SessionState.DEGRADED else _ui.value.state,
+                        errorCode = code,
+                        statusMessage = if (degraded) "麦克风没有录到声音，改用自评与示范音对比继续"
+                            else "请授予麦克风权限，或改用自评"
+                    )
+                }
+            },
+            onFinished = { scope.launch { finishCapture() } }
+        )
     }
 
     fun finishCapture() {
@@ -97,9 +138,14 @@ class SessionController(
             enterDegraded("E-1002")
             return
         }
-        _ui.value = _ui.value.copy(state = SessionState.ON_DEVICE_EVAL, statusMessage = "本机分析中…")
+        _ui.value = _ui.value.copy(
+            state = SessionState.ON_DEVICE_EVAL, analyzing = true,
+            statusMessage = "正在听你的声音…"
+        )
         scope.launch {
-            val result = withContext(Dispatchers.Default) { eval.evaluate(_ui.value.taskId, handle) }
+            val result = withContext(Dispatchers.Default) {
+                eval.evaluate(_ui.value.taskId, targetText, referenceAssetId, handle)
+            }
             if (result.outcome == EvalOutcome.DEGRADED_SELF_COMPARE) {
                 enterDegraded("E-1003")
                 return@launch
@@ -124,13 +170,24 @@ class SessionController(
                 degradedMode = null
             )
             val quality = result.intelligibility ?: 2
-            val updated = DsrScheduler.update(db.dsrRow(_ui.value.taskId), quality)
+            val at = System.currentTimeMillis()
+            onScored(
+                _ui.value.taskId, quality, at, db.bandHistory(_ui.value.taskId, 50).size <= 1,
+                ((at - startedAt) / 1000L).toInt()
+            )
+            if (db.weeklyT3Count(at) > FeedbackComposer.T3_WEEKLY_MAX) {
+                logScoped(listOf("AB-05"), "t3_overflow")
+            }
+            val updated = DsrScheduler.update(db.dsrRow(_ui.value.taskId), quality, at, intervalScale())
             db.upsertDsr(updated.copy(itemId = _ui.value.taskId))
             _ui.value = _ui.value.copy(
-                state = SessionState.FEEDBACK,
+                // Group B of AB-03 meets its feedback on the summary card rather than a step earlier.
+                state = if (deferredFeedback()) SessionState.SUMMARY else SessionState.FEEDBACK,
+                analyzing = false,
                 evalResult = result,
                 feedback = feedback,
-                statusMessage = "可理解度分档 ${quality} / 4 · 提示层级 ${result.hintLevel}"
+                statusMessage = if (deferredFeedback()) "本轮已结束，反馈见下方汇总"
+                    else "分档 ${quality} / 4"
             )
         }
     }
@@ -143,6 +200,7 @@ class SessionController(
             statusMessage = "再试一次：把刚才的提示用上"
         )
         db.insertEngagement("return_after_frustration", System.currentTimeMillis(), _ui.value.evalResult?.evidenceId)
+        logScoped(listOf("AB-03", "AB-04"), "repair_retry")
         scope.launch {
             delay(300)
             enterCapture()
@@ -153,19 +211,23 @@ class SessionController(
         if (_ui.value.state != SessionState.FEEDBACK && _ui.value.state != SessionState.DEGRADED) return
         if (_ui.value.state == SessionState.DEGRADED) commitDegraded()
         timerJob?.cancel()
-        _ui.value = _ui.value.copy(state = SessionState.SUMMARY, statusMessage = "本次练习已记入本机进度")
+        _ui.value = _ui.value.copy(state = SessionState.SUMMARY, statusMessage = "本次练习已完成")
     }
 
     fun setSelfRating(rating: Int) {
         _ui.value = _ui.value.copy(selfRating = rating.coerceIn(1, 5))
     }
 
+    /** Leaving while still recording or analysing counts as giving up on the round. */
     fun abort() {
+        if (_ui.value.state == SessionState.CAPTURE || _ui.value.state == SessionState.ON_DEVICE_EVAL) {
+            logEvent("frustration_exit", null)
+        }
         timerJob?.cancel()
         capture.abort()
         _ui.value = SessionUiState(
             state = SessionState.ABORTED,
-            statusMessage = "已安全取消，未保存录音"
+            statusMessage = "已取消本次练习"
         )
     }
 
@@ -174,8 +236,9 @@ class SessionController(
         capture.abort()
         _ui.value = _ui.value.copy(
             state = SessionState.DEGRADED,
+            analyzing = false,
             errorCode = code,
-            statusMessage = "本机识别受限：仅提供自评与原音对比，不会转云端"
+            statusMessage = "这次没能听清，先自己评一下，再对照示范音练一遍"
         )
     }
 
@@ -191,6 +254,24 @@ class SessionController(
             selfRating = _ui.value.selfRating,
             degradedMode = _ui.value.errorCode ?: "E-1003"
         )
-        db.insertEngagement("self_open", System.currentTimeMillis(), "degraded")
+        db.insertEngagement("active_review", System.currentTimeMillis(), "degraded")
+        logEvent("session_complete", ((System.currentTimeMillis() - startedAt) / 1000L).toDouble())
+    }
+
+    /** Call when the learner replays the demo during a round: one "help" for AB-04. */
+    fun noteHelp() {
+        logScoped(listOf("AB-04"), "help")
+    }
+
+    /**
+     * Call when the round screen is closed. Leaving right after a very low band, without trying
+     * again, is the self-referenced sign of frustration used by AB-02.
+     */
+    fun noteClosed() {
+        val st = _ui.value.state
+        val band = _ui.value.evalResult?.intelligibility
+        if (st in setOf(SessionState.FEEDBACK, SessionState.SUMMARY) && band != null && band <= 1 && !_ui.value.repaired) {
+            logEvent("frustration_exit", null)
+        }
     }
 }

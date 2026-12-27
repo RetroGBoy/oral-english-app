@@ -29,7 +29,9 @@ class FeedbackComposer(private val db: LocalDb) {
         minorMode: Boolean,
         effectLayerEnabled: Boolean,
         now: Long = System.currentTimeMillis(),
-        maxToneTier: String = "T3"
+        maxToneTier: String = "T3",
+        /** Highest praise intensity this learner may receive ("E2" for the restrained group of AB-05). */
+        maxIntensity: String = "E4"
     ): FeedbackMessage {
         val band = result.intelligibility
         val history = db.bandHistory(taskId, 5)
@@ -102,6 +104,10 @@ class FeedbackComposer(private val db: LocalDb) {
         if (minorMode) { tone = "T1"; intensity = "E0" }
         if (!effectLayerEnabled) { tone = "T1"; intensity = "E0" }
         if (maxToneTier == "T2" && tone == "T3") { tone = "T2"; intensity = "E2" }
+        // The praise layer is capped, never raised: the next step stays the same either way.
+        if (intensity.removePrefix("E").toIntOrNull() ?: 0 > maxIntensity.removePrefix("E").toIntOrNull() ?: 4) {
+            intensity = maxIntensity
+        }
 
         db.insertFeedbackEvidence(
             evidenceId = result.evidenceId,

@@ -25,7 +25,7 @@ data class DsrRow(
  */
 class LocalDb(context: Context) : SQLiteOpenHelper(context.applicationContext, "db_l_encrypted.sqlite", null, DB_VERSION) {
     companion object {
-        const val DB_VERSION = 1
+        const val DB_VERSION = 2
         const val ALIAS = "oralenglish_dbl_key"
         const val SNAPSHOT_FIELDS = 8
     }
@@ -65,14 +65,20 @@ class LocalDb(context: Context) : SQLiteOpenHelper(context.applicationContext, "
     override fun onCreate(db: SQLiteDatabase) {
         val ddl = appContext.assets.open("core/db_l.sqlite.sql")
             .bufferedReader(Charsets.UTF_8).use { it.readText() }
-        ddl.split(";").map { it.trim() }.filter { it.isNotEmpty() }.forEach { db.execSQL(it) }
+        // Comment lines are dropped before splitting: a semicolon inside a comment would otherwise
+        // cut a statement in half (this crashed the v1 -> v2 upgrade on a device).
+        ddl.lineSequence().filterNot { it.trimStart().startsWith("--") }.joinToString("\n")
+            .split(";").map { it.trim() }.filter { it.isNotEmpty() }.forEach { db.execSQL(it) }
     }
 
     override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
         // Explicit migration policy: never silently drop user tables.
         // Future versions add additive ALTER TABLE migrations here with explicit user backup notice.
         if (newVersion > oldVersion) {
-            db.execSQL("CREATE INDEX IF NOT EXISTS idx_session_completed ON session_result(completed_at)")
+            // Additive only: every statement in the schema is "IF NOT EXISTS", so re-running it
+            // creates the new tables (v2: experiment_event, local_crash_record) and leaves
+            // existing rows untouched. Nothing is ever dropped or renamed here.
+            onCreate(db)
         }
     }
 
@@ -156,6 +162,16 @@ class LocalDb(context: Context) : SQLiteOpenHelper(context.applicationContext, "
             if (degradedMode != null) put("degraded_mode", degradedMode)
         }
         writableDatabase.insertWithOnConflict("session_result", null, cv, SQLiteDatabase.CONFLICT_IGNORE)
+    }
+
+    /**
+     * Sessions that carry a machine-scored band. Self-rated and abandoned rounds have no band and
+     * are not evidence, so they must never count towards the sample size for an ability band.
+     */
+    fun evidenceCount(): Int {
+        readableDatabase.rawQuery("SELECT COUNT(*) FROM session_result WHERE intelligibility IS NOT NULL", null).use { c ->
+            return if (c.moveToFirst()) c.getInt(0) else 0
+        }
     }
 
     fun sessionCount(): Int {
@@ -375,4 +391,149 @@ class LocalDb(context: Context) : SQLiteOpenHelper(context.applicationContext, "
         db.execSQL("DELETE FROM sync_queue")
         db.execSQL("DELETE FROM identity")
     }
+    // ------------------------------------------------------------------ engagement over time
+
+    private fun countEvents(type: String, since: Long): Int {
+        readableDatabase.rawQuery(
+            "SELECT COUNT(*) FROM engagement_event WHERE event_type=? AND occurred_at>=?", arrayOf(type, since.toString())
+        ).use { c -> return if (c.moveToFirst()) c.getInt(0) else 0 }
+    }
+
+    /** Engagement counts restricted to a time window; used for week-by-week trends. */
+    fun engagementCounts(since: Long, until: Long = Long.MAX_VALUE): Map<String, Int> {
+        val out = mutableMapOf<String, Int>()
+        readableDatabase.rawQuery(
+            "SELECT event_type, COUNT(*) FROM engagement_event WHERE occurred_at>=? AND occurred_at<? GROUP BY event_type",
+            arrayOf(since.toString(), until.toString())
+        ).use { c -> while (c.moveToNext()) out[c.getString(0)] = c.getInt(1) }
+        return out
+    }
+
+    /** Completion times of finished rounds since [since]; abandoned rounds (no completion) are not included. */
+    fun sessionsSince(since: Long): List<Pair<Long, String>> {
+        val out = mutableListOf<Pair<Long, String>>()
+        readableDatabase.rawQuery(
+            "SELECT completed_at, session_id FROM session_result WHERE completed_at>=?", arrayOf(since.toString())
+        ).use { c -> while (c.moveToNext()) out.add(c.getLong(0) to c.getString(1)) }
+        return out
+    }
+
+    /** Number of rounds since [since] that carry a machine-scored band. */
+    fun scoredSince(since: Long): Int {
+        readableDatabase.rawQuery(
+            "SELECT COUNT(*) FROM session_result WHERE intelligibility IS NOT NULL AND started_at>=?", arrayOf(since.toString())
+        ).use { c -> return if (c.moveToFirst()) c.getInt(0) else 0 }
+    }
+
+    /** Start time of the latest scored session of [taskId] before [before], or null. */
+    fun previousScoredAt(taskId: String, before: Long): Long? {
+        readableDatabase.rawQuery(
+            "SELECT started_at FROM session_result WHERE task_id=? AND intelligibility IS NOT NULL AND started_at<? ORDER BY started_at DESC LIMIT 1",
+            arrayOf(taskId, before.toString())
+        ).use { c -> return if (c.moveToFirst()) c.getLong(0) else null }
+    }
+
+    fun sessionCountBetween(from: Long, to: Long): Int {
+        readableDatabase.rawQuery(
+            "SELECT COUNT(*) FROM session_result WHERE started_at>=? AND started_at<?", arrayOf(from.toString(), to.toString())
+        ).use { c -> return if (c.moveToFirst()) c.getInt(0) else 0 }
+    }
+
+    fun feedbackEvidenceCount(since: Long): Int {
+        readableDatabase.rawQuery("SELECT COUNT(*) FROM feedback_evidence WHERE created_at>=?", arrayOf(since.toString()))
+            .use { c -> return if (c.moveToFirst()) c.getInt(0) else 0 }
+    }
+
+    fun dayCountSince(since: Long): Int {
+        readableDatabase.rawQuery(
+            "SELECT COUNT(DISTINCT occurred_at / 86400000) FROM engagement_event WHERE event_type='active_review' AND occurred_at>=?",
+            arrayOf(since.toString())
+        ).use { c -> return if (c.moveToFirst()) c.getInt(0) else 0 }
+    }
+
+    /**
+     * Delayed retention, self-referenced: among scored reviews that came at least [days] days
+     * after the previous scored review of the same item, how many still scored band >= 3.
+     * Returns null when there is no such review yet (nothing to conclude).
+     */
+    fun delayedRetention(days: Int, now: Long = System.currentTimeMillis()): Pair<Int, Int>? {
+        val gap = days * 24L * 60 * 60 * 1000 - 12L * 60 * 60 * 1000
+        val byTask = LinkedHashMap<String, MutableList<Pair<Long, Int>>>()
+        readableDatabase.rawQuery(
+            "SELECT task_id, started_at, intelligibility FROM session_result WHERE intelligibility IS NOT NULL AND started_at<? ORDER BY started_at ASC",
+            arrayOf(now.toString())
+        ).use { c ->
+            while (c.moveToNext()) byTask.getOrPut(c.getString(0)) { mutableListOf() }.add(c.getLong(1) to c.getInt(2))
+        }
+        var total = 0
+        var kept = 0
+        for (list in byTask.values) for (i in 1 until list.size) {
+            if (list[i].first - list[i - 1].first >= gap) {
+                total++
+                if (list[i].second >= 3) kept++
+            }
+        }
+        return if (total == 0) null else kept to total
+    }
+
+    // ------------------------------------------------------------------ experiments (local only)
+
+    fun insertExperimentEvent(experimentId: String, variant: String, eventType: String, occurredAt: Long, value: Double? = null) {
+        val cv = ContentValues().apply {
+            put("event_id", "exp_" + java.util.UUID.randomUUID().toString().replace("-", ""))
+            put("experiment_id", experimentId)
+            put("variant", variant)
+            put("event_type", eventType)
+            put("occurred_at", occurredAt)
+            if (value != null) put("value", value)
+        }
+        writableDatabase.insert("experiment_event", null, cv)
+    }
+
+    data class ExperimentCount(val experimentId: String, val variant: String, val eventType: String,
+                               val count: Int, val valueSum: Double, val valueCount: Int)
+
+    fun experimentCounts(since: Long): List<ExperimentCount> {
+        val out = mutableListOf<ExperimentCount>()
+        readableDatabase.rawQuery(
+            "SELECT experiment_id, variant, event_type, COUNT(*), COALESCE(SUM(value),0), SUM(CASE WHEN value IS NOT NULL THEN 1 ELSE 0 END) " +
+                "FROM experiment_event WHERE occurred_at>=? GROUP BY experiment_id, variant, event_type ORDER BY experiment_id, variant, event_type",
+            arrayOf(since.toString())
+        ).use { c ->
+            while (c.moveToNext()) out.add(
+                ExperimentCount(c.getString(0), c.getString(1), c.getString(2), c.getInt(3), c.getDouble(4), c.getInt(5))
+            )
+        }
+        return out
+    }
+
+    fun purgeExperimentEvents(before: Long): Int = writableDatabase.delete("experiment_event", "occurred_at<?", arrayOf(before.toString()))
+
+    // ------------------------------------------------------------------ local crash records
+
+    data class CrashRecord(val occurredAt: Long, val appVersion: String, val osSdk: Int,
+                           val exceptionType: String, val stackHash: String)
+
+    fun insertCrashRecord(occurredAt: Long, appVersion: String, osSdk: Int, exceptionType: String, stackHash: String) {
+        val cv = ContentValues().apply {
+            put("record_id", "cr_" + java.util.UUID.randomUUID().toString().replace("-", ""))
+            put("occurred_at", occurredAt)
+            put("app_version", appVersion)
+            put("os_sdk", osSdk)
+            put("exception_type", exceptionType)
+            put("stack_hash", stackHash)
+        }
+        writableDatabase.insert("local_crash_record", null, cv)
+    }
+
+    fun crashRecords(limit: Int = 20): List<CrashRecord> {
+        val out = mutableListOf<CrashRecord>()
+        readableDatabase.rawQuery(
+            "SELECT occurred_at, app_version, os_sdk, exception_type, stack_hash FROM local_crash_record ORDER BY occurred_at DESC LIMIT ?",
+            arrayOf(limit.toString())
+        ).use { c -> while (c.moveToNext()) out.add(CrashRecord(c.getLong(0), c.getString(1), c.getInt(2), c.getString(3), c.getString(4))) }
+        return out
+    }
+
+    fun purgeCrashRecords(before: Long): Int = writableDatabase.delete("local_crash_record", "occurred_at<?", arrayOf(before.toString()))
 }

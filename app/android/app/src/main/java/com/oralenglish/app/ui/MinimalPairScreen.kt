@@ -8,11 +8,12 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
-import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -27,7 +28,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 import com.oralenglish.app.OralEnglishApp
 import com.oralenglish.app.data.PairItem
 import com.oralenglish.app.engine.MinimalPairEvaluator
@@ -36,6 +36,8 @@ import com.oralenglish.app.engine.MinimalPairEvaluator
 fun MinimalPairScreen(
     app: OralEnglishApp,
     initialPairId: String? = null,
+    /** Opens a repeat round for one word of a pair, with that word's demo clip as reference. */
+    onShadow: (word: String, audioAssetId: String) -> Unit = { _, _ -> },
     onClose: () -> Unit
 ) {
     val evaluator = remember { MinimalPairEvaluator() }
@@ -47,15 +49,29 @@ fun MinimalPairScreen(
     var question by remember { mutableStateOf(evaluator.nextQuestion(pair)) }
     var chosen by remember { mutableStateOf<String?>(null) }
     var streak by remember { mutableStateOf(0) }
+    var notice by remember { mutableStateOf("") }
+    val answered = chosen != null
+    // Judge once per answer instead of on every recomposition.
+    val answer = remember(question.evidenceId, chosen) { chosen?.let { evaluator.judge(question, it) } }
 
-    DisposableEffect(Unit) { onDispose { app.audioPlayer.stop() } }
+    DisposableEffect(Unit) {
+        onDispose { app.audioPlayer.stop() }
+    }
 
     fun playSide(side: String, p: PairItem = pair) {
         val assetId = if (side == "a") p.audioA else p.audioB
-        val path = assetId?.let { app.contentPack.audio[it]?.wavPath }
-        if (path != null) app.audioPlayer.playAsset(path)
+        app.playDemo(assetId, onUnavailable = { notice = "这一组暂无音频，可对照音标跟读" })
     }
     LaunchedEffect(question.evidenceId) { playSide(question.expectedSide) }
+
+    fun choose(side: String) {
+        if (answered) return
+        chosen = side
+        val a = evaluator.judge(question, side)
+        streak = if (a.correct) streak + 1 else 0
+        app.localDb.insertEngagement(if (a.correct) "pair_correct" else "pair_wrong", System.currentTimeMillis(), a.evidenceId)
+        app.localDb.insertEngagement("pair_drill", System.currentTimeMillis(), a.evidenceId)
+    }
 
     fun nextPair() {
         val idx = pairs.indexOfFirst { it.id == pair.id }
@@ -65,24 +81,28 @@ fun MinimalPairScreen(
     }
 
     Column(
-        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp)
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState())
+            .padding(horizontal = DesignTokens.Space4, vertical = DesignTokens.Space4),
+        verticalArrangement = Arrangement.spacedBy(DesignTokens.Space3)
     ) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = onClose) { Icon(Icons.Filled.ArrowBack, contentDescription = "返回") }
+            VisualHammer(MaterialTheme.colorScheme.primary, DesignTokens.Space4)
+            Spacer(Modifier.width(DesignTokens.Space2))
             Text("最小对立听辨", style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
-            EvidencePill("本机判定", EvidenceTone.SAFE)
         }
-        InfoLine("听一个词，选出你听到的那个；音频不上传、不保存录音")
+        InfoLine("听一个词，选出你听到的那个，再跟读一遍")
+        if (notice.isNotBlank()) Text(notice, style = MaterialTheme.typography.labelSmall,
+            color = MaterialTheme.colorScheme.error)
 
-        SoftCard(tonal = true) {
-            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        HeroCard {
+            Row(horizontalArrangement = Arrangement.spacedBy(DesignTokens.Space1)) {
                 EvidencePill(pair.focus, EvidenceTone.ACCENT)
                 EvidencePill("连续辨对 $streak", EvidenceTone.NEUTRAL)
             }
             Text("点击播放，听清这一个词", style = MaterialTheme.typography.titleMedium)
             PrimaryAction("播放题目音频", onClick = { playSide(question.expectedSide) })
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(DesignTokens.Space2)) {
                 SecondaryAction("对比听 A: ${pair.a}", onClick = { playSide("a") },
                     fillWidth = false, modifier = Modifier.weight(1f))
                 SecondaryAction("对比听 B: ${pair.b}", onClick = { playSide("b") },
@@ -91,44 +111,46 @@ fun MinimalPairScreen(
         }
 
         SectionTitle("你听到的是？")
-        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(DesignTokens.Space3)) {
             FilterChip(
                 selected = chosen == "a",
-                onClick = {
-                    chosen = "a"
-                    val answer = evaluator.judge(question, "a")
-                    streak = if (answer.correct) streak + 1 else 0
-                    app.localDb.insertEngagement("pair_drill", System.currentTimeMillis(), answer.evidenceId)
-                },
+                onClick = { choose("a") },
+                enabled = !answered,
                 label = { Text(pair.a, style = MaterialTheme.typography.titleMedium) },
                 modifier = Modifier.weight(1f)
             )
             FilterChip(
                 selected = chosen == "b",
-                onClick = {
-                    chosen = "b"
-                    val answer = evaluator.judge(question, "b")
-                    streak = if (answer.correct) streak + 1 else 0
-                    app.localDb.insertEngagement("pair_drill", System.currentTimeMillis(), answer.evidenceId)
-                },
+                onClick = { choose("b") },
+                enabled = !answered,
                 label = { Text(pair.b, style = MaterialTheme.typography.titleMedium) },
                 modifier = Modifier.weight(1f)
             )
         }
 
-        if (chosen != null) {
-            val answer = evaluator.judge(question, chosen!!)
-            SoftCard {
-                EvidencePill(if (answer.correct) "辨听准确" else "再对比听一次",
-                    if (answer.correct) EvidenceTone.SAFE else EvidenceTone.WARM)
-                Text("正确词：${if (answer.expectedSide == "a") pair.a else pair.b} · 考点 ${answer.focus}",
+        answer?.let { a ->
+            SoftCard(accent = true) {
+                EvidencePill(if (a.correct) "辨听准确" else "再对比听一次",
+                    if (a.correct) EvidenceTone.SAFE else EvidenceTone.WARM)
+                Text("正确词：${if (a.expectedSide == "a") pair.a else pair.b} · ${a.focus}",
                     style = MaterialTheme.typography.titleSmall)
-                Text("下一步：${answer.nextStep}", style = MaterialTheme.typography.bodyMedium)
-                Text("证据：${answer.evidenceId}", style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant)
-                SecondaryAction("跟读正确词并进入下一组", onClick = { nextPair() })
+                Text("下一步：${a.nextStep}", style = MaterialTheme.typography.bodyMedium)
+                Row(horizontalArrangement = Arrangement.spacedBy(DesignTokens.Space2)) {
+                    val word = if (a.expectedSide == "a") pair.a else pair.b
+                    val asset = if (a.expectedSide == "a") pair.audioA else pair.audioB
+                    PrimaryAction(
+                        "跟读 $word", onClick = {
+                            if (asset != null) {
+                                app.audioPlayer.stop()
+                                onShadow(word, asset)
+                            } else notice = "这个词暂无示范音"
+                        }, icon = Icons.Filled.PlayArrow,
+                        fillWidth = false, modifier = Modifier.weight(1f)
+                    )
+                    SecondaryAction("下一组", onClick = { nextPair() }, fillWidth = false, modifier = Modifier.weight(1f))
+                }
             }
         }
-        Spacer(Modifier.height(12.dp))
+        Spacer(Modifier.height(DesignTokens.Space4))
     }
 }

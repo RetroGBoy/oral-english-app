@@ -11,12 +11,18 @@ object InterleavingScheduler {
         candidateIds: List<String>,
         domainOf: (String) -> String,
         cefrOf: (String) -> String,
-        targetCount: Int = 8
+        targetCount: Int = 8,
+        /** False keeps items of one topic together (the blocked-practice group of AB-02). */
+        interleave: Boolean = true
     ): List<String> {
         val pool = LinkedHashSet<String>()
         dueIds.forEach { pool.add(it) }
         candidateIds.forEach { pool.add(it) }
-        val remaining = pool.toList().take(targetCount * 3).toMutableList()
+        val candidates = pool.toList()
+        if (!interleave) {
+            return candidates.distinct().sortedWith(compareBy({ domainOf(it) }, { cefrOf(it) })).take(targetCount)
+        }
+        val remaining = candidates.take(targetCount * 3).toMutableList()
         val out = mutableListOf<String>()
         var lastDomain = ""
         var lastCefr = ""

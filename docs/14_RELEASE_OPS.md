@@ -19,9 +19,24 @@ python3 ../../tests/test_apk_assets.py    # APK 资产核验
 
 ## 2. 版本与签名（Release 阶段）
 
-- `versionCode` 单调递增；`versionName` 格式 `<major>.<minor>.<patch>-<迭代>`。
+- 版本编号融合更新日期与当日迭代序号：`versionName = <base>-yyyyMMdd.<seq>`（如 `1.0.0-20261227.1`），`versionCode = yyyyMMdd * 100 + seq`，按日期与同日迭代严格单调递增。可用 `-PversionBase` / `-PbuildDate` / `-PversionSeq` 固定参数做可复现构建；`BuildConfig.VERSION_DATE` 提供 `yyyy-MM-dd` 展示日期。
 - Release 签名密钥放 AndroidKeyStore/受控 keystore，禁止入库；Debug 签名仅内部验证。
 - R8/ProGuard 规则必须保留 `AudioHandle` 释放路径与契约解析类；禁止把契约文件打进可写外部目录。
+
+### OTA 发布
+
+1. 构建并签名新 APK，文件名保留版本号（如 `OralEnglish_1.0.0-20261227.1.apk`）。
+2. 将 APK 上传到 HTTPS 静态托管目录，并在设置页或构建参数 `-PupdateManifestUrl` / 环境变量 `ORAL_ENGLISH_UPDATE_URL` 配置更新地址。
+3. 生成静态清单并随 APK 同目录发布为 `update.json`：
+
+```bash
+python3 pipeline/release_update_manifest.py \
+  --apk <签名APK路径> --base-url https://<更新域名>/releases/ \
+  --notes "本次更新说明" --out update.json
+```
+
+4. 清单含 `version_name`、`version_code`、`release_date`、`apk_url`、`sha256`、`size_bytes`、`notes`、`min_version_code`。客户端仅在发现严格更高 `version_code` 时提示升级，下载后依次校验文件大小、SHA-256、包名与签名证书链，校验通过才通过 FileProvider 调起系统安装。
+5. 未配置更新地址时应用不发起任何更新网络请求；配置后启动节流检查（24 小时一次），也可在设置页手动检查、取消下载或关闭自动检查。
 
 ## 3. 内容版本原子切换与回滚
 

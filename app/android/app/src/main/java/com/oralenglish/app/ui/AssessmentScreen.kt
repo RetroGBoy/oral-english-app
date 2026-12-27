@@ -15,19 +15,19 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 import com.oralenglish.app.OralEnglishApp
 import com.oralenglish.app.engine.AbilityEstimator
 
 @Composable
 fun AssessmentScreen(
     app: OralEnglishApp,
-    onStartTask: (taskId: String, prompt: String) -> Unit,
+    onStartTask: (taskId: String, targetText: String?, referenceAssetId: String?, instruction: String) -> Unit,
     onOpenMinimalPairs: () -> Unit = {}
 ) {
     val db = app.localDb
+    val scored = db.evidenceCount()
     val snapshot = AbilityEstimator.estimate(
-        sessionCount = db.sessionCount(),
+        sessionCount = scored,
         bands = db.allBands(),
         engagementCounts = db.engagementCounts(),
         feedbackEvidenceCount = db.feedbackEvidenceCount()
@@ -40,60 +40,70 @@ fun AssessmentScreen(
     )
 
     Column(
-        Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 8.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp)
+        Modifier.fillMaxWidth().verticalScroll(rememberScrollState())
+            .padding(horizontal = DesignTokens.Space4, vertical = DesignTokens.Space2),
+        verticalArrangement = Arrangement.spacedBy(DesignTokens.Space3)
     ) {
-        BrandHeader("等级模拟", "仅用于自我参照，不代表任何考试成绩", "样本 ≥10")
-        SoftCard(tonal = true) {
-            if (snapshot.levelBand == "data_accumulating") {
-                Text("数据还在积累", style = MaterialTheme.typography.titleLarge)
-                Text("再完成 ${10 - db.sessionCount().coerceAtMost(10)} 次练习后显示等级带（已完成 ${db.sessionCount().coerceAtMost(10)} / 10）；当前不给出确定性等级。",
-                    style = MaterialTheme.typography.bodySmall)
-                LinearProgressIndicator(
-                    progress = { (db.sessionCount().coerceAtMost(10) / 10f) },
-                    modifier = Modifier.fillMaxWidth().height(8.dp)
-                )
-            } else {
-                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                    Column(Modifier.weight(1f)) {
-                        Text("当前能力带 · ${snapshot.levelBand}", style = MaterialTheme.typography.titleLarge)
-                        Text("不确定度 ±${snapshot.levelUncertainty} · 仅用于自我参照，不代表考试成绩",
-                            style = MaterialTheme.typography.bodySmall)
+        Column(Modifier.fillMaxWidth()) {
+            BrandHeader("等级模拟", "了解自己现在的口语水平")
+            Spacer(Modifier.height(DesignTokens.Space3))
+            HeroCard {
+                if (snapshot.levelBand == "data_accumulating") {
+                    Text("数据还在积累", style = MaterialTheme.typography.headlineSmall)
+                    Text("再完成 ${10 - scored.coerceAtMost(10)} 次练习，就能看到你的等级带。",
+                        style = MaterialTheme.typography.bodySmall)
+                    LinearProgressIndicator(
+                        progress = { (scored.coerceAtMost(10) / 10f) },
+                        modifier = Modifier.fillMaxWidth().height(DesignTokens.Space2)
+                    )
+                } else {
+                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                        Column(Modifier.weight(DesignTokens.MAJOR)) {
+                            Text("当前能力带 · ${snapshot.levelBand}",
+                                style = MaterialTheme.typography.headlineSmall)
+                            Spacer(Modifier.height(DesignTokens.Space1))
+                            Text("继续练习，等级会随表现慢慢更新",
+                                style = MaterialTheme.typography.bodySmall)
+                        }
+                        VisualHammer(MaterialTheme.colorScheme.primary, DesignTokens.Space5)
                     }
-                    EvidencePill("${db.sessionCount()} 次会话", EvidenceTone.ACCENT)
                 }
             }
-            Text("估计参数 θ = ${String.format("%.2f", snapshot.theta)} · 随每次本机评测自适应更新",
-                style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
 
         SectionTitle("四类题型")
         types.forEach { t ->
             val prompt = pack.prompts.firstOrNull { it.taskType == t }
             SoftCard {
-                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(DesignTokens.Space1)) {
                     EvidencePill(typeLabels[t] ?: t, EvidenceTone.ACCENT)
                     if (prompt != null) EvidencePill(prompt.cefrRef)
                 }
-                Text(prompt?.enInstruction ?: "按题型完成一次本机练习",
-                    style = MaterialTheme.typography.bodyMedium)
+                Text(prompt?.enInstruction ?: "按题型完成一次练习",
+                    style = MaterialTheme.typography.bodyLarge)
                 if (t == "minimal_pair") {
                     SecondaryAction("进入听辨", onClick = onOpenMinimalPairs)
                 } else if (prompt != null) {
-                    SecondaryAction("开始本题型", onClick = { onStartTask(prompt.id, prompt.enInstruction) })
+                    SecondaryAction("开始本题型",
+                        onClick = { onStartTask(prompt.id, null, null, prompt.enInstruction) })
                 }
             }
         }
 
-        SectionTitle("能力雷达维度（自我参照）") {
+        SectionTitle("能力维度") {
             EvidencePill("${pack.prompts.size} 张题卡")
         }
         SoftCard {
             DimensionBar("精力", (snapshot.dimensionVector["energy"] ?: 0.0), "主动投入")
             DimensionBar("兴趣", (snapshot.dimensionVector["interest"] ?: 0.0), "自发探索")
             DimensionBar("坚持", (snapshot.dimensionVector["persistence"] ?: 0.0), "稳定回归")
-            DimensionBar("情绪安全", (snapshot.dimensionVector["emotional_safety"] ?: 0.0), "受挫后愿意继续")
+            if (db.engagementCounts()["return_after_frustration"] ?: 0 > 0) {
+                DimensionBar("情绪安全", (snapshot.dimensionVector["emotional_safety"] ?: 0.0), "受挫后愿意继续")
+            } else {
+                Text("情绪安全：数据还少，暂不显示", style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
         }
-        Spacer(Modifier.height(16.dp))
+        Spacer(Modifier.height(DesignTokens.Space5))
     }
 }

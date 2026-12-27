@@ -60,3 +60,28 @@ CREATE TABLE IF NOT EXISTS sync_queue (
 
 CREATE INDEX IF NOT EXISTS idx_dsr_due ON dsr_state(due_at);
 CREATE INDEX IF NOT EXISTS idx_engagement_time ON engagement_event(occurred_at);
+
+-- Local-only experiment events (AB-01..AB-07). A row carries a variant and a coarse event type
+-- plus at most one number (a band or a duration in seconds), never an utterance or an item trace
+CREATE TABLE IF NOT EXISTS experiment_event (
+    event_id       TEXT PRIMARY KEY,
+    experiment_id  TEXT NOT NULL,
+    variant        TEXT NOT NULL,  -- A | B
+    event_type     TEXT NOT NULL,
+    occurred_at    INTEGER NOT NULL,
+    value          REAL
+);
+
+-- Local crash records (docs/20): exception type name, stack hash and environment only.
+-- No message text, no stack text, no file paths, no identifiers.
+CREATE TABLE IF NOT EXISTS local_crash_record (
+    record_id      TEXT PRIMARY KEY,
+    occurred_at    INTEGER NOT NULL,
+    app_version    TEXT NOT NULL,
+    os_sdk         INTEGER NOT NULL,
+    exception_type TEXT NOT NULL,
+    stack_hash     TEXT NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_experiment_time ON experiment_event(occurred_at);
+CREATE INDEX IF NOT EXISTS idx_crash_time ON local_crash_record(occurred_at);

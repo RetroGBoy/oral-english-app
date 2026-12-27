@@ -27,7 +27,8 @@ data class PairItem(
 )
 data class AudioMeta(
     val assetId: String, val text: String, val modelId: String,
-    val licenseId: String, val explicitLabel: String, val wavPath: String
+    val licenseId: String, val explicitLabel: String, val wavPath: String,
+    val sha256: String = ""
 )
 data class ContentPack(
     val version: String,
@@ -103,30 +104,51 @@ class ContentRepository(private val context: Context, val version: String = "1.0
         val audioDir = "content/audio/$version"
         val audioManifest = readJson("$audioDir/audio_manifest.json")
         val audio = mutableMapOf<String, AudioMeta>()
-        var skipCount = 0
+        // Audio bytes are hash-checked on first use rather than at startup: verifying every file up
+        // front kept the main thread busy for seconds on slow devices (seen on an emulator).
         val assets = audioManifest.getJSONArray("assets")
         for (i in 0 until assets.length()) {
             val a = assets.getJSONObject(i)
             val wavName = a.getString("asset_id").removePrefix("aud_") + ".wav"
-            val wavPath = "$audioDir/$wavName"
-            // A missing file degrades to "no demo audio" for that item; a hash mismatch is a hard failure.
-            val bytes = readAssetBytesOrNull(wavPath)
-            if (bytes == null) {
-                skipCount++
-                continue
-            }
-            if (sha256(bytes) != a.getString("sha256")) throw ContentIntegrityException("E-2001")
             audio[a.getString("asset_id")] = AudioMeta(
                 assetId = a.getString("asset_id"),
                 text = a.getString("text"),
                 modelId = a.getString("model_id"),
                 licenseId = a.getString("license_id"),
                 explicitLabel = a.getString("explicit_label"),
-                wavPath = wavPath
+                wavPath = "$audioDir/$wavName",
+                sha256 = a.getString("sha256")
             )
         }
         check(audio.isNotEmpty() || assets.length() == 0) { "E-2003: no bundled audio resolved for content $version" }
         return ContentPack(version, chunks, scenes, prompts, pairs, audio)
+    }
+
+    private val verified = java.util.concurrent.ConcurrentHashMap.newKeySet<String>()
+
+    /**
+     * Hash-checks one demo audio file the first time it is played or used as a reference.
+     * A missing file yields null ("no demo audio"); a hash mismatch raises E-2001 and the whole
+     * content version is treated as untrusted.
+     */
+    fun verifiedAudio(audioAssetId: String, pack: ContentPack): AudioMeta? {
+        val meta = pack.audio[audioAssetId] ?: return null
+        if (audioAssetId !in verified) {
+            val bytes = readAssetBytesOrNull(meta.wavPath) ?: return null
+            if (meta.sha256.isNotEmpty() && sha256(bytes) != meta.sha256) {
+                throw ContentIntegrityException("E-2001")
+            }
+            verified.add(audioAssetId)
+        }
+        return meta
+    }
+
+    /** True when the file is present but fails its hash check; callers then refuse to play it. */
+    fun isCorrupt(audioAssetId: String, pack: ContentPack): Boolean = try {
+        verifiedAudio(audioAssetId, pack)
+        false
+    } catch (e: ContentIntegrityException) {
+        true
     }
 
     private fun readAssetBytesOrNull(path: String): ByteArray? = try {
@@ -135,10 +157,11 @@ class ContentRepository(private val context: Context, val version: String = "1.0
         null
     }
 
+
     /** Reference samples stay in memory for on-device comparison; never persisted or uploaded. */
     fun referenceSamples(audioAssetId: String, pack: ContentPack): ShortArray? {
-        val meta = pack.audio[audioAssetId] ?: return null
-        return parsePcm16(readAssetBytes(meta.wavPath))
+        val meta = verifiedAudio(audioAssetId, pack) ?: return null
+        return WavPcm16.parse(readAssetBytes(meta.wavPath))?.samples
     }
 
     private fun readJson(path: String): JSONObject =
@@ -161,35 +184,4 @@ class ContentRepository(private val context: Context, val version: String = "1.0
         val digest = MessageDigest.getInstance("SHA-256").digest(bytes)
         return digest.joinToString("") { "%02x".format(it) }
     }
-
-    /** Minimal RIFF/WAVE PCM16 mono decoder for bundled reference audio. */
-    private fun parsePcm16(bytes: ByteArray): ShortArray? {
-        if (bytes.size < 44) return null
-        if (String(bytes, 0, 4, Charsets.US_ASCII) != "RIFF") return null
-        var offset = 12
-        var dataStart = -1
-        var dataSize = 0
-        while (offset + 8 <= bytes.size) {
-            val chunkId = String(bytes, offset, 4, Charsets.US_ASCII)
-            val size = leInt(bytes, offset + 4)
-            if (chunkId == "data") {
-                dataStart = offset + 8
-                dataSize = size
-                break
-            }
-            offset += 8 + size + (size and 1)
-        }
-        if (dataStart < 0 || dataSize <= 0 || dataStart + dataSize > bytes.size) return null
-        val count = dataSize / 2
-        val out = ShortArray(count)
-        for (i in 0 until count) {
-            val p = dataStart + i * 2
-            out[i] = ((bytes[p].toInt() and 0xFF) or ((bytes[p + 1].toInt() and 0xFF) shl 8)).toShort()
-        }
-        return out
-    }
-
-    private fun leInt(b: ByteArray, o: Int): Int =
-        (b[o].toInt() and 0xFF) or ((b[o + 1].toInt() and 0xFF) shl 8) or
-            ((b[o + 2].toInt() and 0xFF) shl 16) or ((b[o + 3].toInt() and 0xFF) shl 24)
 }

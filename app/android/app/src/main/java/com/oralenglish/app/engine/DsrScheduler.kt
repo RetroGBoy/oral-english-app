@@ -11,7 +11,9 @@ object DsrScheduler {
     fun update(
         previous: DsrRow?,
         quality: Int, // 0..4 intelligibility band; -1 for degraded self-rating mapped externally
-        now: Long = System.currentTimeMillis()
+        now: Long = System.currentTimeMillis(),
+        /** Multiplies the scheduled interval; below 1.0 schedules reviews sooner (AB-07 group B). */
+        intervalScale: Double = 1.0
     ): DsrRow {
         val q = quality.coerceIn(0, 4)
         val difficulty = if (previous == null) {
@@ -28,7 +30,7 @@ object DsrScheduler {
             min(120.0, max(0.4, previous.stability * growth))
         }
         val retrievability = min(1.0, 0.75 + q * 0.06)
-        val dueAt = now + (stability * DAY_MS).toLong()
+        val dueAt = now + (stability * intervalScale.coerceIn(0.25, 2.0) * DAY_MS).toLong()
         return DsrRow(
             itemId = previous?.itemId ?: "unknown",
             difficulty = difficulty,

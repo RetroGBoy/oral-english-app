@@ -1,14 +1,18 @@
 package com.oralenglish.app.ui
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
@@ -17,20 +21,16 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Lock
-import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -46,15 +46,64 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 
 enum class Glyph { MIC, STOP, WAVE, BOOK, CHART, SHIELD, VOLUME, LIST }
 
-/** Self-drawn vector icons: zero external icon packs, consistent stroke geometry. */
+/**
+ * The visual hammer: five Fibonacci-height sound bars with three outward-propagating arcs.
+ * Repeated at every entry point, section header, waveform and hero watermark so the whole app
+ * reads as one identity and the eye follows the same left-to-right sound wave.
+ */
+@Composable
+fun VisualHammer(
+    tint: Color,
+    size: Dp = 34.dp,
+    alpha: Float = 1f,
+    contentDescription: String? = null
+) {
+    Box(Modifier.size(size).semantics {
+        if (contentDescription != null) this.contentDescription = contentDescription
+    }) {
+        Canvas(Modifier.size(size)) {
+            val u = this.size.width / 48f
+            val stroke = 2.6f * u
+            val cx = 18f * u
+            val cy = 24f * u
+            // Outward sound ripples, alpha stepping down by ~0.618 each ring.
+            listOf(14f to 0.55f, 22f to 0.34f, 30f to 0.21f).forEach { (r, a) ->
+                drawArc(
+                    color = tint.copy(alpha = alpha * a),
+                    startAngle = -55f, sweepAngle = 110f, useCenter = false,
+                    topLeft = Offset(cx - r * u, cy - r * u),
+                    size = Size(2 * r * u, 2 * r * u),
+                    style = Stroke(stroke * 0.78f, cap = StrokeCap.Round)
+                )
+            }
+            val heights = listOf(5f, 8f, 13f, 8f, 5f)
+            heights.forEachIndexed { i, h ->
+                val x = (8f + i * 5f) * u
+                drawLine(
+                    tint.copy(alpha = alpha),
+                    Offset(x, (cy - h / 2) * u), Offset(x, (cy + h / 2) * u),
+                    stroke, StrokeCap.Round
+                )
+            }
+        }
+    }
+}
+
+/** Self-drawn vector icons for navigation; consistent stroke geometry. */
 @Composable
 fun GlyphIcon(glyph: Glyph, tint: Color, size: Dp = 24.dp, contentDescription: String? = null) {
     Box(Modifier.size(size).semantics { if (contentDescription != null) this.contentDescription = contentDescription }) {
@@ -84,13 +133,13 @@ fun GlyphIcon(glyph: Glyph, tint: Color, size: Dp = 24.dp, contentDescription: S
                         tint,
                         topLeft = Offset(5 * unit, 5 * unit),
                         size = Size(14 * unit, 14 * unit),
-                        cornerRadius = androidx.compose.ui.geometry.CornerRadius((2.5f * unit))
+                        cornerRadius = androidx.compose.ui.geometry.CornerRadius(2.5f * unit)
                     )
                 }
                 Glyph.WAVE -> {
-                    val heights = listOf(5f, 11f, 16f, 9f, 14f, 6f)
+                    val heights = listOf(5f, 8f, 13f, 8f, 5f)
                     heights.forEachIndexed { i, h ->
-                        val x = (3.5f + i * 3.4f) * unit
+                        val x = (2f + i * 5f) * unit
                         drawLine(
                             tint, Offset(x, (12 - h / 2) * unit), Offset(x, (12 + h / 2) * unit),
                             2.2f * unit, StrokeCap.Round
@@ -129,7 +178,7 @@ fun GlyphIcon(glyph: Glyph, tint: Color, size: Dp = 24.dp, contentDescription: S
                     drawArc(tint, -50f, 100f, false, Offset(12 * unit, 7 * unit), Size(8 * unit, 10 * unit), style = Stroke(stroke))
                 }
                 Glyph.LIST -> {
-                    for (y in listOf(6f, 12f, 18f)) {
+                    for (y in listOf(6f, 10f, 14f, 18f)) {
                         drawCircle(tint, 1.3f * unit, Offset(4 * unit, y * unit))
                         drawLine(tint, Offset(8 * unit, y * unit), Offset(20 * unit, y * unit), stroke, StrokeCap.Round)
                     }
@@ -153,26 +202,54 @@ fun TabGlyph(index: Int, selected: Boolean): @Composable () -> Unit {
     }
 }
 
+/**
+ * Page header on the golden grid: hammer + title occupy 0.618, optional trailing slot 0.382.
+ * A hairline baseline closes the header and anchors the reading flow downward.
+ */
 @Composable
-fun BrandHeader(title: String, subtitle: String, badge: String? = null) {
-    Row(
-        Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 14.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.SpaceBetween
-    ) {
-        Column(Modifier.weight(1f)) {
-            Text(title, style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.onBackground)
-            Spacer(Modifier.height(4.dp))
-            Text(subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+fun BrandHeader(title: String, subtitle: String, trailing: @Composable (() -> Unit)? = null) {
+    Column(Modifier.fillMaxWidth()) {
+        Row(
+            Modifier.fillMaxWidth().padding(
+                top = DesignTokens.Space4, bottom = DesignTokens.Space3,
+                start = DesignTokens.Space4, end = DesignTokens.Space4
+            ),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            VisualHammer(MaterialTheme.colorScheme.primary, 34.dp)
+            Spacer(Modifier.width(DesignTokens.Space3))
+            Column(Modifier.weight(DesignTokens.MAJOR)) {
+                Text(title, style = MaterialTheme.typography.headlineLarge,
+                    color = MaterialTheme.colorScheme.onBackground)
+                if (subtitle.isNotBlank()) {
+                    Spacer(Modifier.height(DesignTokens.Space1))
+                    Text(subtitle, style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            }
+            if (trailing != null) {
+                Spacer(Modifier.width(DesignTokens.Space2))
+                Box(Modifier.weight(DesignTokens.MINOR), contentAlignment = Alignment.CenterEnd) {
+                    trailing()
+                }
+            }
         }
-        if (badge != null) EvidencePill(badge)
+        HorizontalDivider(
+            modifier = Modifier.padding(horizontal = DesignTokens.Space4),
+            thickness = DesignTokens.CardBorder,
+            color = MaterialTheme.colorScheme.outlineVariant
+        )
     }
 }
 
+/** Section heading: 21dp above, 8dp below — the Fibonacci rhythm between content blocks. */
 @Composable
 fun SectionTitle(text: String, trailing: @Composable (() -> Unit)? = null) {
     Row(
-        Modifier.fillMaxWidth().padding(top = 14.dp, bottom = 8.dp),
+        Modifier.fillMaxWidth().padding(
+            top = DesignTokens.Space4, bottom = DesignTokens.Space2,
+            start = DesignTokens.Space1, end = DesignTokens.Space1
+        ),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Text(text, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
@@ -180,21 +257,67 @@ fun SectionTitle(text: String, trailing: @Composable (() -> Unit)? = null) {
     }
 }
 
+/** Primary surface card. One border weight, one corner radius, one inner rhythm across the app. */
 @Composable
 fun SoftCard(
     modifier: Modifier = Modifier,
     tonal: Boolean = false,
+    accent: Boolean = false,
     content: @Composable ColumnScope.() -> Unit
 ) {
     Card(
         modifier = modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(20.dp),
+        shape = RoundedCornerShape(DesignTokens.RadiusLg),
         colors = CardDefaults.cardColors(
-            containerColor = if (tonal) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surface
+            containerColor = if (tonal) MaterialTheme.colorScheme.primaryContainer
+            else MaterialTheme.colorScheme.surface
         ),
-        elevation = CardDefaults.cardElevation(defaultElevation = if (tonal) 0.dp else 1.dp)
+        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
+        border = if (tonal) null else BorderStroke(
+            DesignTokens.CardBorder, MaterialTheme.colorScheme.outlineVariant
+        )
     ) {
-        Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp), content = content)
+        Box {
+            Column(
+                Modifier.padding(
+                    start = if (accent) DesignTokens.Space4 + DesignTokens.AccentRail else DesignTokens.Space4,
+                    end = DesignTokens.Space4,
+                    top = DesignTokens.Space4,
+                    bottom = DesignTokens.Space4
+                ),
+                verticalArrangement = Arrangement.spacedBy(DesignTokens.Space3),
+                content = content
+            )
+            if (accent) {
+                Box(
+                    Modifier.fillMaxHeight().width(DesignTokens.AccentRail)
+                        .background(MaterialTheme.colorScheme.primary)
+                )
+            }
+        }
+    }
+}
+
+/** Hero surface for the primary action of a screen, with the hammer as a quiet watermark. */
+@Composable
+fun HeroCard(
+    modifier: Modifier = Modifier,
+    content: @Composable ColumnScope.() -> Unit
+) {
+    Card(
+        modifier = modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(DesignTokens.RadiusXl),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
+        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
+    ) {
+        Box {
+            Column(
+                Modifier.padding(DesignTokens.Space4),
+                verticalArrangement = Arrangement.spacedBy(DesignTokens.Space3),
+                content = content
+            )
+            VisualHammer(MaterialTheme.colorScheme.primary, 104.dp, alpha = 0.13f)
+        }
     }
 }
 
@@ -214,11 +337,28 @@ fun EvidencePill(text: String, tone: EvidenceTone = EvidenceTone.NEUTRAL) {
     }
     Surface(color = bg, shape = RoundedCornerShape(50), tonalElevation = 0.dp) {
         Text(text, style = MaterialTheme.typography.labelSmall, color = fg,
-            modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp))
+            modifier = Modifier.padding(horizontal = DesignTokens.Space3, vertical = DesignTokens.Space1))
     }
 }
 
 enum class EvidenceTone { NEUTRAL, ACCENT, WARM, SAFE }
+
+/** One-line label that shrinks its font to fit the space it is given (never below 10 sp). */
+@Composable
+internal fun RowScope.FittingLabel(text: String, style: TextStyle, color: Color) {
+    BoxWithConstraints(Modifier.weight(1f, fill = false), contentAlignment = Alignment.Center) {
+        val measurer = rememberTextMeasurer()
+        val base = style.fontSize
+        val available = if (maxWidth != Dp.Infinity) {
+            with(LocalDensity.current) { maxWidth.toPx() }.toInt()
+        } else -1
+        val fitted = if (base.isSp && available > 0) {
+            val width = measurer.measure(AnnotatedString(text), style, maxLines = 1, softWrap = false).size.width
+            if (width > available) style.copy(fontSize = (base.value * available / width).coerceAtLeast(10f).sp) else style
+        } else style
+        Text(text, style = fitted, color = color, maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis)
+    }
+}
 
 @Composable
 fun PrimaryAction(
@@ -232,12 +372,13 @@ fun PrimaryAction(
     Button(
         onClick = onClick,
         enabled = enabled,
-        modifier = modifier.heightIn(min = 52.dp).then(if (fillWidth) Modifier.fillMaxWidth() else Modifier),
-        shape = RoundedCornerShape(14.dp),
+        modifier = modifier.heightIn(min = 55.dp).then(if (fillWidth) Modifier.fillMaxWidth() else Modifier),
+        shape = RoundedCornerShape(DesignTokens.RadiusMd),
+        elevation = ButtonDefaults.buttonElevation(defaultElevation = 0.dp, pressedElevation = 2.dp),
         colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary)
     ) {
-        if (icon != null) { Icon(icon, contentDescription = null); Spacer(Modifier.width(8.dp)) }
-        Text(text, style = MaterialTheme.typography.labelLarge)
+        if (icon != null) { Icon(icon, contentDescription = null, modifier = Modifier.size(18.dp)); Spacer(Modifier.width(DesignTokens.Space2)) }
+        FittingLabel(text, MaterialTheme.typography.labelLarge, MaterialTheme.colorScheme.onPrimary)
     }
 }
 
@@ -253,40 +394,42 @@ fun SecondaryAction(
         onClick = onClick,
         enabled = enabled,
         modifier = modifier.heightIn(min = 48.dp).then(if (fillWidth) Modifier.fillMaxWidth() else Modifier),
-        shape = RoundedCornerShape(14.dp)
-    ) { Text(text, style = MaterialTheme.typography.labelLarge) }
+        shape = RoundedCornerShape(DesignTokens.RadiusMd)
+    ) { FittingLabel(text, MaterialTheme.typography.labelLarge, MaterialTheme.colorScheme.primary) }
 }
 
+/** Waveform uses the same Fibonacci bar geometry as the visual hammer. */
 @Composable
 fun WaveformBars(levels: List<Float>, active: Boolean, modifier: Modifier = Modifier) {
     val color = if (active) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline
     Row(
-        modifier = modifier.fillMaxWidth().height(56.dp)
-            .background(MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(14.dp))
-            .padding(horizontal = 16.dp),
+        modifier = modifier.fillMaxWidth().height(55.dp)
+            .background(MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(DesignTokens.RadiusMd))
+            .padding(horizontal = DesignTokens.Space4),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(5.dp)
+        horizontalArrangement = Arrangement.spacedBy(DesignTokens.Space1)
     ) {
-        val bars = if (levels.isEmpty()) List(24) { 0.12f } else levels.takeLast(24)
+        val bars = if (levels.isEmpty()) List(24) { 0.08f } else levels.takeLast(24)
         bars.forEach { level ->
-            val h = (12 + (level.coerceIn(0f, 1f)) * 30).dp
-            Box(
-                Modifier.width(4.dp).height(h).background(color, RoundedCornerShape(2.dp))
-            )
+            val h = (8 + (level.coerceIn(0f, 1f)) * 34).dp
+            Box(Modifier.width(4.dp).height(h).background(color, RoundedCornerShape(2.dp)))
         }
     }
 }
 
 @Composable
 fun DimensionBar(label: String, value: Double, caption: String) {
-    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-            Text(label, style = MaterialTheme.typography.bodyMedium)
-            Text(caption, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    Column(verticalArrangement = Arrangement.spacedBy(DesignTokens.Space1)) {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically) {
+            Text(label, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(DesignTokens.MAJOR))
+            Text(caption, style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(DesignTokens.MINOR),
+                textAlign = TextAlign.End)
         }
         LinearProgressIndicator(
             progress = { value.coerceIn(0.0, 1.0).toFloat() },
-            modifier = Modifier.fillMaxWidth().height(8.dp),
+            modifier = Modifier.fillMaxWidth().height(DesignTokens.Space2),
             color = MaterialTheme.colorScheme.primary,
             trackColor = MaterialTheme.colorScheme.surfaceVariant
         )
@@ -294,11 +437,12 @@ fun DimensionBar(label: String, value: Double, caption: String) {
 }
 
 @Composable
-fun EmptyState(title: String, body: String, icon: Glyph = Glyph.SHIELD) {
+fun EmptyState(title: String, body: String, icon: Glyph = Glyph.WAVE) {
     SoftCard {
-        Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth().padding(vertical = 16.dp)) {
-            GlyphIcon(icon, MaterialTheme.colorScheme.primary, 40.dp, contentDescription = null)
-            Spacer(Modifier.height(10.dp))
+        Column(horizontalAlignment = Alignment.CenterHorizontally,
+            modifier = Modifier.fillMaxWidth().padding(vertical = DesignTokens.Space4)) {
+            VisualHammer(MaterialTheme.colorScheme.primary, 55.dp, alpha = 0.8f)
+            Spacer(Modifier.height(DesignTokens.Space2))
             Text(title, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
             Text(body, style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
@@ -311,12 +455,12 @@ fun InfoLine(text: String, onClick: (() -> Unit)? = null) {
     Row(
         Modifier.fillMaxWidth().heightIn(min = 48.dp)
             .then(if (onClick != null) Modifier.clickable { onClick() } else Modifier)
-            .padding(vertical = 6.dp),
+            .padding(vertical = DesignTokens.Space1),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Icon(Icons.Filled.Info, contentDescription = null, tint = MaterialTheme.colorScheme.primary,
             modifier = Modifier.size(18.dp))
-        Spacer(Modifier.width(8.dp))
+        Spacer(Modifier.width(DesignTokens.Space2))
         Text(text, style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1f))
     }
 }
@@ -326,8 +470,8 @@ fun CircleProgress(secondsLeft: Int, totalSeconds: Int, label: String) {
     val progress = if (totalSeconds <= 0) 0f else secondsLeft.toFloat() / totalSeconds
     val track = MaterialTheme.colorScheme.surfaceVariant
     val indicator = MaterialTheme.colorScheme.primary
-    Box(Modifier.size(160.dp), contentAlignment = Alignment.Center) {
-        Canvas(Modifier.size(160.dp)) {
+    Box(Modifier.size(144.dp), contentAlignment = Alignment.Center) {
+        Canvas(Modifier.size(144.dp)) {
             val stroke = 10.dp.toPx()
             drawArc(track, 0f, 360f, false, style = Stroke(stroke))
             drawArc(indicator, -90f, 360f * progress, false, style = Stroke(stroke, cap = StrokeCap.Round))
@@ -341,7 +485,7 @@ fun CircleProgress(secondsLeft: Int, totalSeconds: Int, label: String) {
 
 @Composable
 fun CheckRow(text: String, checked: Boolean) {
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(DesignTokens.Space2)) {
         Icon(if (checked) Icons.Filled.CheckCircle else Icons.Filled.Lock,
             contentDescription = null,
             tint = if (checked) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.onSurfaceVariant,

@@ -52,5 +52,30 @@ class EngagementAnalyzer(private val db: LocalDb) {
         )
     }
 
+    /**
+     * The same four dimensions computed inside one time window, for week-by-week trends.
+     * Returns null when nothing happened in the window (an empty week is not a zero week).
+     * The "low achievement / high anxiety" check is left to [evaluate]: it needs the full history.
+     */
+    fun evaluateBetween(from: Long, to: Long): EngagementDimensions? {
+        val counts = db.engagementCounts(from, to)
+        val sessions = db.sessionCountBetween(from, to)
+        val active = (counts["active_review"] ?: 0) + (counts["self_open"] ?: 0)
+        val extra = counts["voluntary_extra"] ?: 0
+        val returned = counts["return_after_frustration"] ?: 0
+        val focus = counts["pair_drill"] ?: 0
+        if (active + extra + returned + focus + sessions == 0) return null
+        val total = maxOf(1, active + extra + returned + focus).toDouble()
+        return EngagementDimensions(
+            energy = round2(minOf(1.0, (active + focus) / total)),
+            interest = round2(minOf(1.0, (extra + focus * 0.5 + db.feedbackEvidenceCount(from)) / total)),
+            persistence = round2(minOf(1.0, active / maxOf(1.0, sessions.toDouble()) / 2.0)),
+            emotionalSafety = round2(1.0 - minOf(1.0, returned / total)),
+            lowAchievementHighAnxiety = false,
+            maxToneTier = "T3",
+            recentEvidence = emptyList()
+        )
+    }
+
     private fun round2(v: Double): Double = kotlin.math.round(v * 100.0) / 100.0
 }

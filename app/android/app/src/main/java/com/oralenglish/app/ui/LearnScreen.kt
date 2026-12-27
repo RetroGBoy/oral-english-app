@@ -1,28 +1,34 @@
 package com.oralenglish.app.ui
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.unit.dp
@@ -36,130 +42,172 @@ private val CEFR = listOf("全部", "A1", "A2", "B1", "B2")
 @Composable
 fun LearnScreen(
     app: OralEnglishApp,
-    onStartTask: (taskId: String, prompt: String) -> Unit,
+    onStartTask: (taskId: String, targetText: String?, referenceAssetId: String?, instruction: String) -> Unit,
     onOpenMinimalPairs: (String?) -> Unit = {}
 ) {
     var kind by remember { mutableStateOf(0) }
     var domain by remember { mutableStateOf("全部") }
     var cefr by remember { mutableStateOf("全部") }
     var query by remember { mutableStateOf("") }
-    val visibleGloss = remember { mutableStateOf(setOf<String>()) }
+    // Group B of AB-01 opens with the Chinese gloss shown; group A keeps it behind a tap.
+    val defaultGloss = if (app.variant("AB-01") == "B") app.contentPack.chunks.map { it.id }.toSet() else emptySet<String>()
+    val visibleGloss = remember(app.contentPack.version, defaultGloss.isEmpty()) { mutableStateOf(defaultGloss) }
     val provenance = remember { mutableStateOf(setOf<String>()) }
     val pack = app.contentPack
 
-    Column(
-        Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 8.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp)
+    val filtered = pack.chunks.filter { c ->
+        (domain == "全部" || c.domain == domain) &&
+            (cefr == "全部" || c.cefrRef == cefr) &&
+            (query.isBlank() || c.en.contains(query.trim(), ignoreCase = true))
+    }
+
+    // Lazy list keeps composition near the viewport so a large content pack does not stall the frame.
+    var notice by remember { mutableStateOf("") }
+    LaunchedEffect(notice) {
+        if (notice.isNotBlank()) {
+            kotlinx.coroutines.delay(5000)
+            notice = ""
+        }
+    }
+    Box(Modifier.fillMaxSize()) {
+    LazyColumn(
+        modifier = Modifier.fillMaxWidth()
+            .padding(horizontal = DesignTokens.Space4, vertical = DesignTokens.Space2),
+        verticalArrangement = Arrangement.spacedBy(DesignTokens.Space3)
     ) {
-        BrandHeader("内容", "英文优先 · 中文释义点选才出现", "v${pack.version}")
-        InfoLine("全部为自产语料 + Kokoro 合成示范音，逐条可查溯源与 AI 标识")
-
-        // Filter rows scroll horizontally: chips keep their natural width and never wrap mid-word.
-        Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            KINDS.forEachIndexed { i, label ->
-                FilterChip(
-                    selected = kind == i,
-                    onClick = { kind = i },
-                    label = { Text(label, style = MaterialTheme.typography.labelSmall, maxLines = 1, softWrap = false) }
-                )
+        item(key = "header") {
+            Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(DesignTokens.Space3)) {
+                BrandHeader("内容", "词块、情境与题卡")
+                Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                    horizontalArrangement = Arrangement.spacedBy(DesignTokens.Space2)) {
+                    KINDS.forEachIndexed { i, label ->
+                        FilterChip(
+                            selected = kind == i,
+                            onClick = { kind = i },
+                            label = { Text(label, style = MaterialTheme.typography.labelLarge, maxLines = 1, softWrap = false) }
+                        )
+                    }
+                }
             }
         }
-
         if (kind == 0) {
-            OutlinedTextField(
-                value = query, onValueChange = { query = it },
-                label = { Text("搜索英文表达") }, singleLine = true, modifier = Modifier.fillMaxWidth()
-            )
-            Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                DOMAINS.forEach { d ->
-                    FilterChip(selected = domain == d, onClick = { domain = d },
-                        label = { Text(d, style = MaterialTheme.typography.labelSmall) })
-                }
-            }
-            Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                CEFR.forEach { c ->
-                    FilterChip(selected = cefr == c, onClick = { cefr = c },
-                        label = { Text(c, style = MaterialTheme.typography.labelSmall) })
+            item(key = "filters") {
+                Column(verticalArrangement = Arrangement.spacedBy(DesignTokens.Space2)) {
+                    OutlinedTextField(
+                        value = query, onValueChange = { query = it },
+                        label = { Text("搜索英文表达") }, singleLine = true, modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(DesignTokens.RadiusMd)
+                    )
+                    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                        horizontalArrangement = Arrangement.spacedBy(DesignTokens.Space2)) {
+                        DOMAINS.forEach { d ->
+                            FilterChip(selected = domain == d, onClick = { domain = d },
+                                label = { Text(d, style = MaterialTheme.typography.labelLarge) })
+                        }
+                    }
+                    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                        horizontalArrangement = Arrangement.spacedBy(DesignTokens.Space2)) {
+                        CEFR.forEach { c ->
+                            FilterChip(selected = cefr == c, onClick = { cefr = c },
+                                label = { Text(c, style = MaterialTheme.typography.labelLarge) })
+                        }
+                    }
                 }
             }
         }
-
         when (kind) {
             0 -> {
-                val filtered = pack.chunks.filter { c ->
-                    (domain == "全部" || c.domain == domain) &&
-                        (cefr == "全部" || c.cefrRef == cefr) &&
-                        (query.isBlank() || c.en.contains(query.trim(), ignoreCase = true))
+                item(key = "title") { SectionTitle("词块 · ${filtered.size} 条") }
+                if (filtered.isEmpty()) {
+                    item(key = "empty") { EmptyState("没有匹配的内容", "换个领域或等级试试") }
                 }
-                SectionTitle("词块 · ${filtered.size} 条")
-                if (filtered.isEmpty()) EmptyState("没有匹配的内容", "换个领域或等级试试")
-                filtered.forEach { item -> ChunkCard(
-                    item = item,
-                    audio = pack.audio[item.audioAssetId],
-                    showGloss = visibleGloss.value.contains(item.id),
-                    showProvenance = provenance.value.contains(item.id),
-                    onToggleGloss = {
-                        visibleGloss.value = visibleGloss.value.toMutableSet().also { s ->
-                            if (!s.add(item.id)) s.remove(item.id)
-                        }
-                    },
-                    onToggleProvenance = {
-                        provenance.value = provenance.value.toMutableSet().also { s ->
-                            if (!s.add(item.id)) s.remove(item.id)
-                        }
-                    },
-                    onPlay = { meta -> app.audioPlayer.playAsset(meta.wavPath) },
-                    onStart = { onStartTask(item.id, item.en) }
-                ) }
+                items(filtered, key = { it.id }) { item ->
+                    ChunkCard(
+                        item = item,
+                        audio = pack.audio[item.audioAssetId],
+                        showGloss = visibleGloss.value.contains(item.id),
+                        showProvenance = provenance.value.contains(item.id),
+                        onToggleGloss = {
+                            visibleGloss.value = visibleGloss.value.toMutableSet().also { st ->
+                                if (!st.add(item.id)) st.remove(item.id)
+                            }
+                            app.logExperiment("card_view", experimentIds = arrayOf("AB-01"))
+                            if (item.id in visibleGloss.value) app.logExperiment("gloss_click", experimentIds = arrayOf("AB-01"))
+                        },
+                        onToggleProvenance = {
+                            provenance.value = provenance.value.toMutableSet().also { st ->
+                                if (!st.add(item.id)) st.remove(item.id)
+                            }
+                        },
+                        onPlay = { meta ->
+                            notice = ""
+                            app.logExperiment("card_view", experimentIds = arrayOf("AB-01"))
+                            app.playDemo(meta.assetId, onUnavailable = { notice = "这条示范音不可用" })
+                        },
+                        onStart = { onStartTask(item.id, item.en, item.audioAssetId, "") }
+                    )
+                }
             }
             1 -> {
-                SectionTitle("情境 · ${pack.scenes.size} 个")
-                pack.scenes.forEach { s ->
+                item(key = "title") { SectionTitle("情境 · ${pack.scenes.size} 个") }
+                items(pack.scenes, key = { it.id }) { s ->
                     val linkedPrompt = pack.prompts.firstOrNull { it.sceneRef == s.id }
                     SoftCard {
-                        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Row(horizontalArrangement = Arrangement.spacedBy(DesignTokens.Space1)) {
                             EvidencePill(s.cefrRef, EvidenceTone.ACCENT)
                             EvidencePill(s.domain)
                         }
-                        Text(s.title, style = MaterialTheme.typography.titleSmall)
-                        Text(s.enPrompt, style = MaterialTheme.typography.bodyMedium)
+                        Text(s.title, style = MaterialTheme.typography.titleMedium)
+                        Text(s.enPrompt, style = MaterialTheme.typography.bodyLarge)
                         SecondaryAction("按此情境开口", onClick = {
-                            onStartTask(linkedPrompt?.id ?: s.id, s.enPrompt)
+                            onStartTask(linkedPrompt?.id ?: s.id, null, null, s.enPrompt)
                         })
                     }
                 }
             }
             2 -> {
-                SectionTitle("题卡 · ${pack.prompts.size} 张")
-                pack.prompts.forEach { p ->
+                item(key = "title") { SectionTitle("题卡 · ${pack.prompts.size} 张") }
+                items(pack.prompts, key = { it.id }) { p ->
                     SoftCard {
-                        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Row(horizontalArrangement = Arrangement.spacedBy(DesignTokens.Space1)) {
                             EvidencePill(p.taskType, EvidenceTone.WARM)
                             if (p.cefrRef.isNotBlank()) EvidencePill(p.cefrRef, EvidenceTone.ACCENT)
                             if (p.domain.isNotBlank()) EvidencePill(p.domain)
                         }
-                        Text(p.enInstruction, style = MaterialTheme.typography.bodyMedium)
-                        Text("准备 ${p.prepSeconds} 秒 · 目标 ${p.targetTurns} 轮", style = MaterialTheme.typography.labelSmall,
+                        Text(p.enInstruction, style = MaterialTheme.typography.bodyLarge)
+                        Text("准备 ${p.prepSeconds} 秒 · 自由表达，没有标准答案", style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        SecondaryAction("开始本题卡", onClick = { onStartTask(p.id, p.enInstruction) })
+                        SecondaryAction("开始本题卡", onClick = { onStartTask(p.id, null, null, p.enInstruction) })
                     }
                 }
             }
             else -> {
-                SectionTitle("最小对立对 · ${pack.pairs.size} 组")
-                pack.pairs.forEach { pair ->
+                item(key = "title") { SectionTitle("最小对立对 · ${pack.pairs.size} 组") }
+                items(pack.pairs, key = { it.id }) { pair ->
                     SoftCard {
-                        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Row(horizontalArrangement = Arrangement.spacedBy(DesignTokens.Space1)) {
                             EvidencePill(pair.focus, EvidenceTone.ACCENT)
                             EvidencePill("听辨 + 跟读")
                         }
-                        Text("${pair.a}  /  ${pair.b}", style = MaterialTheme.typography.titleMedium)
+                        Text("${pair.a}  /  ${pair.b}", style = MaterialTheme.typography.titleLarge)
                         SecondaryAction("开始听辨", onClick = { onOpenMinimalPairs(pair.id) })
                     }
                 }
             }
         }
-        Spacer(Modifier.height(16.dp))
+        item(key = "footer") { Spacer(Modifier.height(DesignTokens.Space5)) }
+    }
+    if (notice.isNotBlank()) {
+        Surface(
+            modifier = Modifier.align(Alignment.BottomCenter).padding(DesignTokens.Space3),
+            shape = RoundedCornerShape(DesignTokens.RadiusMd),
+            color = MaterialTheme.colorScheme.errorContainer,
+            tonalElevation = 0.dp
+        ) {
+            Text(notice, modifier = Modifier.padding(horizontal = DesignTokens.Space4, vertical = DesignTokens.Space3),
+                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onErrorContainer)
+        }
+    }
     }
 }
 
@@ -175,36 +223,38 @@ private fun ChunkCard(
     onStart: () -> Unit
 ) {
     SoftCard {
-        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(DesignTokens.Space1)) {
             EvidencePill(item.cefrRef, EvidenceTone.ACCENT)
             EvidencePill(item.domain)
             EvidencePill(item.pos)
         }
-        Text(item.en, style = MaterialTheme.typography.titleSmall)
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(item.en, style = MaterialTheme.typography.titleMedium)
+        Row(horizontalArrangement = Arrangement.spacedBy(DesignTokens.Space2)) {
             SecondaryAction("查看中文释义", onClick = onToggleGloss, fillWidth = false, modifier = Modifier.weight(1f))
             if (audio != null) PrimaryAction(
                 "听示范音", onClick = { onPlay(audio) },
                 icon = Icons.Filled.PlayArrow, fillWidth = false, modifier = Modifier.weight(1f)
             )
         }
-        // REQ-01: Chinese gloss is NOT in the Compose tree unless explicitly tapped.
+        // Chinese gloss is NOT in the Compose tree unless explicitly tapped.
         if (showGloss) {
-            Text(item.zhTapOnly, style = MaterialTheme.typography.bodyMedium, fontStyle = FontStyle.Italic)
+            Box(
+                Modifier.fillMaxWidth()
+                    .background(MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(DesignTokens.RadiusMd))
+                    .padding(horizontal = DesignTokens.Space3, vertical = DesignTokens.Space3)
+            ) {
+                Text(item.zhTapOnly, style = MaterialTheme.typography.bodyMedium, fontStyle = FontStyle.Italic)
+            }
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            TextButtonSmall("溯源与 AI 标识", onClick = onToggleProvenance)
+        Row(horizontalArrangement = Arrangement.spacedBy(DesignTokens.Space2)) {
+            TextButtonSmall("内容来源", onClick = onToggleProvenance)
             TextButtonSmall("开始跟读", onClick = onStart)
         }
         if (showProvenance) {
-            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text("source_id: ${item.sourceId}", style = MaterialTheme.typography.labelSmall)
-                Text("license: ${item.license} · review: ${item.reviewStatus} · AI 生成: ${if (item.aiGeneratedFlag) "是" else "否"}",
+            Column(verticalArrangement = Arrangement.spacedBy(DesignTokens.Space1)) {
+                Text("来源：${item.sourceId}", style = MaterialTheme.typography.labelSmall)
+                Text("许可：${item.license} · 审核：${item.reviewStatus}",
                     style = MaterialTheme.typography.labelSmall)
-                if (audio != null) {
-                    Text("AI 合成示范音 · ${audio.modelId} · ${audio.licenseId}",
-                        style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onPrimaryContainer)
-                }
             }
         }
     }
@@ -212,7 +262,10 @@ private fun ChunkCard(
 
 @Composable
 private fun TextButtonSmall(text: String, onClick: () -> Unit) {
-    androidx.compose.material3.TextButton(onClick = onClick, contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 4.dp, vertical = 4.dp)) {
+    androidx.compose.material3.TextButton(
+        onClick = onClick,
+        contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = DesignTokens.Space1, vertical = DesignTokens.Space1)
+    ) {
         Text(text, style = MaterialTheme.typography.labelSmall)
     }
 }

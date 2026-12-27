@@ -1,5 +1,17 @@
 # 变更日志（Changelog）
 
+## 1.0.0-20261227.1 · 2026-12-27 · 日期化版本与 OTA 更新
+
+### 新增
+- 版本编号融合构建日期与当日迭代序号：`versionName = 1.0.0-20261227.1`，`versionCode = 2026122701`（`yyyyMMdd * 100 + seq`，严格单调递增）；`BuildConfig.VERSION_DATE` 提供 `yyyy-MM-dd` 展示日期。支持 `-PversionBase` / `-PbuildDate` / `-PversionSeq` 固定参数复现构建。
+- 应用内 OTA 更新：设置页新增「软件更新」，可配置更新地址、手动检查、自动检查（24 小时节流，未配置地址时零网络请求）、查看版本号与发布日期及更新说明、下载进度、取消与安装。
+- 发布侧 `pipeline/release_update_manifest.py` 从已签名 APK 生成 `update.json`（版本、日期、下载地址、SHA-256、大小、说明、最低兼容版本）。
+- 安全校验：更新源与 APK 地址要求 HTTPS（仅本地回环允许 HTTP）；仅接受严格更高的 `versionCode`；下载后逐项校验大小、SHA-256、包名与签名证书链，全部通过才通过 FileProvider 调起系统安装；失败不留半成品。
+
+### 验证
+- JVM 单测 48 项（含真实本机 HTTP 环回下载、SHA-256 成功/失败、版本融合与升级规则）、Python 32 项全过；debug 与签名 release 构建成功，`apksigner` 验签有效，`aapt2` 确认日期化版本编号。
+- 未能完成模拟器装机端到端验证：纯软件模拟 9 分钟仍处于 `offline`，已终止并清理进程。
+
 ## 1.0.0-rc2 · 2026-12-26 · 模拟器实跑版
 
 在 Android 14 模拟器（纯软件模拟）上实际运行并走查后发布。

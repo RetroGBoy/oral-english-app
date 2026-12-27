@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -18,14 +17,13 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 import com.oralenglish.app.OralEnglishApp
 import com.oralenglish.app.engine.InterleavingScheduler
 
 @Composable
 fun TodayScreen(
     app: OralEnglishApp,
-    onStartTask: (taskId: String, prompt: String) -> Unit,
+    onStartTask: (taskId: String, targetText: String?, referenceAssetId: String?, instruction: String) -> Unit,
     onOpenContent: () -> Unit,
     onOpenMinimalPairs: () -> Unit = {}
 ) {
@@ -38,79 +36,95 @@ fun TodayScreen(
         candidateIds = pack.chunks.map { it.id },
         domainOf = domainOf,
         cefrOf = cefrOf,
-        targetCount = 4
+        targetCount = 4,
+        interleave = app.variant("AB-02") == "B"
     )
     val firstId = recommended.firstOrNull() ?: "ck1_001"
-    val firstPrompt = pack.chunks.firstOrNull { it.id == firstId }?.en ?: "Excuse me, where is the nearest station?"
+    val firstChunk = pack.chunks.firstOrNull { it.id == firstId } ?: pack.chunks.firstOrNull()
+    val firstPrompt = firstChunk?.en
+    val firstAudio = firstChunk?.audioAssetId
 
     Column(
-        Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 8.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp)
+        Modifier.fillMaxWidth().verticalScroll(rememberScrollState())
+            .padding(horizontal = DesignTokens.Space4, vertical = DesignTokens.Space2),
+        verticalArrangement = Arrangement.spacedBy(DesignTokens.Space3)
     ) {
-        BrandHeader("今日", "把已学词汇，慢慢说成自己的话", "离线可用")
-        InfoLine("录音、声纹与逐题明细只在手机本机处理，不上传")
-
-        SoftCard(tonal = true) {
-            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                Column(Modifier.weight(1f)) {
-                    Text("到期复习 · ${due.size} 项", style = MaterialTheme.typography.titleLarge)
-                    Spacer(Modifier.height(4.dp))
-                    Text("间隔调度按记忆稳定性安排，交错不同场景，不催进度", style = MaterialTheme.typography.bodySmall)
+        Column(Modifier.fillMaxWidth()) {
+            BrandHeader("今日", "把已学词汇，慢慢说成自己的话")
+            Spacer(Modifier.height(DesignTokens.Space3))
+            HeroCard {
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(DesignTokens.MAJOR)) {
+                        Text("到期复习 · ${due.size} 项", style = MaterialTheme.typography.headlineSmall)
+                        Spacer(Modifier.height(DesignTokens.Space1))
+                        Text("按你的复习安排，慢慢说给自己听", style = MaterialTheme.typography.bodySmall)
+                    }
+                    Spacer(Modifier.width(DesignTokens.Space2))
+                    VisualHammer(MaterialTheme.colorScheme.primary, DesignTokens.Space5 + DesignTokens.Space2)
                 }
-                GlyphIcon(Glyph.WAVE, MaterialTheme.colorScheme.primary, 36.dp, contentDescription = "复习队列")
+                PrimaryAction("开始今日练习",
+                    onClick = { onStartTask(firstId, firstPrompt, firstAudio, "") },
+                    icon = Icons.Filled.PlayArrow)
             }
-            Spacer(Modifier.height(4.dp))
-            PrimaryAction("开始今日练习", onClick = { onStartTask(firstId, firstPrompt) }, icon = Icons.Filled.PlayArrow)
         }
 
-        SectionTitle("为你交错安排的 4 个表达") {
+        SectionTitle("为你安排的 4 个表达") {
             EvidencePill("${pack.chunks.size} 条词块", EvidenceTone.NEUTRAL)
         }
-        recommended.forEachIndexed { idx, id ->
-            val chunk = pack.chunks.firstOrNull { it.id == id } ?: return@forEachIndexed
-            SoftCard {
+        recommended.forEach { id ->
+            val chunk = pack.chunks.firstOrNull { it.id == id } ?: return@forEach
+            SoftCard(accent = due.contains(id)) {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Column(
+                        Modifier.weight(DesignTokens.MAJOR),
+                        verticalArrangement = Arrangement.spacedBy(DesignTokens.Space2)
+                    ) {
+                        Row(horizontalArrangement = Arrangement.spacedBy(DesignTokens.Space1)) {
                             EvidencePill(chunk.cefrRef, EvidenceTone.ACCENT)
                             EvidencePill(chunk.domain, EvidenceTone.NEUTRAL)
                             if (due.contains(id)) EvidencePill("到期复习", EvidenceTone.WARM)
                         }
-                        Text(chunk.en, style = MaterialTheme.typography.titleSmall)
-                        Text("点击后准备 5 秒，再说给自己听", style = MaterialTheme.typography.labelSmall,
+                        Text(chunk.en, style = MaterialTheme.typography.titleMedium)
+                        Text("准备 5 秒，再说给自己听", style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
-                    Spacer(Modifier.width(10.dp))
-                    PrimaryAction("练这句", onClick = { onStartTask(chunk.id, chunk.en) }, fillWidth = false, modifier = Modifier.width(116.dp))
+                    Spacer(Modifier.width(DesignTokens.Space3))
+                    PrimaryAction("练这句",
+                        onClick = { onStartTask(chunk.id, chunk.en, chunk.audioAssetId, "") },
+                        fillWidth = false, modifier = Modifier.weight(DesignTokens.MINOR))
                 }
             }
-            if (idx < recommended.size - 1) Spacer(Modifier.height(2.dp))
         }
 
         SectionTitle("专项训练")
         SoftCard {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                Column(Modifier.weight(1f)) {
-                    Text("最小对立听辨", style = MaterialTheme.typography.titleSmall)
-                    Text("听一对近音词，2 选 1 辨听，再跟读一次", style = MaterialTheme.typography.bodySmall,
+                Column(Modifier.weight(DesignTokens.MAJOR)) {
+                    Text("最小对立听辨", style = MaterialTheme.typography.titleMedium)
+                    Spacer(Modifier.height(DesignTokens.Space1))
+                    Text("听一对近音词，2 选 1 辨听，再跟读一遍", style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
-                SecondaryAction("开始听辨", onClick = onOpenMinimalPairs, fillWidth = false, modifier = Modifier.width(128.dp))
+                Spacer(Modifier.width(DesignTokens.Space3))
+                SecondaryAction("开始听辨", onClick = onOpenMinimalPairs,
+                    fillWidth = false, modifier = Modifier.weight(DesignTokens.MINOR))
             }
         }
 
         SectionTitle("内容库")
         SoftCard {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                Column(Modifier.weight(1f)) {
-                    Text("浏览 ${pack.chunks.size} 条自产词块 · ${pack.scenes.size} 个情境", style = MaterialTheme.typography.titleSmall)
-                    Text("英文优先，中文释义需点选才出现", style = MaterialTheme.typography.bodySmall,
+                Column(Modifier.weight(DesignTokens.MAJOR)) {
+                    Text("浏览 ${pack.chunks.size} 条词块 · ${pack.scenes.size} 个情境",
+                        style = MaterialTheme.typography.titleMedium)
+                    Spacer(Modifier.height(DesignTokens.Space1))
+                    Text("英文表达与情境例句", style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
-                GlyphIcon(Glyph.BOOK, MaterialTheme.colorScheme.primary, 28.dp, contentDescription = null)
+                VisualHammer(MaterialTheme.colorScheme.primary, DesignTokens.Space5)
             }
             SecondaryAction("去内容页", onClick = onOpenContent)
         }
-        Spacer(Modifier.height(16.dp))
+        Spacer(Modifier.height(DesignTokens.Space5))
     }
 }
