@@ -277,7 +277,10 @@ class OralEnglishApp : Application() {
             },
             asr = asrEngine,
             asrTimeoutMs = asrTimeoutMs,
-            fullHints = { variant("AB-04") == "B" }
+            fullHints = { variant("AB-04") == "B" },
+            wordCuesProvider = { assetId ->
+                contentPack.chunks.firstOrNull { it.audioAssetId == assetId }?.wordCues ?: emptyMap()
+            }
         )
         sessionController = SessionController(
             db = localDb,
@@ -352,6 +355,39 @@ class OralEnglishApp : Application() {
         if (!audioPlayer.playPcm(clip, SAMPLE_RATE, tag = audioAssetId, onError = { onUnavailable() })) {
             android.util.Log.w(TAG, "demo clip not played id=$audioAssetId reason=audio_output_refused")
             onUnavailable()
+        }
+    }
+
+    /**
+     * Resolves a usable reference for any corpus sentence: the bundled human recording when
+     * present, otherwise an in-memory on-device English voice clip. Returns the asset id used
+     * by both playback and the scoring pipeline, so text-only corpus items still get acoustic
+     * comparison. No audio is persisted or uploaded.
+     */
+    fun corpusReference(audioAssetId: String?, text: String): String? {
+        if (audioAssetId != null && contentPack.audio.containsKey(audioAssetId)) return audioAssetId
+        return importedContent.syntheticReference(text)
+    }
+
+    fun playCorpusDemo(audioAssetId: String?, text: String, onUnavailable: () -> Unit = {}) {
+        if (audioAssetId != null) {
+            playDemo(audioAssetId, onUnavailable = {
+                appScope.launch(kotlinx.coroutines.Dispatchers.IO) {
+                    val fallback = corpusReference(null, text)
+                    withContext(kotlinx.coroutines.Dispatchers.Main) {
+                        if (fallback == null) onUnavailable()
+                        else playDemo(fallback, onUnavailable)
+                    }
+                }
+            })
+            return
+        }
+        appScope.launch(kotlinx.coroutines.Dispatchers.IO) {
+            val fallback = corpusReference(null, text)
+            withContext(kotlinx.coroutines.Dispatchers.Main) {
+                if (fallback == null) onUnavailable()
+                else playDemo(fallback, onUnavailable)
+            }
         }
     }
 

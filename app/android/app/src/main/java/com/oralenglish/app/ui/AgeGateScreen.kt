@@ -26,16 +26,16 @@ fun AgeGateScreen(onSelect: (tier: String) -> Unit) {
         verticalArrangement = Arrangement.spacedBy(DesignTokens.Space4)
     ) {
         Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-            VisualHammer(MaterialTheme.colorScheme.primary, 96.dp)
-            Spacer(Modifier.height(DesignTokens.Space4))
+            VisualHammer(MaterialTheme.colorScheme.primary, 80.dp)
+            Spacer(Modifier.height(DesignTokens.Space3))
             Text("把学过的词，真正说出来", style = MaterialTheme.typography.displayLarge,
                 textAlign = TextAlign.Center)
-            Spacer(Modifier.height(DesignTokens.Space3))
+            Spacer(Modifier.height(DesignTokens.Space2))
             Text("先选一个年龄范围，我们为你安排合适的练习",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
         }
-        Spacer(Modifier.height(DesignTokens.Space4))
+        Spacer(Modifier.height(DesignTokens.Space2))
         PrimaryAction("已满 18 周岁", onClick = { onSelect("ADULT") })
         SecondaryAction("14–17 周岁", onClick = { onSelect("MINOR") })
         SecondaryAction("未满 14 周岁", onClick = { onSelect("CHILD_SENSITIVE") })

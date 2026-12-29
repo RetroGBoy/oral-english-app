@@ -35,6 +35,19 @@ class ImportedContentStore(
         return pcm
     }
 
+    /**
+     * Produces an in-memory reference clip for a corpus sentence or word that ships without audio.
+     * Nothing is written to disk; the cache is a small bounded LRU shared with the scoring path.
+     */
+    fun syntheticReference(text: String): String? {
+        val id = "imp_syn_" + (text.hashCode().toLong() and 0xffffffffL).toString(36)
+        if (pcmCache.get(id) != null) return id
+        val pcm = synthesizer.synthesize(text) ?: return null
+        if (pcm.isEmpty()) return null
+        pcmCache.put(id, pcm)
+        return id
+    }
+
     /** True when a demo clip can be produced on this device without an extra long wait. */
     fun hasDemo(itemId: String): Boolean = pcmCache.get(itemId) != null || synthesizer.isAvailable
 

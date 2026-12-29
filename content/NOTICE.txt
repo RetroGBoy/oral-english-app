@@ -1,0 +1,314 @@
+NOTICES — Oral English 开源内容许可与署名
+
+本应用 v2.0 内容包使用以下开放许可资源；每条来源与录音署名均可逐件追溯。
+
+一、语料与组件
+- Tatoeba 句库与英中对照：CC0-1.0 / CC-BY-2.0-FR，Tatoeba contributors (https://tatoeba.org)
+- LibriSpeech dev-clean (OpenSLR 12)：CC BY 4.0，LibriSpeech / LibriVox readers (https://www.openslr.org/12)
+- CMU Pronouncing Dictionary：BSD-3-Clause，Carnegie Mellon University
+- Kokoro-82M (仅 v1.0 沿用最小对立对词音)：Apache-2.0
+- sherpa-onnx：Apache-2.0；onnxruntime：MIT；wordfreq（仅构建期）：Apache-2.0
+
+二、真人开源录音逐条署名（共 300 条，CC BY 4.0 / CC0 1.0）
+字段：音频 ID｜文本｜署名｜上游来源｜许可｜署名链接
+
+aud_tat_0001｜I wrote a letter in English.｜Tatoeba / Them ()｜tatoeba-audio:1158034｜CC-BY-4.0｜https://tatoeba.org/en/sentences/show/1158034
+aud_tat_0002｜If he were a little younger, he would be eligible for the post.｜Tatoeba / rul ()｜tatoeba-audio:1285257｜CC-BY-4.0｜https://tatoeba.org/en/sentences/show/1285257
+aud_tat_0003｜There's a hole in the ceiling.｜Tatoeba / Them ()｜tatoeba-audio:1121350｜CC-BY-4.0｜https://tatoeba.org/en/sentences/show/1121350
+aud_tat_0004｜Welcome to Japan.｜Tatoeba / rul ()｜tatoeba-audio:1247014｜CC-BY-4.0｜https://tatoeba.org/en/sentences/show/1247014
+aud_tat_0005｜He's learning German.｜Tatoeba / rul ()｜tatoeba-audio:1249313｜CC-BY-4.0｜https://tatoeba.org/en/sentences/show/1249313
+aud_tat_0006｜Japan is a beautiful country.｜Tatoeba / Them ()｜tatoeba-audio:1129403｜CC-BY-4.0｜https://tatoeba.org/en/sentences/show/1129403
+aud_tat_0007｜I'm from France.｜Tatoeba / Them ()｜tatoeba-audio:1111718｜CC-BY-4.0｜https://tatoeba.org/en/sentences/show/1111718
+aud_tat_0008｜She has a husband and two daughters.｜Tatoeba / Them ()｜tatoeba-audio:1158037｜CC-BY-4.0｜https://tatoeba.org/en/sentences/show/1158037
+aud_tat_0009｜Your conduct is perfectly legal.｜Tatoeba / rul ()｜tatoeba-audio:1285210｜CC-BY-4.0｜https://tatoeba.org/en/sentences/show/1285210
+aud_tat_0010｜He said, "I'm from Canada."｜Tatoeba / Them ()｜tatoeba-audio:1152915｜CC-BY-4.0｜https://tatoeba.org/en/sentences/show/1152915
+aud_tat_0011｜What is your greatest source of inspiration?｜Tatoeba / Them ()｜tatoeba-audio:1158624｜CC-BY-4.0｜https://tatoeba.org/en/sentences/show/1158624
+aud_tat_0012｜A camel is to the desert what a ship is to the sea.｜Tatoeba / rul ()｜tatoeba-audio:1247105｜CC-BY-4.0｜https://tatoeba.org/en/sentences/show/1247105
+aud_tat_0013｜Do not leave the lights on when you leave the room.｜Tatoeba / rul ()｜tatoeba-audio:1285290｜CC-BY-4.0｜https://tatoeba.org/en/sentences/show/1285290
+aud_tat_0014｜This textbook is written in simple English.｜Tatoeba / Them ()｜tatoeba-audio:1158032｜CC-BY-4.0｜https://tatoeba.org/en/sentences/show/1158032
+aud_tat_0015｜I deactivated my Twitter account yesterday.｜Tatoeba / Them ()｜tatoeba-audio:1115047｜CC-BY-4.0｜https://tatoeba.org/en/sentences/show/1115047
+aud_tat_0016｜He pretends to be gay.｜Tatoeba / Them ()｜tatoeba-audio:1099736｜CC-BY-4.0｜https://tatoeba.org/en/sentences/show/1099736
+aud_tat_0017｜The Baha'i Faith is a really cool religion.｜Tatoeba / Them ()｜tatoeba-audio:1130431｜CC-BY-4.0｜https://tatoeba.org/en/sentences/show/1130431
+aud_tat_0018｜I heaved myself up.｜Tatoeba / rul ()｜tatoeba-audio:1249026｜CC-BY-4.0｜https://tatoeba.org/en/sentences/show/1249026
+aud_tat_0019｜He is speaking English.｜Tatoeba / rul ()｜tatoeba-audio:1285266｜CC-BY-4.0｜https://tatoeba.org/en/sentences/show/1285266
+aud_tat_0020｜She calmed down.｜Tatoeba / amychang ()｜tatoeba-audio:1278599｜CC-BY-4.0｜https://tatoeba.org/en/sentences/show/1278599
+aud_tat_0021｜I am not stupid.｜Tatoeba / rul ()｜tatoeba-audio:1285328｜CC-BY-4.0｜https://tatoeba.org/en/sentences/show/1285328
+aud_tat_0022｜That is a hotel.｜Tatoeba / Them ()｜tatoeba-audio:1115005｜CC-BY-4.0｜https://tatoeba.org/en/sentences/show/1115005
+aud_tat_0023｜Mali is one of the poorest countries in Subsaharan Africa.｜Tatoeba / Them ()｜tatoeba-audio:1129431｜CC-BY-4.0｜https://tatoeba.org/en/sentences/show/1129431
+aud_tat_0024｜I am not writing a letter.｜Tatoeba / rul ()｜tatoeba-audio:1285250｜CC-BY-4.0｜https://tatoeba.org/en/sentences/show/1285250
+aud_tat_0025｜There are many old temples in Kyoto.｜Tatoeba / Them ()｜tatoeba-audio:1110133｜CC-BY-4.0｜https://tatoeba.org/en/sentences/show/1110133
+aud_tat_0026｜He comes from France.｜Tatoeba / rul ()｜tatoeba-audio:1247373｜CC-BY-4.0｜https://tatoeba.org/en/sentences/show/1247373
+aud_tat_0027｜They're talking in the kitchen.｜Tatoeba / Them ()｜tatoeba-audio:1123732｜CC-BY-4.0｜https://tatoeba.org/en/sentences/show/1123732
+aud_tat_0028｜The dog sleeps.｜Tatoeba / rul ()｜tatoeba-audio:1285333｜CC-BY-4.0｜https://tatoeba.org/en/sentences/show/1285333
+aud_tat_0029｜She beckoned me to come in.｜Tatoeba / rul ()｜tatoeba-audio:1285287｜CC-BY-4.0｜https://tatoeba.org/en/sentences/show/1285287
+aud_tat_0030｜Choose a book carefully.｜Tatoeba / rul ()｜tatoeba-audio:1249027｜CC-BY-4.0｜https://tatoeba.org/en/sentences/show/1249027
+aud_tat_0031｜Not wanting is the same as having.｜Tatoeba / Them ()｜tatoeba-audio:1129397｜CC-BY-4.0｜https://tatoeba.org/en/sentences/show/1129397
+aud_tat_0032｜She got sick this weekend.｜Tatoeba / Them ()｜tatoeba-audio:1158627｜CC-BY-4.0｜https://tatoeba.org/en/sentences/show/1158627
+aud_tat_0033｜An enemy of an enemy is a friend.｜Tatoeba / Them ()｜tatoeba-audio:1158040｜CC-BY-4.0｜https://tatoeba.org/en/sentences/show/1158040
+aud_tat_0034｜I like L.A. better.｜Tatoeba / Them ()｜tatoeba-audio:1115021｜CC-BY-4.0｜https://tatoeba.org/en/sentences/show/1115021
+aud_tat_0035｜Teaching is learning.｜Tatoeba / rul ()｜tatoeba-audio:1249007｜CC-BY-4.0｜https://tatoeba.org/en/sentences/show/1249007
+aud_tat_0036｜Damascus is Syria's capital.｜Tatoeba / Them ()｜tatoeba-audio:1112897｜CC-BY-4.0｜https://tatoeba.org/en/sentences/show/1112897
+aud_tat_0037｜He lives by himself in the woods.｜Tatoeba / Them ()｜tatoeba-audio:1129371｜CC-BY-4.0｜https://tatoeba.org/en/sentences/show/1129371
+aud_tat_0038｜Look! A four-leafed clover!｜Tatoeba / Them ()｜tatoeba-audio:1134452｜CC-BY-4.0｜https://tatoeba.org/en/sentences/show/1134452
+aud_tat_0039｜I am not a student.｜Tatoeba / rul ()｜tatoeba-audio:1247142｜CC-BY-4.0｜https://tatoeba.org/en/sentences/show/1247142
+aud_tat_0040｜I didn't know he drank so much.｜Tatoeba / Them ()｜tatoeba-audio:1158633｜CC-BY-4.0｜https://tatoeba.org/en/sentences/show/1158633
+aud_tat_0041｜I have another friend in China.｜Tatoeba / Them ()｜tatoeba-audio:1099928｜CC-BY-4.0｜https://tatoeba.org/en/sentences/show/1099928
+aud_tat_0042｜Take care of yourself, and have a good time!｜Tatoeba / rul ()｜tatoeba-audio:1285214｜CC-BY-4.0｜https://tatoeba.org/en/sentences/show/1285214
+aud_tat_0043｜She broke the window on purpose.｜Tatoeba / rul ()｜tatoeba-audio:1285283｜CC-BY-4.0｜https://tatoeba.org/en/sentences/show/1285283
+aud_tat_0044｜If I could rearrange the alphabet, I would put U and I together.｜Tatoeba / Them ()｜tatoeba-audio:1123747｜CC-BY-4.0｜https://tatoeba.org/en/sentences/show/1123747
+aud_tat_0045｜Can you speak either Chinese or Russian?｜Tatoeba / Them ()｜tatoeba-audio:1134405｜CC-BY-4.0｜https://tatoeba.org/en/sentences/show/1134405
+aud_tat_0046｜She has kept a diary for 3 years.｜Tatoeba / rul ()｜tatoeba-audio:1247335｜CC-BY-4.0｜https://tatoeba.org/en/sentences/show/1247335
+aud_tat_0047｜We help for free. If someone wants money from you, they are a scammer.｜Tatoeba / Them ()｜tatoeba-audio:1111789｜CC-BY-4.0｜https://tatoeba.org/en/sentences/show/1111789
+aud_tat_0048｜We spent the entire day in Yoyogi Park.｜Tatoeba / Them ()｜tatoeba-audio:1152920｜CC-BY-4.0｜https://tatoeba.org/en/sentences/show/1152920
+aud_tat_0049｜He sleeps like a baby.｜Tatoeba / Them ()｜tatoeba-audio:1115363｜CC-BY-4.0｜https://tatoeba.org/en/sentences/show/1115363
+aud_tat_0050｜He has three elder sisters.｜Tatoeba / rul ()｜tatoeba-audio:1285268｜CC-BY-4.0｜https://tatoeba.org/en/sentences/show/1285268
+aud_tat_0051｜They are arriving here soon from Hong Kong.｜Tatoeba / Them ()｜tatoeba-audio:1152918｜CC-BY-4.0｜https://tatoeba.org/en/sentences/show/1152918
+aud_tat_0052｜That gray building?｜Tatoeba / rul ()｜tatoeba-audio:1285239｜CC-BY-4.0｜https://tatoeba.org/en/sentences/show/1285239
+aud_tat_0053｜She writes to me once a month.｜Tatoeba / Them ()｜tatoeba-audio:1114982｜CC-BY-4.0｜https://tatoeba.org/en/sentences/show/1114982
+aud_tat_0054｜You should come over.｜Tatoeba / rul ()｜tatoeba-audio:1247390｜CC-BY-4.0｜https://tatoeba.org/en/sentences/show/1247390
+aud_tat_0055｜The poet and scholar is dead.｜Tatoeba / rul ()｜tatoeba-audio:1285253｜CC-BY-4.0｜https://tatoeba.org/en/sentences/show/1285253
+aud_tat_0056｜Henry is old enough to support himself.｜Tatoeba / Them ()｜tatoeba-audio:1140582｜CC-BY-4.0｜https://tatoeba.org/en/sentences/show/1140582
+aud_tat_0057｜One, two, three, four, five, six, seven, eight, nine, ten.｜Tatoeba / Them ()｜tatoeba-audio:1114162｜CC-BY-4.0｜https://tatoeba.org/en/sentences/show/1114162
+aud_tat_0058｜Without me, you wouldn't accomplish anything.｜Tatoeba / rul ()｜tatoeba-audio:1247056｜CC-BY-4.0｜https://tatoeba.org/en/sentences/show/1247056
+aud_tat_0059｜This is the house that Jack built.｜Tatoeba / Them ()｜tatoeba-audio:1099911｜CC-BY-4.0｜https://tatoeba.org/en/sentences/show/1099911
+aud_tat_0060｜Do you know the phone number of your relatives?｜Tatoeba / Them ()｜tatoeba-audio:1114147｜CC-BY-4.0｜https://tatoeba.org/en/sentences/show/1114147
+aud_tat_0061｜She values health above wealth.｜Tatoeba / rul ()｜tatoeba-audio:1285277｜CC-BY-4.0｜https://tatoeba.org/en/sentences/show/1285277
+aud_tat_0062｜She kept crying all night long.｜Tatoeba / rul ()｜tatoeba-audio:1285281｜CC-BY-4.0｜https://tatoeba.org/en/sentences/show/1285281
+aud_tat_0063｜He has books galore.｜Tatoeba / rul ()｜tatoeba-audio:1249028｜CC-BY-4.0｜https://tatoeba.org/en/sentences/show/1249028
+aud_tat_0064｜Is mayonnaise an instrument?｜Tatoeba / Them ()｜tatoeba-audio:1111779｜CC-BY-4.0｜https://tatoeba.org/en/sentences/show/1111779
+aud_tat_0065｜I owe him 1,000 dollars.｜Tatoeba / rul ()｜tatoeba-audio:1247331｜CC-BY-4.0｜https://tatoeba.org/en/sentences/show/1247331
+aud_tat_0066｜I hate Twitter.｜Tatoeba / Them ()｜tatoeba-audio:1115035｜CC-BY-4.0｜https://tatoeba.org/en/sentences/show/1115035
+aud_tat_0067｜He rang me up at midnight.｜Tatoeba / Them ()｜tatoeba-audio:1134381｜CC-BY-4.0｜https://tatoeba.org/en/sentences/show/1134381
+aud_tat_0068｜In 1900 he left England, never to return.｜Tatoeba / Them ()｜tatoeba-audio:1099961｜CC-BY-4.0｜https://tatoeba.org/en/sentences/show/1099961
+aud_tat_0069｜Tom identifies as queer.｜Tatoeba / Them ()｜tatoeba-audio:1099832｜CC-BY-4.0｜https://tatoeba.org/en/sentences/show/1099832
+aud_tat_0070｜Our goose is cooked.｜Tatoeba / Them ()｜tatoeba-audio:1134384｜CC-BY-4.0｜https://tatoeba.org/en/sentences/show/1134384
+aud_tat_0071｜His office is near the train station.｜Tatoeba / Them ()｜tatoeba-audio:1121361｜CC-BY-4.0｜https://tatoeba.org/en/sentences/show/1121361
+aud_tat_0072｜She closed all the windows in the room.｜Tatoeba / Them ()｜tatoeba-audio:1152919｜CC-BY-4.0｜https://tatoeba.org/en/sentences/show/1152919
+aud_tat_0073｜Why learn Klingon?｜Tatoeba / rul ()｜tatoeba-audio:1285323｜CC-BY-4.0｜https://tatoeba.org/en/sentences/show/1285323
+aud_tat_0074｜Non-native speakers are speakers, too.｜Tatoeba / Them ()｜tatoeba-audio:1130415｜CC-BY-4.0｜https://tatoeba.org/en/sentences/show/1130415
+aud_tat_0075｜Maria takes piano lessons once a week.｜Tatoeba / Them ()｜tatoeba-audio:1129390｜CC-BY-4.0｜https://tatoeba.org/en/sentences/show/1129390
+aud_tat_0076｜Kyoto is packed with people during the holiday season.｜Tatoeba / Them ()｜tatoeba-audio:1110058｜CC-BY-4.0｜https://tatoeba.org/en/sentences/show/1110058
+aud_tat_0077｜North Korea is weird.｜Tatoeba / Them ()｜tatoeba-audio:1121373｜CC-BY-4.0｜https://tatoeba.org/en/sentences/show/1121373
+aud_tat_0078｜He doesn't have a job. He's retired.｜Tatoeba / Them ()｜tatoeba-audio:1158650｜CC-BY-4.0｜https://tatoeba.org/en/sentences/show/1158650
+aud_tat_0079｜Mountains are not necessarily green.｜Tatoeba / rul ()｜tatoeba-audio:1247110｜CC-BY-4.0｜https://tatoeba.org/en/sentences/show/1247110
+aud_tat_0080｜A series of blasts reduced the laboratory to ruins.｜Tatoeba / Them ()｜tatoeba-audio:1110108｜CC-BY-4.0｜https://tatoeba.org/en/sentences/show/1110108
+aud_lib_0001｜Now cynthy be you satisfied｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:3853/163249:3853-163249-0034｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0002｜Scared dah who's afraid answered he｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:7850/286674:7850-286674-0012｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0003｜He entered a large forecourt and stood still with amazement and awe｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:6319/64726:6319-64726-0010｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0004｜I did not expect a princely entertainment｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:2428/83699:2428-83699-0010｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0005｜We lay still and did not talk｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:2035/147961:2035-147961-0003｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0006｜A perfect blaze of close range musketry too mowed them down like grass｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:7976/105575:7976-105575-0022｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0007｜Three days later minnetaki became newsome's wife at the hudson bay post｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:6241/66616:6241-66616-0004｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0008｜Dost thou rise against him who gives thee his bread｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:3576/138058:3576-138058-0008｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0009｜You know i'd get drafted in a year or two anyway｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:1988/24833:1988-24833-0025｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0010｜He entered heaven only by the artists door｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:5895/34629:5895-34629-0003｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0011｜At these blasphemous sounds the pillars of the sanctuary were shaken｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:1673/143397:1673-143397-0008｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0012｜How would the papers talk about it｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:2277/149896:2277-149896-0004｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0013｜In addition to abalone's the hof brau makes a specialty of little oregon crawfish｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:652/130726:652-130726-0035｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0014｜Simmer for a minute or two and serve in a tureen｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:1919/142785:1919-142785-0034｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0015｜I hastened back to the lines｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:7976/105575:7976-105575-0020｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0016｜Any answer i guess not｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:2277/149897:2277-149897-0008｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0017｜This is a mistake though a perfectly natural one｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:2412/153947:2412-153947-0001｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0018｜Set into a cold place to chill and become firm｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:652/129742:652-129742-0011｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0019｜Oh mister north says kirkland why did you stop me｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:3752/4943:3752-4943-0026｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0020｜If he only had that letter back he wouldn't send it｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:2277/149897:2277-149897-0012｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0021｜Mode put the milk in a very clean saucepan and let it boil｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:1919/142785:1919-142785-0012｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0022｜Preface to second edition｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:2412/153947:2412-153947-0000｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0023｜German wines are of lighter character and are generally termed rhein wines｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:652/130737:652-130737-0006｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0024｜This cabin was his hermitage until the winter snows penned him in his cave｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:2035/147961:2035-147961-0040｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0025｜I'm glad she's held her own since｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:1462/170138:1462-170138-0026｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0026｜A very wise decision she remarked｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:8297/275155:8297-275155-0026｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0027｜He was not satisfied with his friends｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:777/126732:777-126732-0043｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0028｜No i am the lighter of the two urged tad｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:6313/66125:6313-66125-0006｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0029｜She added looking at him suspiciously｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:8297/275155:8297-275155-0008｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0030｜The reply was written in a sprawling feminine hand it was a little vague｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:2428/83699:2428-83699-0002｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0031｜The emptying of tankards did not decrease their success｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:5895/34629:5895-34629-0024｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0032｜But kirkland kept steadily on for the river｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:3752/4943:3752-4943-0023｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0033｜Lemon juice may be added at pleasure｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:1919/142785:1919-142785-0029｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0034｜That is we have not been able to find any perhaps you can｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:3081/166546:3081-166546-0034｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0035｜My gun was at my feet and one step would get it｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:5694/64029:5694-64029-0008｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0036｜With the insight of a kindred temperament he pronounced his verdict｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:777/126732:777-126732-0044｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0037｜He was that child's stay and she was his prop｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:174/168635:174-168635-0022｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0038｜The walls of the rooms were discordantly papered｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:2277/149874:2277-149874-0006｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0039｜Boats put out both from the fort and the shore｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:6295/244435:6295-244435-0003｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0040｜It was one which gave me a small triumph over george｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:3081/166546:3081-166546-0028｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0041｜He gets a red face poring over them｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:777/126732:777-126732-0077｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0042｜Yet the original wears to common eyes a very different expression｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:2086/149220:2086-149220-0026｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0043｜Surround with a garnish of cooked and diced carrots turnips green peas｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:652/129742:652-129742-0007｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0044｜It was on one of these gravel beds that i met my adventure｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:2035/147960:2035-147960-0004｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0045｜Who may condemn his superstition｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:5536/43358:5536-43358-0016｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0046｜Bui we should not forget our promise to our father cried the youngest daughter｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:7976/110124:7976-110124-0009｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0047｜My arms are right but my legs are getting a little stiff｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:6241/61946:6241-61946-0010｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0048｜Snow tempest impracticable roads rocks icebergs nothing stops him｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:6241/61946:6241-61946-0007｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0049｜The nymphs had already gotten away｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:7850/286674:7850-286674-0017｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0050｜Irolg looked amazed at the sudden fury of the attack then smiled｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:1272/141231:1272-141231-0028｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0051｜For him the criminal is the prisoner simple is it not｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:777/126732:777-126732-0021｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0052｜Grandfather came down wearing a white shirt and his sunday coat｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:1993/147965:1993-147965-0000｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0053｜And then he talked of her mother and he made her pray｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:174/168635:174-168635-0015｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0054｜He is old as well as poor she said｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:7976/110124:7976-110124-0007｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0055｜The fact is she's feeling rather seedy poor child｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:1462/170138:1462-170138-0019｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0056｜Chapter thirty three a confidant｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:5338/24640:5338-24640-0000｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0057｜From our bench we could see what a hollow case his body was｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:2035/147961:2035-147961-0014｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0058｜Plain buns seventeen twenty nine｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:2078/142845:2078-142845-0036｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0059｜Our scandalous proceedings often exposed us to the greatest danger｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:3170/137482:3170-137482-0004｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0060｜Yes not at all well｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:777/126732:777-126732-0062｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0061｜Certainly of course screamed the jackdaw｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:7850/281318:7850-281318-0016｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0062｜Send my soul clean to asura｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:251/118436:251-118436-0023｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0063｜I asked as soon as george had returned to my side｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:3081/166546:3081-166546-0019｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0064｜A loud laugh followed at chunky's expense｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:6313/76958:6313-76958-0003｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0065｜John you have promised mary what i promised lady helena what is your plan｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:2803/154328:2803-154328-0007｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0066｜I'll do anything you wish me to bartley she said tremulously｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:1462/170142:1462-170142-0010｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0067｜Arrived at the station randal found that he must wait for the train｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:8297/275155:8297-275155-0031｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0068｜All afternoon he sat in the dining room｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:1993/147965:1993-147965-0004｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0069｜While traveling with a company of hunters i saw about fifty in one flock｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:3000/15664:3000-15664-0025｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0070｜Dead said doctor macklewain｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:3752/4944:3752-4944-0023｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0071｜His excellency madam the prefect｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:2902/9008:2902-9008-0015｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0072｜There was no doubting them in this instance｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:3081/166546:3081-166546-0072｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0073｜A red haired mountain of a man with an apparently inexhaustible store of energy｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:1272/141231:1272-141231-0018｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0074｜To pickle eggs｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:1919/142785:1919-142785-0021｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0075｜And the wolves pavel asked enough enough for all of us｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:2035/147961:2035-147961-0025｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0076｜Sweetwater help me out of this｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:3081/166546:3081-166546-0084｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0077｜Bartley leaned his head in his hands and spoke through his teeth｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:1462/170142:1462-170142-0033｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0078｜Peter could give no very clear account of his transactions with cutter｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:2035/147961:2035-147961-0001｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0079｜He was wise in his own conceit｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:5694/64025:5694-64025-0018｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0080｜Saint paul is a saint only with extenuating circumstances｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:5895/34629:5895-34629-0002｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0081｜Long ago there lived a merchant who had three daughters｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:7976/110124:7976-110124-0000｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0082｜The boys belong to the gentleman who is a widower｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:3081/166546:3081-166546-0004｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0083｜You distress me herbert more than words can say｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:8297/275154:8297-275154-0008｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0084｜Lacrima christi a still wine of excellent flavor and bouquet｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:652/130737:652-130737-0009｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0085｜Breathing deeply brion softly spoke the auto hypnotic phrases that triggered the process｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:1272/141231:1272-141231-0026｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0086｜Antonia's father uncovered one of his long bony legs and rubbed it rhythmically｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:2035/147961:2035-147961-0013｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0087｜His constancy to her was now rewarded｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:7850/73752:7850-73752-0011｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0088｜Sancho replied that all the trees were full of men's feet and legs｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:3576/138058:3576-138058-0013｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0089｜He put on his hat and looked around for his umbrella｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:2277/149896:2277-149896-0028｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0090｜You would call that lad a degenerate would you mumbled mister verloc｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:777/126732:777-126732-0018｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0091｜When thickened strain and cool｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:652/129742:652-129742-0019｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0092｜I know i am just awful jim i was so scared｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:2035/147960:2035-147960-0006｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0093｜What do you mean sir｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:84/121123:84-121123-0007｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0094｜The long gray slopes leading up to the glacier seem remarkably smooth and unbroken｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:3000/15664:3000-15664-0018｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0095｜A low confused moan waned from his mouth｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:251/118436:251-118436-0004｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0096｜I'll show you who's master here my good sir｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:3752/4944:3752-4944-0054｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0097｜I order you sir north cried indignant｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:3752/4943:3752-4943-0009｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0098｜To make hot buttered toast seventeen twenty six｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:2078/142845:2078-142845-0029｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0099｜Sweetwater someone drew that weapon out｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:3081/166546:3081-166546-0064｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0100｜Then he rang the bell no answer｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:2277/149896:2277-149896-0033｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0101｜They lay in heaps of dozens even close up to the works｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:7976/105575:7976-105575-0023｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0102｜The family was not only the social unit but also the unit of government｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:5536/43359:5536-43359-0006｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0103｜Chablis a white burgundy dry and of agreeable aroma｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:652/130737:652-130737-0004｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0104｜The sharp smell of spirits went through the room｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:2035/147961:2035-147961-0007｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0105｜Fortunately there was nothing from his wife either｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:2277/149896:2277-149896-0016｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0106｜I won't have my men knocked up with flogging these rascals｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:3752/4943:3752-4943-0029｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0107｜It is much more desirable to be a private citizen happy and care free｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:5338/284437:5338-284437-0028｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0108｜The whole thing was a trifle odd｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:2428/83699:2428-83699-0004｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0109｜But the vatican received with open arms the messengers of egypt｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:1673/143397:1673-143397-0009｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0110｜Go do you hear｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:84/121123:84-121123-0000｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0111｜She was indeed a clever bird｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:7850/281318:7850-281318-0005｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0112｜There was silence then and still wondering brion was once more asleep｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:1272/141231:1272-141231-0015｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0113｜It's the most inexplicable there｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:3081/166546:3081-166546-0032｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0114｜Very likely i may find there some manuscripts from the hand of saknussemm｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:6241/61943:6241-61943-0020｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0115｜This is physically impossible when conscious｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:1272/141231:1272-141231-0024｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0116｜He doesn't work at all｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:1272/135031:1272-135031-0009｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0117｜Rosecrans protested it was in vain｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:7976/105575:7976-105575-0026｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0118｜The astonishment with which the villagers regarded this machine was overwhelming｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:5895/34622:5895-34622-0007｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0119｜My own regiment was in the advance｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:7976/105575:7976-105575-0001｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0120｜A prisoner refractory your reverence said the watchman｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:3752/4943:3752-4943-0005｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0121｜Exclaimed trot of course｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:5338/284437:5338-284437-0003｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0122｜Round his body was rolled a long coil of flax rope｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:2803/154328:2803-154328-0022｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0123｜Handles of watercress may be attached to these baskets｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:652/129742:652-129742-0017｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0124｜What made the difference｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:3081/166546:3081-166546-0076｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0125｜You were wrong in all that i said she kept her faith with you｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:174/84280:174-84280-0008｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0126｜Look tony that's his poison i said｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:2035/147960:2035-147960-0009｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0127｜As i went back to the field hospital i overtook another man walking along｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:5694/64029:5694-64029-0026｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0128｜After a time he gave up waiting and drearily headed for the madison car｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:2277/149896:2277-149896-0014｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0129｜The mens sana must have a corpus sanum to inhabit｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:2902/9006:2902-9006-0010｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0130｜He stood up suddenly do you mean it｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:6345/93302:6345-93302-0024｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0131｜Nor is mister quilter's manner less interesting than his matter｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:1272/128104:1272-128104-0001｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0132｜I believe the seriousness of the americans arises partly from their pride｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:1988/148538:1988-148538-0002｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0133｜Comrade ossipon's face twitched with exasperation｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:777/126732:777-126732-0033｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0134｜An extraordinary wave of emotion swept over the south carrying everybody with it｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:6295/244435:6295-244435-0013｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0135｜Who is touching me and untrussing me｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:3576/138058:3576-138058-0003｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0136｜It is from her action in that matter that my suspicion springs｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:2428/83705:2428-83705-0013｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0137｜Claret eighteen ninety eight and nineteen o four｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:652/130737:652-130737-0013｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0138｜He honours whatever he recognizes in himself such morality equals self glorification｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:422/122949:422-122949-0004｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0139｜He paused then added with modest firmness｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:777/126732:777-126732-0038｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0140｜Harry gave his farewells with deep and genuine regret｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:6295/244435:6295-244435-0019｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0141｜Meanwhile how fared it with the flowers｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:6319/275224:6319-275224-0012｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0142｜The design was different but the thing was clearly the same｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:2412/153954:2412-153954-0022｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0143｜The boy hastened away and the manager fell to his musings｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:2277/149897:2277-149897-0009｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0144｜I'll be lucky if i have time to breathe｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:1988/24833:1988-24833-0008｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0145｜They shall not flog that boy he said｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:3752/4944:3752-4944-0057｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0146｜The girl is fretting but you don't seem to notice it｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:2428/83705:2428-83705-0007｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0147｜We were ordered forward to the attack｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:5694/64029:5694-64029-0018｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0148｜He had been late he had offered no excuse no explanation｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:6345/93302:6345-93302-0008｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0149｜What true things are told in stories｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:5895/34622:5895-34622-0000｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0150｜Such perfect completeness is not in nature｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:5895/34615:5895-34615-0001｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0151｜What do i care for food｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:2902/9008:2902-9008-0008｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0152｜What then my lord｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:2803/154320:2803-154320-0006｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0153｜While the attack was successful in a way its main purpose failed｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:6241/66616:6241-66616-0002｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0154｜I promise you i will do you no harm｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:7976/110124:7976-110124-0019｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0155｜I am looking at him now｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:3081/166546:3081-166546-0015｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0156｜The setting of the scene seemed to her all important｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:6345/93302:6345-93302-0006｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0157｜What do you make of it gryce｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:3081/166546:3081-166546-0041｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0158｜The buzzer's whirr triggered his muscles into complete relaxation｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:1272/141231:1272-141231-0006｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0159｜What alternative was there for her｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:174/84280:174-84280-0014｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0160｜Are you really going to throw me over for a thing like this｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:6345/93302:6345-93302-0025｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0161｜He was going home after victory｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:6295/244435:6295-244435-0027｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0162｜One minute a voice said and the time buzzer sounded｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:1272/141231:1272-141231-0004｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0163｜We never planned to meet and when we met｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:174/84280:174-84280-0009｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0164｜I did not know what he meant｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:2428/83699:2428-83699-0022｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0165｜I suppose she has been carefully questioned very i should say｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:3081/166546:3081-166546-0059｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0166｜Even if i can't sing i can beat that｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:6313/76958:6313-76958-0001｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0167｜It was youth and poverty and proximity and everything was young and kindly｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:1462/170138:1462-170138-0027｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0168｜Illustration the cucumber｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:1919/142785:1919-142785-0006｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0169｜What a fuss is made about you my dear little friends｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:6319/275224:6319-275224-0000｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0170｜Bring it to the public attention dramatize it｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:251/136532:251-136532-0020｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0171｜Another engineer rushed toward the door to see what was happening outside｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:251/137823:251-137823-0003｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0172｜Due to thee their praise of maiden pure of teeming motherhood｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:8842/304647:8842-304647-0012｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0173｜And she speaks of no weapon｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:3081/166546:3081-166546-0060｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0174｜It had no ornamentation being exceedingly plain in appearance｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:5338/284437:5338-284437-0000｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0175｜They were now however absent on duty｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:6241/61943:6241-61943-0022｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0176｜On monday the tide was reversed｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:5694/64025:5694-64025-0013｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0177｜Their long massive ears give them a very striking appearance｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:3000/15664:3000-15664-0027｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0178｜Worse stories have been printed i do assure you worse stories have been printed｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:8297/275155:8297-275155-0019｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0179｜That white flag and those boats going out mean that sumter is ours｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:6295/244435:6295-244435-0005｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0180｜Whom is he going to flog now｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:3752/4944:3752-4944-0029｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0181｜He is just married you know is he said burgess｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:3752/4944:3752-4944-0010｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0182｜There was a trap at the boy and blunderbuss but that required fetching｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:2428/83699:2428-83699-0019｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0183｜This is the problem of race｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:422/122949:422-122949-0017｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0184｜She was lost lost utterly with an eternal loss｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:6345/64257:6345-64257-0010｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0185｜Wants to come out mister north｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:3752/4943:3752-4943-0006｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0186｜It is often the ungrateful task of a friend to be troublesome sometimes unmannerly｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:3536/23268:3536-23268-0025｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0187｜There was also another cause｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:2412/153947:2412-153947-0012｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0188｜And why should that disturb me let him enter｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:2902/9008:2902-9008-0016｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0189｜Moreover jean valjean had chosen his refuge well｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:174/168635:174-168635-0011｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0190｜Where are they asked the boy｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:6313/76958:6313-76958-0020｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0191｜You can guess what that unhappy boy has suffered｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:3752/4943:3752-4943-0014｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0192｜I will do neither the one nor the other｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:8297/275154:8297-275154-0013｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0193｜There is nothing majestic about me as you know very well｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:5338/284437:5338-284437-0016｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0194｜All agreed that tad's superior horsemanship alone had won the race for him｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:6313/66129:6313-66129-0022｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0195｜He could arrange that satisfactorily for carrie would be glad to wait if necessary｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:2277/149896:2277-149896-0006｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0196｜But the wood pigeon was in the worst case of them all｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:7850/281318:7850-281318-0022｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0197｜He had seen great things and he had done his share of them｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:6295/244435:6295-244435-0023｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0198｜It was plain that together we should manage most comfortably delightfully in fact｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:2428/83705:2428-83705-0020｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0199｜Yes i know very well｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:1462/170145:1462-170145-0020｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0200｜And bozzle as he said this smiled almost aloud｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:3536/8226:3536-8226-0031｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0201｜The federal army was concentrating at nashville there was no rest for the weary｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:5694/64029:5694-64029-0001｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0202｜Three o'clock came four five six and no letter｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:2277/149897:2277-149897-0019｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0203｜It was the afternoon of a holiday and she had closed early｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:6295/64301:6295-64301-0001｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0204｜You ask me to stay away from you because you want me｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:1462/170142:1462-170142-0036｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0205｜He's up in town sir a minding of his parliamentary duties｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:3536/8226:3536-8226-0028｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0206｜That's right my brave first tennessee give em hail columbia｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:5694/64025:5694-64025-0007｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0207｜But as for this here child b｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:3536/8226:3536-8226-0014｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0208｜He also thought of his managerial position｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:2277/149896:2277-149896-0003｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0209｜But in less than five minutes the staircase groaned beneath an extraordinary weight｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:84/121123:84-121123-0001｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0210｜He divined my motive and fired the ball missed its aim｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:5694/64029:5694-64029-0010｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0211｜But this is a fallacy｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:174/50561:174-50561-0002｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0212｜Only his heart and lungs worked on at a strong measured rate｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:1272/141231:1272-141231-0007｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0213｜I gasped positively gasped｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:2428/83705:2428-83705-0008｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0214｜Alas he walked with no less indecision than cosette｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:174/168635:174-168635-0020｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0215｜I cannot hope that these pages will be altogether free from anachronisms and errors｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:2902/9006:2902-9006-0020｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0216｜It was the worst sunday he had spent in his life｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:2277/149897:2277-149897-0023｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0217｜But when i came i thought i had been mistaken｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:1462/170145:1462-170145-0014｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0218｜I do not know confessed shaggy｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:1272/135031:1272-135031-0021｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0219｜No one who is himself honest will doubt my being so｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:2412/153948:2412-153948-0002｜CC-BY-4.0｜https://www.openslr.org/12
+aud_lib_0220｜Captain frere says that the scenery is delightful｜LibriSpeech / LibriVox readers (openslr.org/12, CC BY 4.0)｜librispeech:dev-clean:3752/4944:3752-4944-0000｜CC-BY-4.0｜https://www.openslr.org/12

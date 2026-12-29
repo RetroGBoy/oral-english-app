@@ -37,7 +37,7 @@ fun MinimalPairScreen(
     app: OralEnglishApp,
     initialPairId: String? = null,
     /** Opens a repeat round for one word of a pair, with that word's demo clip as reference. */
-    onShadow: (word: String, audioAssetId: String) -> Unit = { _, _ -> },
+    onShadow: (word: String, audioAssetId: String?) -> Unit = { _, _ -> },
     onClose: () -> Unit
 ) {
     val evaluator = remember { MinimalPairEvaluator() }
@@ -59,8 +59,13 @@ fun MinimalPairScreen(
     }
 
     fun playSide(side: String, p: PairItem = pair) {
+        val word = if (side == "a") p.a else p.b
         val assetId = if (side == "a") p.audioA else p.audioB
-        app.playDemo(assetId, onUnavailable = { notice = "这一组暂无音频，可对照音标跟读" })
+        if (assetId != null) {
+            app.playDemo(assetId, onUnavailable = { notice = "这一组暂无音频，可对照音标跟读" })
+        } else {
+            app.speakWord(word, onUnavailable = { notice = "这一组暂无音频，可对照音标跟读" })
+        }
     }
     LaunchedEffect(question.evidenceId) { playSide(question.expectedSide) }
 
@@ -140,10 +145,8 @@ fun MinimalPairScreen(
                     val asset = if (a.expectedSide == "a") pair.audioA else pair.audioB
                     PrimaryAction(
                         "跟读 $word", onClick = {
-                            if (asset != null) {
-                                app.audioPlayer.stop()
-                                onShadow(word, asset)
-                            } else notice = "这个词暂无示范音"
+                            app.audioPlayer.stop()
+                            onShadow(word, asset)
                         }, icon = Icons.Filled.PlayArrow,
                         fillWidth = false, modifier = Modifier.weight(1f)
                     )

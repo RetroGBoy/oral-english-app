@@ -26,8 +26,16 @@ VERSION_SOURCES = {
         "content/prompts/prompt_seed_v1.0.json",
         "content/minimal_pairs/minimal_pairs_v1.0.json",
     ],
+    "2.0": [
+        "content/lexicon/chunk_seed_v2.0.json",
+        "content/scenes/scene_seed_v2.0.json",
+        "content/prompts/prompt_seed_v2.0.json",
+        "content/minimal_pairs/minimal_pairs_v2.0.json",
+    ],
 }
 REQUIRED_KEYS = {"origin", "source_id", "license", "review_status", "ai_generated_flag"}
+ALLOWED_ORIGINS = {"self_authored", "open_corpus", "public_domain"}
+ALLOWED_LICENSES = {"MIT", "Apache-2.0", "BSD-3-Clause", "CC0-1.0", "CC-BY-2.0-FR", "CC-BY-4.0"}
 
 
 def sha256(path):
@@ -57,13 +65,24 @@ def main():
         for item in items:
             missing = REQUIRED_KEYS - set(item)
             assert not missing, (rel, item.get("id"), missing)
-            assert item["origin"] == "self_authored", (rel, item.get("id"))
-            assert item["ai_generated_flag"] is True, (rel, item.get("id"))
+            assert item["origin"] in ALLOWED_ORIGINS, (rel, item.get("id"))
+            assert item["license"] in ALLOWED_LICENSES, (rel, item.get("id"))
+            assert isinstance(item["ai_generated_flag"], bool), (rel, item.get("id"))
+            if item["origin"] == "self_authored":
+                assert item["ai_generated_flag"] is True, (rel, item.get("id"))
         total_items += len(items)
         entries.append({
             "path": rel, "sha256": sha256(p), "item_count": len(items),
-            "license": "MIT", "origin": "self_authored", "ai_generated_flag": True,
+            "license": "mixed:CC-BY-2.0-FR/CC-BY-4.0/MIT/BSD-3-Clause" if args.version == "2.0" else "MIT",
+            "origin": "open_corpus" if args.version == "2.0" else "self_authored",
+            "ai_generated_flag": args.version != "2.0",
         })
+
+    if args.version == "2.0":
+        # The v2.0 manifest is produced by pipeline/build_open_corpus.py, which owns audio
+        # attribution and human-recording metadata; never overwrite it with the legacy template.
+        print(f"OK: validated {total_items} open-corpus items across {len(entries)} sources (manifest owned by build_open_corpus.py)")
+        return 0
 
     audio_rel_dir = "content/audio" if args.version == "0.1" else f"content/audio/v{args.version}"
     audio_manifest_path = os.path.join(ROOT, audio_rel_dir, "audio_manifest.json")

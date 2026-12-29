@@ -10,7 +10,10 @@ data class ChunkItem(
     val id: String, val en: String, val pos: String, val zhTapOnly: String,
     val domain: String, val cefrRef: String, val audioAssetId: String?,
     val sourceId: String = "", val license: String = "",
-    val reviewStatus: String = "", val aiGeneratedFlag: Boolean = true
+    val reviewStatus: String = "", val aiGeneratedFlag: Boolean = true,
+    val origin: String = "self_authored", val attribution: String = "",
+    val ipa: String = "", val wordCues: Map<String, String> = emptyMap(),
+    val corpus: String = ""
 )
 data class SceneItem(
     val id: String, val title: String, val enPrompt: String,
@@ -25,10 +28,36 @@ data class PairItem(
     val id: String, val a: String, val b: String, val focus: String, val cefrRef: String,
     val audioA: String? = null, val audioB: String? = null
 )
+data class DictationItem(
+    val id: String, val chunkRef: String, val en: String, val zhTapOnly: String,
+    val cefrRef: String, val domain: String, val audioAssetId: String?,
+    val ipa: String = "", val wordCues: Map<String, String> = emptyMap(),
+    val wordBank: List<String> = emptyList(), val focusWords: List<String> = emptyList(),
+    val sourceId: String = "", val license: String = "", val attribution: String = ""
+)
+data class StoryLine(
+    val chunkRef: String, val en: String, val zhTapOnly: String,
+    val audioAssetId: String?, val ipa: String = "", val cefrRef: String = "",
+    val sourceId: String = ""
+)
+data class StoryItem(
+    val id: String, val title: String, val ageBand: String, val cefrRef: String,
+    val domain: String, val sentences: List<StoryLine>,
+    val sourceId: String = "", val license: String = "", val attribution: String = ""
+)
+data class CourseStageData(
+    val key: String, val title: String, val words: List<String>,
+    val chunkIds: List<String>, val dictationIds: List<String>, val instruction: String
+)
+data class CourseItem(
+    val id: String, val title: String, val ageBand: String, val cefrRef: String,
+    val domain: String, val storyId: String, val stages: List<CourseStageData>,
+    val sourceId: String = "", val license: String = "", val attribution: String = ""
+)
 data class AudioMeta(
     val assetId: String, val text: String, val modelId: String,
     val licenseId: String, val explicitLabel: String, val wavPath: String,
-    val sha256: String = ""
+    val sha256: String = "", val attribution: String = ""
 )
 data class ContentPack(
     val version: String,
@@ -36,10 +65,31 @@ data class ContentPack(
     val scenes: List<SceneItem>,
     val prompts: List<PromptItem>,
     val pairs: List<PairItem>,
-    val audio: Map<String, AudioMeta>
+    val audio: Map<String, AudioMeta>,
+    val dictations: List<DictationItem> = emptyList(),
+    val stories: List<StoryItem> = emptyList(),
+    val courses: List<CourseItem> = emptyList()
 )
 
 class ContentIntegrityException(val code: String = "E-2001") : Exception(code)
+
+/**
+ * Provenance gate for bundled and imported content: only explicitly redistributable origins and
+ * permissive licenses are accepted. NC / ND / SA and unlicensed material are rejected outright.
+ */
+internal object ContentProvenance {
+    val ORIGINS = setOf("self_authored", "open_corpus", "public_domain")
+    val LICENSES = setOf(
+        "MIT", "Apache-2.0", "BSD-3-Clause", "CC0-1.0", "CC-BY-2.0-FR", "CC-BY-4.0"
+    )
+
+    fun validate(o: JSONObject): Boolean {
+        val origin = o.optString("origin")
+        val license = o.optString("license")
+        return origin in ORIGINS && license in LICENSES &&
+            o.has("source_id") && o.has("review_status") && o.has("ai_generated_flag")
+    }
+}
 
 /**
  * Reads DB-K assets from the APK with SHA-256 verification.
@@ -63,24 +113,38 @@ class ContentRepository(private val context: Context, val version: String = "1.0
         val scenes = mutableListOf<SceneItem>()
         val prompts = mutableListOf<PromptItem>()
         val pairs = mutableListOf<PairItem>()
+        val dictations = mutableListOf<DictationItem>()
+        val stories = mutableListOf<StoryItem>()
+        val courses = mutableListOf<CourseItem>()
         for (i in 0 until sources.length()) {
             val path = sources.getJSONObject(i).getString("path")
             val items = readJson(path).getJSONArray("items")
             for (j in 0 until items.length()) {
                 val o = items.getJSONObject(j)
-                require(o.getString("origin") == "self_authored")
-                require(o.optBoolean("ai_generated_flag"))
+                require(ContentProvenance.validate(o)) {
+                    "E-2004: unacceptable provenance at $path[$j]"
+                }
                 when {
-                    path.contains("/lexicon/") -> chunks.add(ChunkItem(
-                        id = o.getString("id"), en = o.getString("en"), pos = o.getString("pos"),
-                        zhTapOnly = o.getString("zh_tap_only"), domain = o.getString("domain"),
-                        cefrRef = o.getString("cefr_ref"),
-                        audioAssetId = o.optString("audio_asset_id", "").ifEmpty { null },
-                        sourceId = o.optString("source_id", ""),
-                        license = o.optString("license", ""),
-                        reviewStatus = o.optString("review_status", ""),
-                        aiGeneratedFlag = o.optBoolean("ai_generated_flag", true)
-                    ))
+                    path.contains("/lexicon/") -> {
+                        val rawCues = o.optJSONObject("word_cues")
+                        val cues = if (rawCues == null) emptyMap() else
+                            rawCues.keys().asSequence().associate { k -> k to rawCues.getString(k) }
+                        chunks.add(ChunkItem(
+                            id = o.getString("id"), en = o.getString("en"), pos = o.getString("pos"),
+                            zhTapOnly = o.optString("zh_tap_only", ""), domain = o.getString("domain"),
+                            cefrRef = o.getString("cefr_ref"),
+                            audioAssetId = o.optString("audio_asset_id", "").ifEmpty { null },
+                            sourceId = o.optString("source_id", ""),
+                            license = o.optString("license", ""),
+                            reviewStatus = o.optString("review_status", ""),
+                            aiGeneratedFlag = o.optBoolean("ai_generated_flag", true),
+                            origin = o.optString("origin", "self_authored"),
+                            attribution = o.optString("attribution", ""),
+                            ipa = o.optString("ipa", ""),
+                            wordCues = cues,
+                            corpus = o.optString("corpus", "")
+                        ))
+                    }
                     path.contains("/scenes/") -> scenes.add(SceneItem(
                         o.getString("id"), o.getString("title"), o.getString("en_prompt"),
                         o.getString("domain"), o.getString("cefr_ref")
@@ -96,6 +160,89 @@ class ContentRepository(private val context: Context, val version: String = "1.0
                         o.optString("audio_a", "").ifEmpty { null },
                         o.optString("audio_b", "").ifEmpty { null }
                     ))
+                    path.contains("/dictation/") -> {
+                        val rawCues = o.optJSONObject("word_cues")
+                        val cues = if (rawCues == null) emptyMap() else
+                            rawCues.keys().asSequence().associate { k -> k to rawCues.getString(k) }
+                        val bank = o.optJSONArray("word_bank")
+                        val focus = o.optJSONArray("focus_words")
+                        dictations.add(DictationItem(
+                            id = o.getString("id"),
+                            chunkRef = o.optString("chunk_ref", ""),
+                            en = o.getString("en"),
+                            zhTapOnly = o.optString("zh_tap_only", ""),
+                            cefrRef = o.optString("cefr_ref", "A1"),
+                            domain = o.optString("domain", ""),
+                            audioAssetId = o.optString("audio_asset_id", "").ifEmpty { null },
+                            ipa = o.optString("ipa", ""),
+                            wordCues = cues,
+                            wordBank = if (bank == null) emptyList() else
+                                (0 until bank.length()).map { bank.getString(it) },
+                            focusWords = if (focus == null) emptyList() else
+                                (0 until focus.length()).map { focus.getString(it) },
+                            sourceId = o.optString("source_id", ""),
+                            license = o.optString("license", ""),
+                            attribution = o.optString("attribution", "")
+                        ))
+                    }
+                    path.contains("/stories/") -> {
+                        val lines = o.optJSONArray("sentences")
+                        val parsed = mutableListOf<StoryLine>()
+                        if (lines != null) for (k in 0 until lines.length()) {
+                            val ln = lines.getJSONObject(k)
+                            parsed.add(StoryLine(
+                                chunkRef = ln.optString("chunk_ref", ""),
+                                en = ln.getString("en"),
+                                zhTapOnly = ln.optString("zh_tap_only", ""),
+                                audioAssetId = ln.optString("audio_asset_id", "").ifEmpty { null },
+                                ipa = ln.optString("ipa", ""),
+                                cefrRef = ln.optString("cefr_ref", ""),
+                                sourceId = ln.optString("source_id", "")
+                            ))
+                        }
+                        stories.add(StoryItem(
+                            id = o.getString("id"),
+                            title = o.getString("title"),
+                            ageBand = o.optString("age_band", ""),
+                            cefrRef = o.optString("cefr_ref", "A1"),
+                            domain = o.optString("domain", ""),
+                            sentences = parsed,
+                            sourceId = o.optString("source_id", ""),
+                            license = o.optString("license", ""),
+                            attribution = o.optString("attribution", "")
+                        ))
+                    }
+                    path.contains("/courses/") -> {
+                        val rawStages = o.optJSONArray("stages")
+                        val stages = mutableListOf<CourseStageData>()
+                        if (rawStages != null) for (k in 0 until rawStages.length()) {
+                            val st = rawStages.getJSONObject(k)
+                            fun arr(key: String): List<String> {
+                                val a = st.optJSONArray(key) ?: return emptyList()
+                                return (0 until a.length()).map { a.getString(it) }
+                            }
+                            stages.add(CourseStageData(
+                                key = st.getString("key"),
+                                title = st.optString("title", ""),
+                                words = arr("words"),
+                                chunkIds = arr("chunk_ids"),
+                                dictationIds = arr("dictation_ids"),
+                                instruction = st.optString("instruction", "")
+                            ))
+                        }
+                        courses.add(CourseItem(
+                            id = o.getString("id"),
+                            title = o.getString("title"),
+                            ageBand = o.optString("age_band", ""),
+                            cefrRef = o.optString("cefr_ref", "A1"),
+                            domain = o.optString("domain", ""),
+                            storyId = o.optString("story_id", ""),
+                            stages = stages,
+                            sourceId = o.optString("source_id", ""),
+                            license = o.optString("license", ""),
+                            attribution = o.optString("attribution", "")
+                        ))
+                    }
                 }
             }
         }
@@ -115,13 +262,14 @@ class ContentRepository(private val context: Context, val version: String = "1.0
                 text = a.getString("text"),
                 modelId = a.getString("model_id"),
                 licenseId = a.getString("license_id"),
-                explicitLabel = a.getString("explicit_label"),
+                explicitLabel = a.optString("explicit_label", ""),
                 wavPath = "$audioDir/$wavName",
-                sha256 = a.getString("sha256")
+                sha256 = a.getString("sha256"),
+                attribution = a.optString("attribution", "")
             )
         }
         check(audio.isNotEmpty() || assets.length() == 0) { "E-2003: no bundled audio resolved for content $version" }
-        return ContentPack(version, chunks, scenes, prompts, pairs, audio)
+        return ContentPack(version, chunks, scenes, prompts, pairs, audio, dictations, stories, courses)
     }
 
     private val verified = java.util.concurrent.ConcurrentHashMap.newKeySet<String>()

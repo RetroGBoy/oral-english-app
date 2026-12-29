@@ -38,9 +38,14 @@ def main():
     assert fr["budget"]["T3_per_week_max"] <= 2
     assert fr["public_ranking_default"] is False and fr["audio_share_default"] is False
 
-    allowed = {"Apache-2.0", "MIT", "BSD-3-Clause", "Simplified BSD", "ISC", "CC0-1.0", "CC BY-SA 4.0", "CC0-1.0 / Public Domain"}
+    allowed = {
+        "Apache-2.0", "MIT", "BSD-3-Clause", "Simplified BSD", "ISC",
+        "CC0-1.0", "CC BY-SA 4.0", "CC0-1.0 / Public Domain",
+        "CC-BY-4.0", "CC0-1.0 / CC-BY-2.0-FR", "CC-BY-4.0 / CC0-1.0",
+    }
     for c in lw["components"]:
         assert c["license"] in allowed, (c["id"], c["license"])
+        assert "NC" not in c["license"] and "ND" not in c["license"], c["id"]
 
     ddl = open(os.path.join(SCHEMA, "db_l.sqlite.sql"), encoding="utf-8").read()
     assert re.search(r"CREATE TABLE IF NOT EXISTS dsr_state", ddl)

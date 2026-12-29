@@ -1,0 +1,624 @@
+{
+  "version": "2.1",
+  "items": [
+    {
+      "origin": "self_authored",
+      "license": "MIT",
+      "source_id": "course_v2.1:st_morning",
+      "attribution": "Oral English project",
+      "review_status": "curated_open_corpus_links",
+      "ai_generated_flag": true,
+      "id": "co_morning",
+      "title": "清晨开口 · Morning",
+      "age_band": "3-5 岁",
+      "cefr_ref": "A1",
+      "domain": "daily",
+      "story_id": "st_morning",
+      "stages": [
+        {
+          "key": "lead_in",
+          "title": "导入",
+          "words": [
+            "morning",
+            "early",
+            "sleep"
+          ],
+          "instruction": "先听一遍主题词，再进入这一课"
+        },
+        {
+          "key": "model",
+          "title": "示范",
+          "chunk_ids": [
+            "tx_0112",
+            "tt_0028"
+          ],
+          "instruction": "听示范音，逐句跟读"
+        },
+        {
+          "key": "practice",
+          "title": "练习",
+          "dictation_ids": [
+            "dic_0038",
+            "dic_0049"
+          ],
+          "instruction": "听音排词，逐词核对"
+        },
+        {
+          "key": "check",
+          "title": "小测",
+          "chunk_ids": [
+            "tx_0046"
+          ],
+          "instruction": "不看提示，把这一句完整说出来"
+        }
+      ]
+    },
+    {
+      "origin": "self_authored",
+      "license": "MIT",
+      "source_id": "course_v2.1:st_family",
+      "attribution": "Oral English project",
+      "review_status": "curated_open_corpus_links",
+      "ai_generated_flag": true,
+      "id": "co_family",
+      "title": "说说家人 · Family",
+      "age_band": "3-5 岁",
+      "cefr_ref": "A1",
+      "domain": "daily",
+      "story_id": "st_family",
+      "stages": [
+        {
+          "key": "lead_in",
+          "title": "导入",
+          "words": [
+            "mother",
+            "father",
+            "brother"
+          ],
+          "instruction": "先听一遍主题词，再进入这一课"
+        },
+        {
+          "key": "model",
+          "title": "示范",
+          "chunk_ids": [
+            "tt_0050",
+            "tx_0060"
+          ],
+          "instruction": "听示范音，逐句跟读"
+        },
+        {
+          "key": "practice",
+          "title": "练习",
+          "dictation_ids": [
+            "dic_0062",
+            "dic_0017"
+          ],
+          "instruction": "听音排词，逐词核对"
+        },
+        {
+          "key": "check",
+          "title": "小测",
+          "chunk_ids": [
+            "tx_0126"
+          ],
+          "instruction": "不看提示，把这一句完整说出来"
+        }
+      ]
+    },
+    {
+      "origin": "self_authored",
+      "license": "MIT",
+      "source_id": "course_v2.1:st_animals",
+      "attribution": "Oral English project",
+      "review_status": "curated_open_corpus_links",
+      "ai_generated_flag": true,
+      "id": "co_animals",
+      "title": "聊聊小动物 · Animals",
+      "age_band": "3-5 岁",
+      "cefr_ref": "A1",
+      "domain": "daily",
+      "story_id": "st_animals",
+      "stages": [
+        {
+          "key": "lead_in",
+          "title": "导入",
+          "words": [
+            "dog",
+            "fish"
+          ],
+          "instruction": "先听一遍主题词，再进入这一课"
+        },
+        {
+          "key": "model",
+          "title": "示范",
+          "chunk_ids": [
+            "tx_0073",
+            "tx_0491"
+          ],
+          "instruction": "听示范音，逐句跟读"
+        },
+        {
+          "key": "practice",
+          "title": "练习",
+          "dictation_ids": [
+            "dic_0047",
+            "dic_0059"
+          ],
+          "instruction": "听音排词，逐词核对"
+        },
+        {
+          "key": "check",
+          "title": "小测",
+          "chunk_ids": [
+            "tx_0457"
+          ],
+          "instruction": "不看提示，把这一句完整说出来"
+        }
+      ]
+    },
+    {
+      "origin": "self_authored",
+      "license": "MIT",
+      "source_id": "course_v2.1:st_food",
+      "attribution": "Oral English project",
+      "review_status": "curated_open_corpus_links",
+      "ai_generated_flag": true,
+      "id": "co_food",
+      "title": "餐桌英语 · Food",
+      "age_band": "3-5 岁",
+      "cefr_ref": "A1",
+      "domain": "food",
+      "story_id": "st_food",
+      "stages": [
+        {
+          "key": "lead_in",
+          "title": "导入",
+          "words": [
+            "food",
+            "eat",
+            "bread"
+          ],
+          "instruction": "先听一遍主题词，再进入这一课"
+        },
+        {
+          "key": "model",
+          "title": "示范",
+          "chunk_ids": [
+            "tx_0722",
+            "tx_0171"
+          ],
+          "instruction": "听示范音，逐句跟读"
+        },
+        {
+          "key": "practice",
+          "title": "练习",
+          "dictation_ids": [
+            "dic_0051",
+            "dic_0061"
+          ],
+          "instruction": "听音排词，逐词核对"
+        },
+        {
+          "key": "check",
+          "title": "小测",
+          "chunk_ids": [
+            "tx_0391"
+          ],
+          "instruction": "不看提示，把这一句完整说出来"
+        }
+      ]
+    },
+    {
+      "origin": "self_authored",
+      "license": "MIT",
+      "source_id": "course_v2.1:st_home",
+      "attribution": "Oral English project",
+      "review_status": "curated_open_corpus_links",
+      "ai_generated_flag": true,
+      "id": "co_home",
+      "title": "我的房间 · Home",
+      "age_band": "3-5 岁",
+      "cefr_ref": "A1",
+      "domain": "daily",
+      "story_id": "st_home",
+      "stages": [
+        {
+          "key": "lead_in",
+          "title": "导入",
+          "words": [
+            "house",
+            "room",
+            "kitchen"
+          ],
+          "instruction": "先听一遍主题词，再进入这一课"
+        },
+        {
+          "key": "model",
+          "title": "示范",
+          "chunk_ids": [
+            "tt_0072",
+            "tt_0027"
+          ],
+          "instruction": "听示范音，逐句跟读"
+        },
+        {
+          "key": "practice",
+          "title": "练习",
+          "dictation_ids": [
+            "dic_0013",
+            "dic_0042"
+          ],
+          "instruction": "听音排词，逐词核对"
+        },
+        {
+          "key": "check",
+          "title": "小测",
+          "chunk_ids": [
+            "tx_0233"
+          ],
+          "instruction": "不看提示，把这一句完整说出来"
+        }
+      ]
+    },
+    {
+      "origin": "self_authored",
+      "license": "MIT",
+      "source_id": "course_v2.1:st_weather",
+      "attribution": "Oral English project",
+      "review_status": "curated_open_corpus_links",
+      "ai_generated_flag": true,
+      "id": "co_weather",
+      "title": "今天天气 · Weather",
+      "age_band": "6-8 岁",
+      "cefr_ref": "A1",
+      "domain": "weather",
+      "story_id": "st_weather",
+      "stages": [
+        {
+          "key": "lead_in",
+          "title": "导入",
+          "words": [
+            "weather",
+            "sunny",
+            "cold"
+          ],
+          "instruction": "先听一遍主题词，再进入这一课"
+        },
+        {
+          "key": "model",
+          "title": "示范",
+          "chunk_ids": [
+            "tx_0691",
+            "tx_0589"
+          ],
+          "instruction": "听示范音，逐句跟读"
+        },
+        {
+          "key": "practice",
+          "title": "练习",
+          "dictation_ids": [
+            "dic_0041",
+            "dic_0029"
+          ],
+          "instruction": "听音排词，逐词核对"
+        },
+        {
+          "key": "check",
+          "title": "小测",
+          "chunk_ids": [
+            "tx_0460"
+          ],
+          "instruction": "不看提示，把这一句完整说出来"
+        }
+      ]
+    },
+    {
+      "origin": "self_authored",
+      "license": "MIT",
+      "source_id": "course_v2.1:st_school",
+      "attribution": "Oral English project",
+      "review_status": "curated_open_corpus_links",
+      "ai_generated_flag": true,
+      "id": "co_school",
+      "title": "校园一天 · School",
+      "age_band": "6-8 岁",
+      "cefr_ref": "A1",
+      "domain": "study",
+      "story_id": "st_school",
+      "stages": [
+        {
+          "key": "lead_in",
+          "title": "导入",
+          "words": [
+            "teacher",
+            "student"
+          ],
+          "instruction": "先听一遍主题词，再进入这一课"
+        },
+        {
+          "key": "model",
+          "title": "示范",
+          "chunk_ids": [
+            "tx_0389",
+            "tx_0257"
+          ],
+          "instruction": "听示范音，逐句跟读"
+        },
+        {
+          "key": "practice",
+          "title": "练习",
+          "dictation_ids": [
+            "dic_0015",
+            "dic_0009"
+          ],
+          "instruction": "听音排词，逐词核对"
+        },
+        {
+          "key": "check",
+          "title": "小测",
+          "chunk_ids": [
+            "tt_0039"
+          ],
+          "instruction": "不看提示，把这一句完整说出来"
+        }
+      ]
+    },
+    {
+      "origin": "self_authored",
+      "license": "MIT",
+      "source_id": "course_v2.1:st_friends",
+      "attribution": "Oral English project",
+      "review_status": "curated_open_corpus_links",
+      "ai_generated_flag": true,
+      "id": "co_friends",
+      "title": "和朋友一起 · Friends",
+      "age_band": "6-8 岁",
+      "cefr_ref": "A1",
+      "domain": "social",
+      "story_id": "st_friends",
+      "stages": [
+        {
+          "key": "lead_in",
+          "title": "导入",
+          "words": [
+            "together",
+            "happy",
+            "play"
+          ],
+          "instruction": "先听一遍主题词，再进入这一课"
+        },
+        {
+          "key": "model",
+          "title": "示范",
+          "chunk_ids": [
+            "tx_0258",
+            "tx_0346"
+          ],
+          "instruction": "听示范音，逐句跟读"
+        },
+        {
+          "key": "practice",
+          "title": "练习",
+          "dictation_ids": [
+            "dic_0060",
+            "dic_0054"
+          ],
+          "instruction": "听音排词，逐词核对"
+        },
+        {
+          "key": "check",
+          "title": "小测",
+          "chunk_ids": [
+            "tx_0488"
+          ],
+          "instruction": "不看提示，把这一句完整说出来"
+        }
+      ]
+    },
+    {
+      "origin": "self_authored",
+      "license": "MIT",
+      "source_id": "course_v2.1:st_travel",
+      "attribution": "Oral English project",
+      "review_status": "curated_open_corpus_links",
+      "ai_generated_flag": true,
+      "id": "co_travel",
+      "title": "出门坐车 · Travel",
+      "age_band": "6-8 岁",
+      "cefr_ref": "A1",
+      "domain": "travel",
+      "story_id": "st_travel",
+      "stages": [
+        {
+          "key": "lead_in",
+          "title": "导入",
+          "words": [
+            "train",
+            "bus",
+            "station"
+          ],
+          "instruction": "先听一遍主题词，再进入这一课"
+        },
+        {
+          "key": "model",
+          "title": "示范",
+          "chunk_ids": [
+            "tx_0452",
+            "tx_0650"
+          ],
+          "instruction": "听示范音，逐句跟读"
+        },
+        {
+          "key": "practice",
+          "title": "练习",
+          "dictation_ids": [
+            "dic_0055",
+            "dic_0050"
+          ],
+          "instruction": "听音排词，逐词核对"
+        },
+        {
+          "key": "check",
+          "title": "小测",
+          "chunk_ids": [
+            "tx_0540"
+          ],
+          "instruction": "不看提示，把这一句完整说出来"
+        }
+      ]
+    },
+    {
+      "origin": "self_authored",
+      "license": "MIT",
+      "source_id": "course_v2.1:st_shopping",
+      "attribution": "Oral English project",
+      "review_status": "curated_open_corpus_links",
+      "ai_generated_flag": true,
+      "id": "co_shopping",
+      "title": "买东西 · Shopping",
+      "age_band": "6-8 岁",
+      "cefr_ref": "A1",
+      "domain": "shopping",
+      "story_id": "st_shopping",
+      "stages": [
+        {
+          "key": "lead_in",
+          "title": "导入",
+          "words": [
+            "buy"
+          ],
+          "instruction": "先听一遍主题词，再进入这一课"
+        },
+        {
+          "key": "model",
+          "title": "示范",
+          "chunk_ids": [
+            "tx_0151",
+            "tx_0272"
+          ],
+          "instruction": "听示范音，逐句跟读"
+        },
+        {
+          "key": "practice",
+          "title": "练习",
+          "dictation_ids": [
+            "dic_0052",
+            "dic_0047"
+          ],
+          "instruction": "听音排词，逐词核对"
+        },
+        {
+          "key": "check",
+          "title": "小测",
+          "chunk_ids": [
+            "tx_0668"
+          ],
+          "instruction": "不看提示，把这一句完整说出来"
+        }
+      ]
+    },
+    {
+      "origin": "self_authored",
+      "license": "MIT",
+      "source_id": "course_v2.1:st_health",
+      "attribution": "Oral English project",
+      "review_status": "curated_open_corpus_links",
+      "ai_generated_flag": true,
+      "id": "co_health",
+      "title": "照顾自己 · Health",
+      "age_band": "9-12 岁",
+      "cefr_ref": "A1",
+      "domain": "health",
+      "story_id": "st_health",
+      "stages": [
+        {
+          "key": "lead_in",
+          "title": "导入",
+          "words": [
+            "health",
+            "doctor",
+            "sick"
+          ],
+          "instruction": "先听一遍主题词，再进入这一课"
+        },
+        {
+          "key": "model",
+          "title": "示范",
+          "chunk_ids": [
+            "tx_0534",
+            "tt_0032"
+          ],
+          "instruction": "听示范音，逐句跟读"
+        },
+        {
+          "key": "practice",
+          "title": "练习",
+          "dictation_ids": [
+            "dic_0047",
+            "dic_0044"
+          ],
+          "instruction": "听音排词，逐词核对"
+        },
+        {
+          "key": "check",
+          "title": "小测",
+          "chunk_ids": [
+            "tx_0116"
+          ],
+          "instruction": "不看提示，把这一句完整说出来"
+        }
+      ]
+    },
+    {
+      "origin": "self_authored",
+      "license": "MIT",
+      "source_id": "course_v2.1:st_hobbies",
+      "attribution": "Oral English project",
+      "review_status": "curated_open_corpus_links",
+      "ai_generated_flag": true,
+      "id": "co_hobbies",
+      "title": "我的爱好 · Hobbies",
+      "age_band": "9-12 岁",
+      "cefr_ref": "A1",
+      "domain": "daily",
+      "story_id": "st_hobbies",
+      "stages": [
+        {
+          "key": "lead_in",
+          "title": "导入",
+          "words": [
+            "read",
+            "game"
+          ],
+          "instruction": "先听一遍主题词，再进入这一课"
+        },
+        {
+          "key": "model",
+          "title": "示范",
+          "chunk_ids": [
+            "tx_0004",
+            "tx_0653"
+          ],
+          "instruction": "听示范音，逐句跟读"
+        },
+        {
+          "key": "practice",
+          "title": "练习",
+          "dictation_ids": [
+            "dic_0049",
+            "dic_0047"
+          ],
+          "instruction": "听音排词，逐词核对"
+        },
+        {
+          "key": "check",
+          "title": "小测",
+          "chunk_ids": [
+            "tx_0493"
+          ],
+          "instruction": "不看提示，把这一句完整说出来"
+        }
+      ]
+    }
+  ]
+}

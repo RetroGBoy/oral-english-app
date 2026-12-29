@@ -100,6 +100,9 @@ def test_apk_contains_w2_functional_assets():
             "assets/content/lexicon/chunk_seed_v1.0.json",
             "assets/content/audio/1.0/audio_manifest.json",
             "assets/content/audio/1.0/ck1_001.wav",
+            "assets/content/manifest/asset_manifest.v2.0.json",
+            "assets/content/lexicon/chunk_seed_v2.0.json",
+            "assets/content/audio/2.0/audio_manifest.json",
         ]:
             assert must in names, must
         # Guard against the duplicate-nesting regression: version dirs must not contain each other.

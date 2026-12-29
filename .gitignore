@@ -36,6 +36,9 @@ __pycache__/
 *.pt
 models/*/*.onnx
 content/audio/*.wav
+# Curated, hash-verified open-corpus audio packs are part of the content deliverable
+!content/audio/v1.0/*.wav
+!content/audio/v2.0/*.wav
 content/images/
 
 # OS
@@ -51,3 +54,4 @@ sync/*.sqlite-wal
 *.ort
 app/android/app/libs/*.aar
 app/android/app/keystore.properties
+app/android/keystore.properties

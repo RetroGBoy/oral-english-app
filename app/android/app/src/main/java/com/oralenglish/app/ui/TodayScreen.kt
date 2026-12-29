@@ -15,6 +15,10 @@ import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import com.oralenglish.app.OralEnglishApp
@@ -26,12 +30,24 @@ fun TodayScreen(
     onStartTask: (taskId: String, targetText: String?, referenceAssetId: String?, instruction: String) -> Unit,
     onOpenContent: () -> Unit,
     onOpenMinimalPairs: () -> Unit = {},
-    onOpenImport: () -> Unit = {}
+    onOpenImport: () -> Unit = {},
+    onOpenDictation: (String?, Boolean) -> Unit = { _, _ -> },
+    onOpenCourse: (String?) -> Unit = {}
 ) {
-    val due = app.localDb.dueItems()
+    // Refresh due reviews and course progress when returning from a practice round.
+    var revision by remember { mutableIntStateOf(0) }
+    androidx.lifecycle.compose.LifecycleEventEffect(androidx.lifecycle.Lifecycle.Event.ON_RESUME) { revision++ }
+    @Suppress("UNUSED_VARIABLE") val resumeRevision = revision
+    val due = app.localDb.dueItems().also { resumeRevision }
     val pack = app.contentPack
-    val domainOf = { id: String -> pack.chunks.firstOrNull { it.id == id }?.domain ?: "" }
-    val cefrOf = { id: String -> pack.chunks.firstOrNull { it.id == id }?.cefrRef ?: "" }
+    val domainOf = { id: String ->
+        pack.chunks.firstOrNull { it.id == id }?.domain
+            ?: pack.dictations.firstOrNull { it.id == id }?.domain ?: ""
+    }
+    val cefrOf = { id: String ->
+        pack.chunks.firstOrNull { it.id == id }?.cefrRef
+            ?: pack.dictations.firstOrNull { it.id == id }?.cefrRef ?: ""
+    }
     val recommended = InterleavingScheduler.schedule(
         dueIds = due,
         candidateIds = pack.chunks.map { it.id },
@@ -40,7 +56,7 @@ fun TodayScreen(
         targetCount = 4,
         interleave = app.variant("AB-02") == "B"
     )
-    val firstId = recommended.firstOrNull() ?: "ck1_001"
+    val firstId = recommended.firstOrNull { id -> pack.chunks.any { c -> c.id == id } } ?: "ck1_001"
     val firstChunk = pack.chunks.firstOrNull { it.id == firstId } ?: pack.chunks.firstOrNull()
     val firstPrompt = firstChunk?.en
     val firstAudio = firstChunk?.audioAssetId
@@ -74,6 +90,30 @@ fun TodayScreen(
             EvidencePill("${pack.chunks.size} 条词块", EvidenceTone.NEUTRAL)
         }
         recommended.forEach { id ->
+            val dictation = pack.dictations.firstOrNull { it.id == id }
+            if (dictation != null) {
+                SoftCard(accent = due.contains(id)) {
+                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                        Column(
+                            Modifier.weight(DesignTokens.MAJOR),
+                            verticalArrangement = Arrangement.spacedBy(DesignTokens.Space2)
+                        ) {
+                            Row(horizontalArrangement = Arrangement.spacedBy(DesignTokens.Space1)) {
+                                EvidencePill(dictation.cefrRef, EvidenceTone.ACCENT)
+                                EvidencePill("听写复习", EvidenceTone.WARM)
+                            }
+                            Text("听音排词：${dictation.wordBank.size} 个词块", style = MaterialTheme.typography.titleMedium)
+                            Text("排好后逐词核对，错词会自动再安排复习", style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                        Spacer(Modifier.width(DesignTokens.Space3))
+                        PrimaryAction("去听写",
+                            onClick = { onOpenDictation(dictation.id, false) },
+                            fillWidth = false, modifier = Modifier.weight(DesignTokens.MINOR))
+                    }
+                }
+                return@forEach
+            }
             val chunk = pack.chunks.firstOrNull { it.id == id } ?: return@forEach
             val lastScore = app.localDb.accuracyHistory(chunk.id, 1).firstOrNull()
             SoftCard(accent = due.contains(id)) {
@@ -100,6 +140,21 @@ fun TodayScreen(
             }
         }
 
+        SectionTitle("四步课程")
+        SoftCard {
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(DesignTokens.MAJOR)) {
+                    Text("按年龄分级的 ${pack.courses.size} 门课", style = MaterialTheme.typography.titleMedium)
+                    Spacer(Modifier.height(DesignTokens.Space1))
+                    Text("导入词 → 听示范 → 听写练习 → 跟读小测", style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+                Spacer(Modifier.width(DesignTokens.Space3))
+                SecondaryAction("去上课", onClick = { onOpenCourse(null) },
+                    fillWidth = false, modifier = Modifier.weight(DesignTokens.MINOR))
+            }
+        }
+
         SectionTitle("专项训练")
         SoftCard {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
@@ -111,6 +166,19 @@ fun TodayScreen(
                 }
                 Spacer(Modifier.width(DesignTokens.Space3))
                 SecondaryAction("开始听辨", onClick = onOpenMinimalPairs,
+                    fillWidth = false, modifier = Modifier.weight(DesignTokens.MINOR))
+            }
+        }
+        SoftCard {
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(DesignTokens.MAJOR)) {
+                    Text("听写卡片 · ${pack.dictations.size} 张", style = MaterialTheme.typography.titleMedium)
+                    Spacer(Modifier.height(DesignTokens.Space1))
+                    Text("听示范音、按顺序排词块，逐词核对并复听错词", style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+                Spacer(Modifier.width(DesignTokens.Space3))
+                SecondaryAction("开始听写", onClick = { onOpenDictation(null, false) },
                     fillWidth = false, modifier = Modifier.weight(DesignTokens.MINOR))
             }
         }

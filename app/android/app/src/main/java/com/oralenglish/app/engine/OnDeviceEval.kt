@@ -86,7 +86,9 @@ class HybridEval(
     private val asr: WordListener?,
     private val asrTimeoutMs: Long = 20_000L,
     /** True for the group that receives every hint at once instead of one step at a time (AB-04). */
-    private val fullHints: () -> Boolean = { false }
+    private val fullHints: () -> Boolean = { false },
+    /** Open-licensed phoneme guidance keyed by reference audio id and target word. */
+    private val wordCuesProvider: (String) -> Map<String, String> = { emptyMap() }
 ) : OnDeviceEval {
 
     override suspend fun evaluate(
@@ -154,11 +156,14 @@ class HybridEval(
             val band = PronunciationAssessment.accuracyToBand(assessment.accuracy)
             val hint = (5 - band).coerceIn(0, 5)
             val diagnosis = diagnose(asrScored, report, breakdown)
+            val corrections = refineCorrections(
+                assessment.corrections, report, referenceAssetId
+            )
             val hintText = when {
                 !asrScored -> "这次先听一遍示范音，再分小段跟着说"
-                fullHints() -> assessment.corrections.joinToString("；").ifBlank { fullHint(diagnosis) } +
+                fullHints() -> corrections.joinToString("；").ifBlank { fullHint(diagnosis) } +
                     "；${assessment.nextStep}"
-                else -> assessment.nextStep
+                else -> corrections.firstOrNull() ?: assessment.nextStep
             }
             return EvalResult(
                 outcome = EvalOutcome.EVAL_OK,
@@ -185,12 +190,31 @@ class HybridEval(
                 verdictTitle = assessment.title,
                 wordVerdicts = if (asrScored) report!!.verdicts else emptyList(),
                 targetWords = if (asrScored) report!!.targetWords else emptyList(),
-                corrections = assessment.corrections,
+                corrections = corrections,
                 asrAvailable = asrScored
             )
         } finally {
             handle.release()
         }
+    }
+
+    /**
+     * Replaces a generic "listen again" line with a phoneme-level cue for the exact word that was
+     * mispronounced, when open-licensed pronunciation data covers it. Never exceeds three lines.
+     */
+    private fun refineCorrections(
+        base: List<String>, report: PronunciationScorer.Report?, referenceAssetId: String?
+    ): List<String> {
+        if (report == null || referenceAssetId == null) return base
+        val cues = wordCuesProvider(referenceAssetId)
+        if (cues.isEmpty()) return base
+        val flawed = report.verdicts.filter { it.status != PronunciationScorer.WordStatus.OK }
+        val specific = flawed.mapNotNull { v ->
+            cues[v.word.lowercase()]?.let { "「${v.word}」$it" }
+        }.distinct().take(3)
+        if (specific.isEmpty()) return base
+        return (specific + base.filter { !it.contains("没听清") && !it.contains("跟着示范音把重音") })
+            .distinct().take(3)
     }
 
     private fun diagnose(

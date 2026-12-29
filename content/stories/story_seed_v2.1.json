@@ -1,0 +1,608 @@
+{
+  "version": "2.1",
+  "items": [
+    {
+      "origin": "open_corpus",
+      "license": "CC-BY-2.0-FR",
+      "source_id": "tatoeba:63159,3772724,7646927,7767709",
+      "attribution": "Tatoeba contributors (tatoeba.org)",
+      "review_status": "corpus_screened",
+      "ai_generated_flag": false,
+      "id": "st_morning",
+      "title": "Morning · 清晨",
+      "age_band": "3-5 岁",
+      "cefr_ref": "A1",
+      "domain": "daily",
+      "sentences": [
+        {
+          "chunk_ref": "tx_0112",
+          "en": "Carol gets up early every morning.",
+          "zh_tap_only": "卡罗每天早上早起。",
+          "audio_asset_id": null,
+          "ipa": "kærəl gets əp ɜrli evɜri mɔrnɪŋ",
+          "cefr_ref": "A2",
+          "source_id": "tatoeba:63159:842392"
+        },
+        {
+          "chunk_ref": "tt_0028",
+          "en": "The dog sleeps.",
+          "zh_tap_only": "狗狗睡着了。",
+          "audio_asset_id": "aud_tat_0028",
+          "ipa": "ðə dɔg slips",
+          "cefr_ref": "A2",
+          "source_id": "tatoeba:3772724:13971950"
+        },
+        {
+          "chunk_ref": "tt_0049",
+          "en": "He sleeps like a baby.",
+          "zh_tap_only": "他睡得像个宝贝似的。",
+          "audio_asset_id": "aud_tat_0049",
+          "ipa": "hi slips laɪk ə beɪbi",
+          "cefr_ref": "A2",
+          "source_id": "tatoeba:7646927:1228439"
+        },
+        {
+          "chunk_ref": "tx_0046",
+          "en": "You are going to sleep.",
+          "zh_tap_only": "你们要睡觉了。",
+          "audio_asset_id": null,
+          "ipa": "ju ɑr goʊɪŋ tu slip",
+          "cefr_ref": "A1",
+          "source_id": "tatoeba:7767709:5580860"
+        }
+      ]
+    },
+    {
+      "origin": "open_corpus",
+      "license": "CC-BY-2.0-FR",
+      "source_id": "tatoeba:297108,758900,511852,770166",
+      "attribution": "Tatoeba contributors (tatoeba.org)",
+      "review_status": "corpus_screened",
+      "ai_generated_flag": false,
+      "id": "st_family",
+      "title": "Family · 家人",
+      "age_band": "3-5 岁",
+      "cefr_ref": "A1",
+      "domain": "general",
+      "sentences": [
+        {
+          "chunk_ref": "tt_0050",
+          "en": "He has three elder sisters.",
+          "zh_tap_only": "他有三个姐姐。",
+          "audio_asset_id": "aud_tat_0050",
+          "ipa": "hi hæz θri eldɜr sɪstɜrz",
+          "cefr_ref": "A2",
+          "source_id": "tatoeba:297108:469250"
+        },
+        {
+          "chunk_ref": "tx_0060",
+          "en": "I love my mother.",
+          "zh_tap_only": "我爱我妈妈。",
+          "audio_asset_id": null,
+          "ipa": "aɪ ləv maɪ məðɜr",
+          "cefr_ref": "A1",
+          "source_id": "tatoeba:758900:13968375"
+        },
+        {
+          "chunk_ref": "tx_0731",
+          "en": "He's my younger brother.",
+          "zh_tap_only": "他是我弟弟。",
+          "audio_asset_id": null,
+          "ipa": "hiz maɪ jəŋgɜr brəðɜr",
+          "cefr_ref": "A1",
+          "source_id": "tatoeba:511852:771449"
+        },
+        {
+          "chunk_ref": "tx_0126",
+          "en": "My father cannot lift it up.",
+          "zh_tap_only": "我父亲无法抬起它。",
+          "audio_asset_id": null,
+          "ipa": "maɪ fɑðɜr kænɑt lɪft ɪt əp",
+          "cefr_ref": "A2",
+          "source_id": "tatoeba:770166:770207"
+        }
+      ]
+    },
+    {
+      "origin": "open_corpus",
+      "license": "CC-BY-2.0-FR",
+      "source_id": "tatoeba:1102689,2778819,239209",
+      "attribution": "Tatoeba contributors (tatoeba.org)",
+      "review_status": "corpus_screened",
+      "ai_generated_flag": false,
+      "id": "st_animals",
+      "title": "Animals · 小动物",
+      "age_band": "3-5 岁",
+      "cefr_ref": "A1",
+      "domain": "food",
+      "sentences": [
+        {
+          "chunk_ref": "tx_0073",
+          "en": "I have two red fish.",
+          "zh_tap_only": "我有两条红鱼。",
+          "audio_asset_id": null,
+          "ipa": "aɪ hæv tu red fɪʃ",
+          "cefr_ref": "A1",
+          "source_id": "tatoeba:1102689:10369277"
+        },
+        {
+          "chunk_ref": "tx_0491",
+          "en": "This is a green fish.",
+          "zh_tap_only": "这是一条绿色的鱼。",
+          "audio_asset_id": null,
+          "ipa": "ðɪs ɪz ə grin fɪʃ",
+          "cefr_ref": "A1",
+          "source_id": "tatoeba:2778819:2778820"
+        },
+        {
+          "chunk_ref": "tx_0457",
+          "en": "A dog can run faster than a man can.",
+          "zh_tap_only": "狗跑得比人快。",
+          "audio_asset_id": null,
+          "ipa": "ə dɔg kæn rən fæstɜr ðæn ə mæn kæn",
+          "cefr_ref": "A2",
+          "source_id": "tatoeba:239209:8743952"
+        }
+      ]
+    },
+    {
+      "origin": "open_corpus",
+      "license": "CC-BY-2.0-FR",
+      "source_id": "tatoeba:8476847,4156438,6274448,322004",
+      "attribution": "Tatoeba contributors (tatoeba.org)",
+      "review_status": "corpus_screened",
+      "ai_generated_flag": false,
+      "id": "st_food",
+      "title": "Food · 吃饭啦",
+      "age_band": "3-5 岁",
+      "cefr_ref": "A1",
+      "domain": "food",
+      "sentences": [
+        {
+          "chunk_ref": "tx_0722",
+          "en": "He eats bread.",
+          "zh_tap_only": "他吃面包。",
+          "audio_asset_id": null,
+          "ipa": "hi its bred",
+          "cefr_ref": "B1",
+          "source_id": "tatoeba:8476847:13960736"
+        },
+        {
+          "chunk_ref": "tx_0171",
+          "en": "How was the food?",
+          "zh_tap_only": "食物怎么样？",
+          "audio_asset_id": null,
+          "ipa": "haʊ wɑz ðə fud",
+          "cefr_ref": "A1",
+          "source_id": "tatoeba:4156438:6119427"
+        },
+        {
+          "chunk_ref": "tx_0238",
+          "en": "I didn't buy bread.",
+          "zh_tap_only": "我没买面包。",
+          "audio_asset_id": null,
+          "ipa": "aɪ dɪdənt baɪ bred",
+          "cefr_ref": "A1",
+          "source_id": "tatoeba:6274448:10002066"
+        },
+        {
+          "chunk_ref": "tx_0391",
+          "en": "When can we eat?",
+          "zh_tap_only": "我们什么时候可以吃？",
+          "audio_asset_id": null,
+          "ipa": "wen kæn wi it",
+          "cefr_ref": "A1",
+          "source_id": "tatoeba:322004:824584"
+        }
+      ]
+    },
+    {
+      "origin": "open_corpus",
+      "license": "CC-BY-2.0-FR",
+      "source_id": "tatoeba:316835,9460806,4941610,602534",
+      "attribution": "Tatoeba contributors (tatoeba.org)",
+      "review_status": "corpus_screened",
+      "ai_generated_flag": false,
+      "id": "st_home",
+      "title": "Home · 我的家",
+      "age_band": "3-5 岁",
+      "cefr_ref": "A1",
+      "domain": "daily",
+      "sentences": [
+        {
+          "chunk_ref": "tt_0072",
+          "en": "She closed all the windows in the room.",
+          "zh_tap_only": "她把房间里的窗子全都关上了。",
+          "audio_asset_id": "aud_tat_0072",
+          "ipa": "ʃi kloʊzd ɔl ðə wɪndoʊz ɪn ðə rum",
+          "cefr_ref": "A2",
+          "source_id": "tatoeba:316835:346674"
+        },
+        {
+          "chunk_ref": "tt_0027",
+          "en": "They're talking in the kitchen.",
+          "zh_tap_only": "他们正在厨房里说话。",
+          "audio_asset_id": "aud_tat_0027",
+          "ipa": "ðer tɔkɪŋ ɪn ðə kɪtʃən",
+          "cefr_ref": "A1",
+          "source_id": "tatoeba:9460806:866058"
+        },
+        {
+          "chunk_ref": "tx_0508",
+          "en": "Tom moved house.",
+          "zh_tap_only": "汤姆搬了家。",
+          "audio_asset_id": null,
+          "ipa": "tɑm muvd haʊs",
+          "cefr_ref": "A1",
+          "source_id": "tatoeba:4941610:10308340"
+        },
+        {
+          "chunk_ref": "tx_0233",
+          "en": "Your house is big.",
+          "zh_tap_only": "你的房子很大。",
+          "audio_asset_id": null,
+          "ipa": "jɔr haʊs ɪz bɪg",
+          "cefr_ref": "A1",
+          "source_id": "tatoeba:602534:14000038"
+        }
+      ]
+    },
+    {
+      "origin": "open_corpus",
+      "license": "CC-BY-2.0-FR",
+      "source_id": "tatoeba:394873,37828,10612638,402405",
+      "attribution": "Tatoeba contributors (tatoeba.org)",
+      "review_status": "corpus_screened",
+      "ai_generated_flag": false,
+      "id": "st_weather",
+      "title": "Weather · 看天气",
+      "age_band": "6-8 岁",
+      "cefr_ref": "A1",
+      "domain": "weather",
+      "sentences": [
+        {
+          "chunk_ref": "tx_0691",
+          "en": "I also hope for sunny weather at the weekend.",
+          "zh_tap_only": "我也希望周末是晴天。",
+          "audio_asset_id": null,
+          "ipa": "aɪ ɔlsoʊ hoʊp fɔr səni weðɜr æt ðə wikend",
+          "cefr_ref": "A2",
+          "source_id": "tatoeba:394873:13556555"
+        },
+        {
+          "chunk_ref": "tx_0589",
+          "en": "I feel very cold.",
+          "zh_tap_only": "我真的冷。",
+          "audio_asset_id": null,
+          "ipa": "aɪ fil veri koʊld",
+          "cefr_ref": "A1",
+          "source_id": "tatoeba:37828:6065730"
+        },
+        {
+          "chunk_ref": "tx_0130",
+          "en": "There's a lot of wind.",
+          "zh_tap_only": "风很大。",
+          "audio_asset_id": null,
+          "ipa": "ðerz ə lɑt əv waɪnd",
+          "cefr_ref": "A1",
+          "source_id": "tatoeba:10612638:6481247"
+        },
+        {
+          "chunk_ref": "tx_0460",
+          "en": "This really is great weather.",
+          "zh_tap_only": "这真的是个好天气。",
+          "audio_asset_id": null,
+          "ipa": "ðɪs rɪli ɪz greɪt weðɜr",
+          "cefr_ref": "A1",
+          "source_id": "tatoeba:402405:842310"
+        }
+      ]
+    },
+    {
+      "origin": "open_corpus",
+      "license": "CC-BY-2.0-FR",
+      "source_id": "tatoeba:7819998,48683,21424,1354298",
+      "attribution": "Tatoeba contributors (tatoeba.org)",
+      "review_status": "corpus_screened",
+      "ai_generated_flag": false,
+      "id": "st_school",
+      "title": "School · 在学校",
+      "age_band": "6-8 岁",
+      "cefr_ref": "A1",
+      "domain": "study",
+      "sentences": [
+        {
+          "chunk_ref": "tx_0389",
+          "en": "A good teacher makes good students.",
+          "zh_tap_only": "名师出高徒。",
+          "audio_asset_id": null,
+          "ipa": "ə gʊd titʃɜr meɪks gʊd studənts",
+          "cefr_ref": "A1",
+          "source_id": "tatoeba:7819998:1066619"
+        },
+        {
+          "chunk_ref": "tx_0257",
+          "en": "The teacher assembled the students in the hall.",
+          "zh_tap_only": "老师在礼堂把学生们集合起来。",
+          "audio_asset_id": null,
+          "ipa": "ðə titʃɜr əsembəld ðə studənts ɪn ðə hɔl",
+          "cefr_ref": "A2",
+          "source_id": "tatoeba:48683:897263"
+        },
+        {
+          "chunk_ref": "tx_0741",
+          "en": "The students noted down every word the teacher said.",
+          "zh_tap_only": "学生们把老师说的话一字不漏地记了下来。",
+          "audio_asset_id": null,
+          "ipa": "ðə studənts noʊtəd daʊn evɜri wɜrd ðə titʃɜr sed",
+          "cefr_ref": "A2",
+          "source_id": "tatoeba:21424:763087"
+        },
+        {
+          "chunk_ref": "tt_0039",
+          "en": "I am not a student.",
+          "zh_tap_only": "我不是学生。",
+          "audio_asset_id": "aud_tat_0039",
+          "ipa": "aɪ æm nɑt ə studənt",
+          "cefr_ref": "A1",
+          "source_id": "tatoeba:1354298:819315"
+        }
+      ]
+    },
+    {
+      "origin": "open_corpus",
+      "license": "CC-BY-2.0-FR",
+      "source_id": "tatoeba:773399,4495115,480139,321008",
+      "attribution": "Tatoeba contributors (tatoeba.org)",
+      "review_status": "corpus_screened",
+      "ai_generated_flag": false,
+      "id": "st_friends",
+      "title": "Friends · 和朋友",
+      "age_band": "6-8 岁",
+      "cefr_ref": "A1",
+      "domain": "social",
+      "sentences": [
+        {
+          "chunk_ref": "tx_0258",
+          "en": "We will come together.",
+          "zh_tap_only": "我们会一起来。",
+          "audio_asset_id": null,
+          "ipa": "wi wɪl kəm təgeðɜr",
+          "cefr_ref": "A1",
+          "source_id": "tatoeba:773399:10290176"
+        },
+        {
+          "chunk_ref": "tx_0346",
+          "en": "Tom is happy here.",
+          "zh_tap_only": "汤姆在这里很高兴。",
+          "audio_asset_id": null,
+          "ipa": "tɑm ɪz hæpi hir",
+          "cefr_ref": "A1",
+          "source_id": "tatoeba:4495115:6128461"
+        },
+        {
+          "chunk_ref": "tx_0363",
+          "en": "Ann has many friends.",
+          "zh_tap_only": "安有很多朋友。",
+          "audio_asset_id": null,
+          "ipa": "æn hæz meni frendz",
+          "cefr_ref": "A1",
+          "source_id": "tatoeba:480139:825198"
+        },
+        {
+          "chunk_ref": "tx_0488",
+          "en": "Let's play basketball after school.",
+          "zh_tap_only": "让我们放学后打篮球。",
+          "audio_asset_id": null,
+          "ipa": "lets pleɪ bæskətbɔl æftɜr skul",
+          "cefr_ref": "A1",
+          "source_id": "tatoeba:321008:835673"
+        }
+      ]
+    },
+    {
+      "origin": "open_corpus",
+      "license": "CC-BY-2.0-FR",
+      "source_id": "tatoeba:264246,43433,25684,1820663",
+      "attribution": "Tatoeba contributors (tatoeba.org)",
+      "review_status": "corpus_screened",
+      "ai_generated_flag": false,
+      "id": "st_travel",
+      "title": "Travel · 出门去",
+      "age_band": "6-8 岁",
+      "cefr_ref": "A1",
+      "domain": "travel",
+      "sentences": [
+        {
+          "chunk_ref": "tx_0452",
+          "en": "Change trains at the next station.",
+          "zh_tap_only": "在下一站换火车。",
+          "audio_asset_id": null,
+          "ipa": "tʃeɪndʒ treɪnz æt ðə nekst steɪʃən",
+          "cefr_ref": "A1",
+          "source_id": "tatoeba:264246:836356"
+        },
+        {
+          "chunk_ref": "tx_0650",
+          "en": "The train stops at every station.",
+          "zh_tap_only": "火车每站都停。",
+          "audio_asset_id": null,
+          "ipa": "ðə treɪn stɑps æt evɜri steɪʃən",
+          "cefr_ref": "A1",
+          "source_id": "tatoeba:43433:4764643"
+        },
+        {
+          "chunk_ref": "tx_0628",
+          "en": "Did you buy a round-trip ticket?",
+          "zh_tap_only": "你买了往返的票吗？",
+          "audio_asset_id": null,
+          "ipa": "dɪd ju baɪ ə raʊnd trɪp tɪkət",
+          "cefr_ref": "A2",
+          "source_id": "tatoeba:25684:6822546"
+        },
+        {
+          "chunk_ref": "tx_0540",
+          "en": "How many bus stations are there in this city?",
+          "zh_tap_only": "这座城市有几个汽车站？",
+          "audio_asset_id": null,
+          "ipa": "haʊ meni bəs steɪʃənz ɑr ðer ɪn ðɪs sɪti",
+          "cefr_ref": "A2",
+          "source_id": "tatoeba:1820663:9524570"
+        }
+      ]
+    },
+    {
+      "origin": "open_corpus",
+      "license": "CC-BY-2.0-FR",
+      "source_id": "tatoeba:6292772,1054587,2167402,8466359",
+      "attribution": "Tatoeba contributors (tatoeba.org)",
+      "review_status": "corpus_screened",
+      "ai_generated_flag": false,
+      "id": "st_shopping",
+      "title": "Shopping · 买东西",
+      "age_band": "6-8 岁",
+      "cefr_ref": "A1",
+      "domain": "shopping",
+      "sentences": [
+        {
+          "chunk_ref": "tx_0151",
+          "en": "Where can I buy this?",
+          "zh_tap_only": "在哪里能买到这个？",
+          "audio_asset_id": null,
+          "ipa": "wer kæn aɪ baɪ ðɪs",
+          "cefr_ref": "A1",
+          "source_id": "tatoeba:6292772:6158460"
+        },
+        {
+          "chunk_ref": "tx_0272",
+          "en": "He can't buy a car.",
+          "zh_tap_only": "他不能买车。",
+          "audio_asset_id": null,
+          "ipa": "hi kænt baɪ ə kɑr",
+          "cefr_ref": "A1",
+          "source_id": "tatoeba:1054587:8692916"
+        },
+        {
+          "chunk_ref": "tx_0250",
+          "en": "How many things did you buy?",
+          "zh_tap_only": "你买了多少东西？",
+          "audio_asset_id": null,
+          "ipa": "haʊ meni θɪŋz dɪd ju baɪ",
+          "cefr_ref": "A1",
+          "source_id": "tatoeba:2167402:6080283"
+        },
+        {
+          "chunk_ref": "tx_0668",
+          "en": "Where can I buy A4 paper?",
+          "zh_tap_only": "A4纸到哪儿买？",
+          "audio_asset_id": null,
+          "ipa": "wer kæn aɪ baɪ ə peɪpɜr",
+          "cefr_ref": "A1",
+          "source_id": "tatoeba:8466359:420696"
+        }
+      ]
+    },
+    {
+      "origin": "open_corpus",
+      "license": "CC-BY-2.0-FR",
+      "source_id": "tatoeba:3890969,2086,308676,4502663",
+      "attribution": "Tatoeba contributors (tatoeba.org)",
+      "review_status": "corpus_screened",
+      "ai_generated_flag": false,
+      "id": "st_health",
+      "title": "Health · 照顾自己",
+      "age_band": "9-12 岁",
+      "cefr_ref": "A1",
+      "domain": "health",
+      "sentences": [
+        {
+          "chunk_ref": "tx_0534",
+          "en": "If you get sick, go to the doctor.",
+          "zh_tap_only": "如果你生病了，就去看医生。",
+          "audio_asset_id": null,
+          "ipa": "ɪf ju get sɪk goʊ tu ðə dɑktɜr",
+          "cefr_ref": "A2",
+          "source_id": "tatoeba:3890969:3890966"
+        },
+        {
+          "chunk_ref": "tt_0032",
+          "en": "She got sick this weekend.",
+          "zh_tap_only": "她周末病倒了。",
+          "audio_asset_id": "aud_tat_0032",
+          "ipa": "ʃi gɑt sɪk ðɪs wikend",
+          "cefr_ref": "A1",
+          "source_id": "tatoeba:2086:503111"
+        },
+        {
+          "chunk_ref": "tt_0061",
+          "en": "She values health above wealth.",
+          "zh_tap_only": "她觉得健康比财富重要。",
+          "audio_asset_id": "aud_tat_0061",
+          "ipa": "ʃi væljuz helθ əbəv welθ",
+          "cefr_ref": "A2",
+          "source_id": "tatoeba:308676:433899"
+        },
+        {
+          "chunk_ref": "tx_0116",
+          "en": "We're all tired.",
+          "zh_tap_only": "我们都累了。",
+          "audio_asset_id": null,
+          "ipa": "wir ɔl taɪɜrd",
+          "cefr_ref": "A1",
+          "source_id": "tatoeba:4502663:378956"
+        }
+      ]
+    },
+    {
+      "origin": "open_corpus",
+      "license": "CC-BY-2.0-FR",
+      "source_id": "tatoeba:9419746,1751921,26447,241192",
+      "attribution": "Tatoeba contributors (tatoeba.org)",
+      "review_status": "corpus_screened",
+      "ai_generated_flag": false,
+      "id": "st_hobbies",
+      "title": "Hobbies · 喜欢做的事",
+      "age_band": "9-12 岁",
+      "cefr_ref": "A1",
+      "domain": "study",
+      "sentences": [
+        {
+          "chunk_ref": "tx_0004",
+          "en": "I have read some books.",
+          "zh_tap_only": "我看了一些书。",
+          "audio_asset_id": null,
+          "ipa": "aɪ hæv red səm bʊks",
+          "cefr_ref": "A1",
+          "source_id": "tatoeba:9419746:9423561"
+        },
+        {
+          "chunk_ref": "tx_0653",
+          "en": "He knows how to read Chinese.",
+          "zh_tap_only": "他看得懂中文。",
+          "audio_asset_id": null,
+          "ipa": "hi noʊz haʊ tu red tʃaɪniz",
+          "cefr_ref": "A1",
+          "source_id": "tatoeba:1751921:1754355"
+        },
+        {
+          "chunk_ref": "tx_0011",
+          "en": "I'd like to go to the movies.",
+          "zh_tap_only": "我想去看电影。",
+          "audio_asset_id": null,
+          "ipa": "aɪd laɪk tu goʊ tu ðə muviz",
+          "cefr_ref": "A2",
+          "source_id": "tatoeba:26447:881683"
+        },
+        {
+          "chunk_ref": "tx_0493",
+          "en": "The game will be played rain or shine.",
+          "zh_tap_only": "无论刮风还是下雨，比赛都会继续进行下去。",
+          "audio_asset_id": null,
+          "ipa": "ðə geɪm wɪl bi pleɪd reɪn ɔr ʃaɪn",
+          "cefr_ref": "A2",
+          "source_id": "tatoeba:241192:7780131"
+        }
+      ]
+    }
+  ]
+}

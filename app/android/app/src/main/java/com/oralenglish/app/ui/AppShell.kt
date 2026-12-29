@@ -26,7 +26,10 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -44,6 +47,13 @@ fun AppShell(app: OralEnglishApp) {
     var showSession by remember { mutableStateOf(false) }
     var showPairs by remember { mutableStateOf(false) }
     var showImport by remember { mutableStateOf(false) }
+    var showDictation by remember { mutableStateOf(false) }
+    var dictationInitialId by remember { mutableStateOf<String?>(null) }
+    var dictationReviewOnly by remember { mutableStateOf(false) }
+    var showStory by remember { mutableStateOf(false) }
+    var storyInitialId by remember { mutableStateOf<String?>(null) }
+    var showCourse by remember { mutableStateOf(false) }
+    var courseInitialId by remember { mutableStateOf<String?>(null) }
     var pairInitialId by remember { mutableStateOf<String?>(null) }
     var activeTaskId by remember { mutableStateOf("ck1_001") }
     var activePrompt by remember { mutableStateOf<String?>(null) }
@@ -65,7 +75,7 @@ fun AppShell(app: OralEnglishApp) {
         showPairs = true
     }
 
-    BackHandler(enabled = showSession || showImport || showPairs) {
+    BackHandler(enabled = showSession || showImport || showPairs || showDictation || showStory || showCourse) {
         if (showSession && (app.sessionController.ui.value.state == SessionState.CAPTURE ||
                     app.sessionController.ui.value.state == SessionState.ON_DEVICE_EVAL)) {
             app.sessionController.abort()
@@ -73,6 +83,9 @@ fun AppShell(app: OralEnglishApp) {
         // System back closes one layer at a time, like the on-screen buttons do.
         when {
             showSession -> { app.sessionController.noteClosed(); showSession = false }
+            showCourse -> showCourse = false
+            showStory -> showStory = false
+            showDictation -> showDictation = false
             showImport -> showImport = false
             else -> showPairs = false
         }
@@ -159,9 +172,14 @@ fun AppShell(app: OralEnglishApp) {
             when (tab) {
                 0 -> TodayScreen(app = app, onStartTask = ::openTask,
                     onOpenContent = { tab = 1 }, onOpenMinimalPairs = { openPairs() },
-                    onOpenImport = { showImport = true })
+                    onOpenImport = { showImport = true },
+                    onOpenDictation = { id, review -> dictationInitialId = id; dictationReviewOnly = review; showDictation = true },
+                    onOpenCourse = { id -> courseInitialId = id; showCourse = true })
                 1 -> LearnScreen(app = app, onStartTask = ::openTask,
-                    onOpenMinimalPairs = { openPairs(it) }, onOpenImport = { showImport = true })
+                    onOpenMinimalPairs = { openPairs(it) }, onOpenImport = { showImport = true },
+                    onOpenDictation = { id -> dictationInitialId = id; dictationReviewOnly = false; showDictation = true },
+                    onOpenStory = { id -> storyInitialId = id; showStory = true },
+                    onOpenCourse = { id -> courseInitialId = id; showCourse = true })
                 2 -> AssessmentScreen(app = app, onStartTask = ::openTask, onOpenMinimalPairs = { openPairs() })
                 3 -> ProgressScreen(app = app)
                 4 -> SettingsScreen(app = app)
@@ -169,13 +187,32 @@ fun AppShell(app: OralEnglishApp) {
         }
     }
 
+    val shadowScope = rememberCoroutineScope()
     // A practice round opened from the listening page is drawn above it; closing the round
     // (button or system back) returns the learner to the pair they were on.
     if (showPairs) {
         Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
             MinimalPairScreen(app = app, initialPairId = pairInitialId,
-                onShadow = { word, assetId -> openTask("pair_${assetId.removePrefix("aud_")}", word, assetId) },
+                onShadow = { word, assetId ->
+                    shadowScope.launch(kotlinx.coroutines.Dispatchers.IO) {
+                        val ref = assetId ?: app.importedContent.syntheticReference(word)
+                        withContext(kotlinx.coroutines.Dispatchers.Main) {
+                            val key = ref?.removePrefix("aud_") ?: word.hashCode().toString()
+                            openTask("pair_$key", word, ref)
+                        }
+                    }
+                },
                 onClose = { showPairs = false })
+        }
+    }
+    if (showCourse) {
+        Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
+            CourseScreen(app = app, initialId = courseInitialId,
+                overlayActive = showSession || showDictation || showStory,
+                onStartTask = { id, text, ref, instruction -> openTask(id, text, ref, instruction) },
+                onOpenDictation = { id -> dictationInitialId = id; dictationReviewOnly = false; showDictation = true },
+                onOpenStory = { id -> storyInitialId = id; showStory = true },
+                onClose = { showCourse = false })
         }
     }
     if (showImport) {
@@ -185,6 +222,20 @@ fun AppShell(app: OralEnglishApp) {
                 onStartTask = { id, text, ref -> openTask(id, text, ref) },
                 onClose = { showImport = false }
             )
+        }
+    }
+    if (showDictation) {
+        Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
+            DictationScreen(app = app, initialId = dictationInitialId, reviewOnly = dictationReviewOnly,
+                onStartTask = { id, text, ref, instruction -> openTask(id, text, ref, instruction) },
+                onClose = { showDictation = false })
+        }
+    }
+    if (showStory) {
+        Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
+            StoryScreen(app = app, initialId = storyInitialId,
+                onStartTask = { id, text, ref, instruction -> openTask(id, text, ref, instruction) },
+                onClose = { showStory = false })
         }
     }
     if (showSession) {

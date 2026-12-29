@@ -94,3 +94,12 @@ CREATE TABLE IF NOT EXISTS imported_item (
 
 CREATE INDEX IF NOT EXISTS idx_experiment_time ON experiment_event(occurred_at);
 CREATE INDEX IF NOT EXISTS idx_crash_time ON local_crash_record(occurred_at);
+
+-- Local four-stage course progress (course_id -> lead_in / model / practice / check).
+-- Stores stage completion only; no utterances, word traces or audio bytes.
+CREATE TABLE IF NOT EXISTS course_progress (
+    course_id     TEXT NOT NULL,
+    stage_key     TEXT NOT NULL,
+    completed_at  INTEGER NOT NULL,
+    PRIMARY KEY (course_id, stage_key)
+);

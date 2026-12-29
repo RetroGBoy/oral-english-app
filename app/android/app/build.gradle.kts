@@ -14,7 +14,7 @@ plugins {
 // Single source of truth: copy platform-neutral contracts from app/core into assets/core.
 val coreSpecDir = file("${project.projectDir}/../../core")
 val contentDir = file("${project.projectDir}/../../../content")
-val contentVersions = listOf("0.1", "0.2", "1.0")
+val contentVersions = listOf("0.1", "0.2", "1.0", "2.0", "2.1")
 
 tasks.register<Copy>("syncCoreContracts") {
     val outDir = layout.buildDirectory.dir("generated/assets/core")
@@ -40,10 +40,24 @@ tasks.register<Copy>("syncContentAssets") {
         from(File(contentDir, "prompts/prompt_seed_v$ver.json")) { into("prompts") }
         val pairsName = if (ver == "0.1") "minimal_pairs_v0.1.json" else "minimal_pairs_v$ver.json"
         from(File(contentDir, "minimal_pairs/$pairsName")) { into("minimal_pairs") }
-        val audioDir = if (ver == "0.1") "audio" else "audio/v$ver"
+        // v2.1 adds dictation/story/course layers on top of the identical v2.0 audio assets.
+        for (extra in listOf(
+            "dictation/dictation_seed_v$ver.json",
+            "stories/story_seed_v$ver.json",
+            "courses/course_seed_v$ver.json"
+        )) {
+            val f = File(contentDir, extra)
+            if (f.isFile) from(f) { into(extra.substringBefore("/")) }
+        }
+        val audioDir = when (ver) {
+            "0.1" -> "audio"
+            "2.1" -> "audio/v2.0"
+            else -> "audio/v$ver"
+        }
         // v0.1 lives at the audio root; never re-bundle the nested v0.2/v1.0 folders under it.
         from(fileTree(File(contentDir, audioDir)) { if (ver == "0.1") exclude("v*/**") }) { into("audio/$ver") }
     }
+    from(File(contentDir, "NOTICE.txt")) { into("") }
     into(outDir)
 }
 
@@ -78,10 +92,10 @@ tasks.register<Copy>("syncAsrAssets") {
 // - versionCode: yyyyMMdd * 100 + seq, strictly increasing across days and same-day releases
 // Both can be fixed from the command line for reproducible builds:
 //   -PversionBase=1.0.0 -PbuildDate=20261227 -PversionSeq=1
-val versionBase: String = (project.findProperty("versionBase") as String?) ?: "2.0.0"
+val versionBase: String = (project.findProperty("versionBase") as String?) ?: "2.1.0"
 val zone = ZoneId.of("Asia/Shanghai")
 val buildDate: String = (project.findProperty("buildDate") as String?) ?: LocalDate.now(zone).format(DateTimeFormatter.BASIC_ISO_DATE)
-val versionSeq: Int = ((project.findProperty("versionSeq") as String?) ?: "2").toInt()
+val versionSeq: Int = ((project.findProperty("versionSeq") as String?) ?: "5").toInt()
 require(versionBase.matches(Regex("\\d+\\.\\d+\\.\\d+"))) { "versionBase must be major.minor.patch" }
 require(buildDate.matches(Regex("\\d{8}"))) { "buildDate must be yyyyMMdd" }
 require(versionSeq in 1..99) { "versionSeq must be between 1 and 99" }
@@ -91,7 +105,8 @@ val fusedVersionName = "$versionBase-$buildDate.$versionSeq"
 val fusedVersionCode = buildDate.toInt() * 100 + versionSeq
 require(fusedVersionCode < 2_100_000_000) { "versionCode exceeds the Play limit" }
 val updateManifestUrl: String = (project.findProperty("updateManifestUrl") as String?)
-    ?: System.getenv("ORAL_ENGLISH_UPDATE_URL") ?: ""
+    ?: System.getenv("ORAL_ENGLISH_UPDATE_URL")
+    ?: "https://raw.githubusercontent.com/RetroGBoy/oral-english-app/main/update.json"
 
 android {
     namespace = "com.oralenglish.app"
@@ -108,16 +123,6 @@ android {
         buildConfigField("int", "VERSION_SEQ", "$versionSeq")
         buildConfigField("String", "UPDATE_MANIFEST_URL", "\"$updateManifestUrl\"")
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-        ndk {
-            // x86_64 is needed only so the recognizer can be exercised on an emulator;
-            // release builds ship the two architectures real phones use.
-            val releaseBuild = gradle.startParameter.taskNames.any { it.contains("Release", ignoreCase = true) }
-            abiFilters += when {
-                !releaseBuild -> listOf("arm64-v8a", "armeabi-v7a", "x86_64")
-                project.hasProperty("emuRelease") -> listOf("arm64-v8a", "armeabi-v7a", "x86_64")
-                else -> listOf("arm64-v8a", "armeabi-v7a")
-            }
-        }
     }
 
     buildFeatures {
@@ -148,7 +153,17 @@ android {
         }
     }
     buildTypes {
+        getByName("debug") {
+            // x86_64 is needed for emulator QA; configure per build type rather than inspecting
+            // task names, which are unreliable in combined debug+release builds.
+            ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64") }
+        }
         getByName("release") {
+            // Release ships the two architectures real phones use; -PemuRelease opts into x86_64.
+            ndk {
+                abiFilters += listOf("arm64-v8a", "armeabi-v7a") +
+                    (if (project.hasProperty("emuRelease")) listOf("x86_64") else emptyList())
+            }
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")

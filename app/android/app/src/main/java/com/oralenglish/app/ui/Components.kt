@@ -95,7 +95,7 @@ fun VisualHammer(
                 val x = (8f + i * 5f) * u
                 drawLine(
                     tint.copy(alpha = alpha),
-                    Offset(x, (cy - h / 2) * u), Offset(x, (cy + h / 2) * u),
+                    Offset(x, cy - (h / 2) * u), Offset(x, cy + (h / 2) * u),
                     stroke, StrokeCap.Round
                 )
             }

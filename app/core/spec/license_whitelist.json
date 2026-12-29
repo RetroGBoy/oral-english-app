@@ -1,6 +1,6 @@
 {
-  "version": "1.0.0",
-  "policy": "ZELD: zero external content copyright, zero procurement, zero human voice recording, zero voice cloning. Only permissive licenses entering main bundle; copyleft limited to build-time or isolated processes.",
+  "version": "2.0.0",
+  "policy": "Open-permissive corpus policy: zero unlicensed content, zero procurement, zero voice cloning. Only CC0/CC BY/BSD/MIT/Apache corpora and recordings enter the main bundle; every asset carries per-item provenance and attribution. NC/ND/SA and Tatoeba-only audio are excluded.",
   "components": [
     {"id": "kokoro-82m", "role": "offline TTS build-time synthesis", "license": "Apache-2.0", "notes": "upstream training-data attributions (CC BY 3.0/4.0) must be verified in M0; non-specific-voiceprint audit required"},
     {"id": "piper-voices-cc0", "role": "fallback TTS voices", "license": "CC0-1.0 / Public Domain", "notes": "verify each voice card individually"},
@@ -11,8 +11,12 @@
     {"id": "ipa-chart", "role": "IPA symbol chart only", "license": "CC BY-SA 4.0", "notes": "isolated to symbol chart; SA must not contaminate product"},
     {"id": "lucide", "role": "UI icons", "license": "ISC", "notes": "keep LICENSE"},
     {"id": "tabler-icons", "role": "UI icons", "license": "MIT", "notes": "keep LICENSE"},
-    {"id": "simple-icons", "role": "brand icons", "license": "CC0-1.0", "notes": "trademark check separately"}
+    {"id": "simple-icons", "role": "brand icons", "license": "CC0-1.0", "notes": "trademark check separately"},
+    {"id": "tatoeba-corpus", "role": "open English-Chinese sentence pairs (v2.0)", "license": "CC0-1.0 / CC-BY-2.0-FR", "notes": "attribute Tatoeba contributors; per-sentence IDs stored in chunk_seed_v2.0.json"},
+    {"id": "tatoeba-human-audio", "role": "open CC BY 4.0 native speaker recordings (v2.0)", "license": "CC-BY-4.0 / CC0-1.0", "notes": "per-clip speaker + attribution URL stored in audio_manifest.json; NC/ND/Tatoeba-only audio excluded"},
+    {"id": "librispeech-dev-clean", "role": "open read-speech recordings (v2.0)", "license": "CC-BY-4.0", "notes": "attribute LibriSpeech / LibriVox readers; OpenSLR 12"},
+    {"id": "wordfreq", "role": "build-time Zipf frequency grading (v2.0)", "license": "Apache-2.0", "notes": "algorithm only; no corpus text redistributed"}
   ],
-  "excluded_from_main_bundle": ["GPL-3.0", "AGPL-3.0", "CC BY-NC", "CC BY-SA (except isolated IPA chart)"],
+  "excluded_from_main_bundle": ["GPL-3.0", "AGPL-3.0", "CC BY-NC", "CC BY-ND", "CC BY-SA (except isolated IPA chart)", "CC BY-NC-ND", "Tatoeba-only audio"],
   "build_time_only": ["piper1-gpl", "espeak-ng (GPL-3.0)"]
 }

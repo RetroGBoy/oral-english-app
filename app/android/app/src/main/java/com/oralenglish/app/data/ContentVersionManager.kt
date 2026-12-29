@@ -10,14 +10,15 @@ import org.json.JSONObject
  */
 class ContentVersionManager(private val context: Context) {
     companion object {
-        val VERSIONS = listOf("1.0", "0.2", "0.1")
+        val VERSIONS = listOf("2.1", "2.0", "1.0", "0.2", "0.1")
+        const val DEFAULT_VERSION = "2.1"
         const val PREF = "content_version"
         private val REQUIRED_KEYS = setOf("origin", "source_id", "license", "review_status", "ai_generated_flag")
     }
 
     private val prefs = context.getSharedPreferences(PREF, Context.MODE_PRIVATE)
 
-    fun activeVersion(): String = prefs.getString("active", "1.0") ?: "1.0"
+    fun activeVersion(): String = prefs.getString("active", DEFAULT_VERSION) ?: DEFAULT_VERSION
 
     fun selectVersion(version: String): Boolean {
         if (version !in VERSIONS) return false
@@ -68,8 +69,9 @@ class ContentVersionManager(private val context: Context) {
                 val o = items.getJSONObject(i)
                 val missing = REQUIRED_KEYS - (0 until o.length()).mapNotNull { k -> o.keys().next() }.toSet()
                 if (missing.isNotEmpty()) return ImportCheck(false, "第 ${i + 1} 条缺少溯源字段 $missing", i + 1)
-                if (o.getString("origin") != "self_authored") return ImportCheck(false, "第 ${i + 1} 条非自产内容", i + 1)
-                if (!o.optBoolean("ai_generated_flag")) return ImportCheck(false, "第 ${i + 1} 条缺少 AI 标识", i + 1)
+                if (!ContentProvenance.validate(o)) {
+                    return ImportCheck(false, "第 ${i + 1} 条来源或许可不在允许范围", i + 1)
+                }
                 val text = o.toString()
                 if (forbiddenTerms.any { term -> term.isNotBlank() && text.contains(term.trim()) }) {
                     return ImportCheck(false, "第 ${i + 1} 条含禁用宣称文案", i + 1)

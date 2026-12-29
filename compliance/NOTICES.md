@@ -1,6 +1,6 @@
 # NOTICES — 开源组件许可与署名台账
 
-> 由 `app/core/scripts/sbom_notice.py` 自动生成，勿手工编辑；零外部内容版权、零采购、零真人声源。
+> 由 `app/core/scripts/sbom_notice.py` 自动生成，勿手工编辑；仅收录白名单开放许可内容，逐件署名，零未授权素材、零采购、零声音克隆。
 
 | 组件 | 用途 | 许可 | 义务与备注 |
 |---|---|---|---|
@@ -14,10 +14,14 @@
 | lucide | UI icons | ISC | keep LICENSE |
 | tabler-icons | UI icons | MIT | keep LICENSE |
 | simple-icons | brand icons | CC0-1.0 | trademark check separately |
+| tatoeba-corpus | open English-Chinese sentence pairs (v2.0) | CC0-1.0 / CC-BY-2.0-FR | attribute Tatoeba contributors; per-sentence IDs stored in chunk_seed_v2.0.json |
+| tatoeba-human-audio | open CC BY 4.0 native speaker recordings (v2.0) | CC-BY-4.0 / CC0-1.0 | per-clip speaker + attribution URL stored in audio_manifest.json; NC/ND/Tatoeba-only audio excluded |
+| librispeech-dev-clean | open read-speech recordings (v2.0) | CC-BY-4.0 | attribute LibriSpeech / LibriVox readers; OpenSLR 12 |
+| wordfreq | build-time Zipf frequency grading (v2.0) | Apache-2.0 | algorithm only; no corpus text redistributed |
 
 ## 明确排除进主包的许可
 
-GPL-3.0, AGPL-3.0, CC BY-NC, CC BY-SA (except isolated IPA chart)
+GPL-3.0, AGPL-3.0, CC BY-NC, CC BY-ND, CC BY-SA (except isolated IPA chart), CC BY-NC-ND, Tatoeba-only audio
 
 ## 仅构建期 / 独立进程
 

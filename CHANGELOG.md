@@ -1,5 +1,52 @@
 # 变更日志（Changelog）
 
+## 2.1.0-20261229.5 · 2026-12-29 · 发布候选与课程进度同步修复
+
+- 修复从跟读或听写返回课程页时阶段进度不自动刷新的问题：覆盖层关闭与生命周期恢复均触发学习证据同步，`course_progress` 完成后立即重组界面（`CourseScreen`、`AppShell`）。
+- 修复合并执行 `assembleDebug` + `assembleRelease` 时 debug 包误丢 x86_64 原生库的问题：改为按构建类型配置 ABI（debug 三架构含模拟器，release 仅真机两架构，`-PemuRelease` 可覆盖）。
+- 应用内 OTA 默认更新源指向仓库 `update.json`（HTTPS 清单、SHA-256 与签名证书校验）；发布包版本融合当日日期 `2.1.0-20261229.5`（`versionCode=2026122905`）。
+- 全量自动化复核：JVM 70 项、Python 40 项、契约与禁用词扫描、`lintVitalRelease`、debug/签名 release 构建及 `apksigner` 验签全部通过。
+
+## 2.1.0-20261228.4 · 2026-12-28 · 听写卡片、分龄双语故事与四阶段课程路径
+
+在 v2.0 真实开放语料底座上补齐「听 → 排 → 核 → 说」的学习层次，全部端侧离线，不引入云端大模型或在线语音依赖。详见 `docs/26_PRODUCT_REDESIGN.md` 第 9 节。
+
+### 1. 端侧听写卡片与词卡复习（借鉴 OpenLingo 题型，保留本机更强的 DSR 调度）
+- 新增 `DictationEvaluator`：复用逐词对齐，给出 0–100 准确度、逐词 ✓/≈/× 判定、错词列表、拼错与漏词区分，并映射到 0–4 DSR 质量分。
+- 新增 `DictationScreen`：听示范音 → 点词块排句 → 核对 → 点错词单独复听 → 跟读这句；结果写入 `dsr_state`，到期听写卡自动回到「今日」复习，不污染口语能力证据样本。
+- v2.1 内容包新增 **64 张听写卡**（39 张配 CC BY 4.0 真人录音，其余端侧语音兜底），词块含目标词与 2 个干扰词，儿童友好过滤，中文释义统一简体。
+
+### 2. 分龄双语小故事（借鉴 StoryCraft 的分龄双语结构，零在线绘图与零虚构剧情）
+- v2.1 新增 **12 篇主题双语故事**（3–5 / 6–8 / 9–12 岁），由真实 Tatoeba 英中对照句按主题与难度组篇；每句保留上游句 ID、许可与中文人工对应翻译，标题为主题标签而非编造剧情。
+- 新增 `StoryScreen`：逐句听音、点选显示中文、音标要点、逐句进入跟读评分，默认隐藏中文直到点选。
+
+### 3. 四阶段本地课程路径（借鉴 OpenMAIC 的导入→讲解→练习→小测节奏）
+- v2.1 新增 **12 门四阶段课程**：导入（主题词听读）→ 示范（听音跟读）→ 练习（听写核对）→ 小测（独立跟读），每条都引用已校验的语料/听写/故事 ID。
+- DB-L 升至 v4，追加 `course_progress` 表；标准范式的完成进度由真实学习证据（跟读评分、听写核对）触发，听音类阶段提供显式完成确认。
+- 新增 `CourseScreen`，「今日」与「内容」页均提供入口；旧版本 v2.0 / v1.0 / v0.2 / v0.1 保持可回滚。
+
+### 开源资源核查与边界
+- 逐仓库核实 GitHub 实况：OpenMAIC 49,481★ MIT、DeepTutor 69,524★ Apache-2.0 属实；VisualLearning.Skill 337★、Math-To-Manim 3,477★、StoryCraft 415★、OpenLingo 407★，星数被文案显著夸大。
+- 前两者及后四者均为服务端 Web/Python 平台、依赖云端 LLM/API，仅吸收可离线落地的交互结构与题型设计；云端陪练、语音克隆、在线 TTS/STT 与 3D 动画均不进主包，保持零上传与儿童隐私契约。
+
+## 2.0.0-20261228.3 · 2026-12-28 · 开放语料内容库与逐词音标纠错
+
+用真实开放许可语料替换自编例句作为学习主体，详见 `docs/26_PRODUCT_REDESIGN.md` 第 8 节与 `content/OPEN_SOURCES.md`。
+
+### 内容资源库
+- v2.0 内容包共 **1,060 条真实语料跟读句**：80 条 Tatoeba CC BY 4.0 真人录音 + 220 条 LibriSpeech dev-clean（CC BY 4.0）真人录音 + 760 条 Tatoeba 英中对照句（本机语音即时合成示范音）。
+- 348 段随包音频（300 段真人录音 + 沿用 48 段最小对立词音），28 MB；中文释义经开源繁简工具规范为简体，仅点选后显示。
+- 按 wordfreq Zipf 词频与句长客观分级 A1–B2，按词表归类 11 个题材域；31 个情境、28 张题卡、35 组最小对立对。
+- 每条句含上游句 ID、许可、署名；每段真人录音含音频 ID、许可与朗读者署名链接。严格排除 NC / ND / SA / 仅限站内音频，命中 VOA 等版权标签的句子直接剔除。
+- 新增可复现管线 `pipeline/fetch_open_corpus.sh`（逐文件 SHA-256 校验）、`pipeline/build_open_corpus.py` 与 `pipeline/generate_notice.py`；`license_whitelist.json`、`compliance/NOTICES.md` 同步更新，300 条真人录音逐条署名随 `assets/content/NOTICE.txt` 打包进 APK。
+
+### 功能优化
+- `ContentRepository` / `ContentVersionManager` 改为来源与许可白名单校验（`open_corpus` / `public_domain` / `self_authored`），不再把真实语料误拒为「非自产」。
+- 引入 CMUdict（BSD-3-Clause）逐词 IPA 与难点音素提示：内容页可查看「音标与要点」；跟读评分时只针对读错的词给出咬舌音、长短元音、卷舌音等具体改法（`HybridEval.refineCorrections`）。
+- 无打包录音的句子在点击示范音或开始跟读时由本机英语语音即时合成，并作为内存参考进入声学比对链路；最小对立词卡同样支持本机语音兜底。
+- 版本默认升至 `2.0.0-20261227.3`（`versionCode=2026122703`），v1.0 / v0.2 / v0.1 保留可回滚。
+- 签名密钥已持久化到沙箱受控目录供后续版本复用；由于上一版临时密钥未保留，从 `2.0.0-20261227.2` 通过 OTA 升级到本版时会因签名证书校验被拒，需全新安装一次，之后版本的 OTA 身份保持一致。
+
 ## 2.0.0-20261227.2 · 2026-12-27 · 发音纠错闭环与内容导入（产品架构重构）
 
 按产品经理视角重设功能框架与目标，详见 `docs/26_PRODUCT_REDESIGN.md`；同步更新 `docs/01_PRD.md`、`docs/02_IA_NAVIGATION.md`、`requirements/SRS-03_SESSION_EVAL.md`。

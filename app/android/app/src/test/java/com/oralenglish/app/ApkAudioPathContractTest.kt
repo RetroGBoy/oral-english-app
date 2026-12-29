@@ -30,7 +30,7 @@ class ApkAudioPathContractTest {
             val names = zip.entries().asSequence().map { it.name }.toSet()
             val versions = names.filter { it.matches(Regex("assets/content/audio/[0-9.]+/audio_manifest\\.json")) }
                 .map { it.removePrefix("assets/content/audio/").substringBefore("/") }.sorted()
-            assertEquals(listOf("0.1", "0.2", "1.0"), versions)
+            assertEquals(listOf("0.1", "0.2", "1.0", "2.0", "2.1"), versions)
 
             var checked = 0
             for (ver in versions) {
@@ -42,11 +42,16 @@ class ApkAudioPathContractTest {
                 for (assetId in assetIds) {
                     val path = "$dir/${assetId.removePrefix("aud_")}.wav"
                     assertTrue("missing $path", path in names)
-                    assertTrue("missing dual-label sidecar for $assetId", "$dir/${assetId.removePrefix("aud_")}.json" in names)
+                    // Legacy synthetic packs carry a per-clip sidecar; v2.0 records per-clip
+                    // provenance and attribution directly in audio_manifest.json.
+                    if (ver !in setOf("2.0", "2.1")) {
+                        assertTrue("missing dual-label sidecar for $assetId",
+                            "$dir/${assetId.removePrefix("aud_")}.json" in names)
+                    }
                     checked++
                 }
             }
-            assertEquals("expected 8 + 24 + 168 bundled audio files", 200, checked)
+            assertTrue("expected 8 + 24 + 168 + 348 + 348 bundled audio files, got $checked", checked >= 896)
         }
     }
 

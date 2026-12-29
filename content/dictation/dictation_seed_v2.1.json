@@ -1,0 +1,2243 @@
+{
+  "version": "2.1",
+  "items": [
+    {
+      "origin": "open_corpus",
+      "source_id": "tatoeba:60846:336621",
+      "license": "CC-BY-2.0-FR",
+      "attribution": "Tatoeba contributors (tatoeba.org)",
+      "review_status": "corpus_screened",
+      "ai_generated_flag": false,
+      "id": "dic_0001",
+      "chunk_ref": "tt_0014",
+      "en": "This textbook is written in simple English.",
+      "zh_tap_only": "这本教科书是用简单的英语写的。",
+      "cefr_ref": "A2",
+      "domain": "study",
+      "audio_asset_id": "aud_tat_0014",
+      "ipa": "ðɪs tekstbʊk ɪz rɪtən ɪn sɪmpəl ɪŋglɪʃ",
+      "word_cues": {
+        "textbook": "前中元音 /e/：开口小于 /æ/，下巴放松。",
+        "written": "卷舌近音 /r/：舌尖向后卷起但不碰上颚，不要读成 /l/。",
+        "simple": "短元音 /ɪ/：短促放松，不要拖成长音 /iː/。",
+        "english": "短元音 /ɪ/：短促放松，不要拖成长音 /iː/。"
+      },
+      "word_bank": [
+        "simple",
+        "is",
+        "English",
+        "that",
+        "textbook",
+        "don't",
+        "This",
+        "written",
+        "in"
+      ],
+      "focus_words": [
+        "textbook",
+        "english",
+        "written"
+      ]
+    },
+    {
+      "origin": "open_corpus",
+      "source_id": "tatoeba:288206:876725",
+      "license": "CC-BY-2.0-FR",
+      "attribution": "Tatoeba contributors (tatoeba.org)",
+      "review_status": "corpus_screened",
+      "ai_generated_flag": false,
+      "id": "dic_0002",
+      "chunk_ref": "tt_0037",
+      "en": "He lives by himself in the woods.",
+      "zh_tap_only": "他独自住在森林里。",
+      "cefr_ref": "A2",
+      "domain": "general",
+      "audio_asset_id": "aud_tat_0037",
+      "ipa": "hi lɪvz baɪ hɪmself ɪn ðə wʊdz",
+      "word_cues": {
+        "lives": "舌边音 /l/：舌尖抵住上齿龈，尾音不要含糊吞掉。",
+        "himself": "短元音 /ɪ/：短促放松，不要拖成长音 /iː/。",
+        "woods": "短元音 /ʊ/：短促收圆，不要拖成长音 /uː/。"
+      },
+      "word_bank": [
+        "tea",
+        "the",
+        "himself",
+        "in",
+        "letter",
+        "lives",
+        "He",
+        "woods",
+        "by"
+      ],
+      "focus_words": [
+        "himself",
+        "lives",
+        "woods"
+      ]
+    },
+    {
+      "origin": "open_corpus",
+      "source_id": "tatoeba:466562:469523",
+      "license": "CC-BY-2.0-FR",
+      "attribution": "Tatoeba contributors (tatoeba.org)",
+      "review_status": "corpus_screened",
+      "ai_generated_flag": false,
+      "id": "dic_0003",
+      "chunk_ref": "tt_0078",
+      "en": "He doesn't have a job. He's retired.",
+      "zh_tap_only": "他没有工作，他退休了。",
+      "cefr_ref": "A2",
+      "domain": "work",
+      "audio_asset_id": "aud_tat_0078",
+      "ipa": "hi dəzənt hæv ə dʒɑb hiz rɪtaɪrd",
+      "word_cues": {
+        "he's": "长元音 /iː/：舌位高前、肌肉略紧张，保持长度。",
+        "retired": "卷舌近音 /r/：舌尖向后卷起但不碰上颚，不要读成 /l/。"
+      },
+      "word_bank": [
+        "a",
+        "He",
+        "job",
+        "He's",
+        "have",
+        "doesn't",
+        "english",
+        "retired",
+        "letter"
+      ],
+      "focus_words": [
+        "doesn't",
+        "retired",
+        "have"
+      ]
+    },
+    {
+      "origin": "open_corpus",
+      "source_id": "tatoeba:3772724:13971950",
+      "license": "CC-BY-2.0-FR",
+      "attribution": "Tatoeba contributors (tatoeba.org)",
+      "review_status": "corpus_screened",
+      "ai_generated_flag": false,
+      "id": "dic_0004",
+      "chunk_ref": "tt_0028",
+      "en": "The dog sleeps.",
+      "zh_tap_only": "狗狗睡着了。",
+      "cefr_ref": "A2",
+      "domain": "general",
+      "audio_asset_id": "aud_tat_0028",
+      "ipa": "ðə dɔg slips",
+      "word_cues": {
+        "dog": "后圆唇元音 /ɔː/：口圆而张开，舌位靠后。",
+        "sleeps": "舌边音 /l/：舌尖抵住上齿龈，尾音不要含糊吞掉。"
+      },
+      "word_bank": [
+        "The",
+        "camera",
+        "dog",
+        "you",
+        "sleeps"
+      ],
+      "focus_words": [
+        "sleeps",
+        "dog",
+        "the"
+      ]
+    },
+    {
+      "origin": "open_corpus",
+      "source_id": "tatoeba:258460:917986",
+      "license": "CC-BY-2.0-FR",
+      "attribution": "Tatoeba contributors (tatoeba.org)",
+      "review_status": "corpus_screened",
+      "ai_generated_flag": false,
+      "id": "dic_0005",
+      "chunk_ref": "tt_0024",
+      "en": "I am not writing a letter.",
+      "zh_tap_only": "我没在写信。",
+      "cefr_ref": "A1",
+      "domain": "general",
+      "audio_asset_id": "aud_tat_0024",
+      "ipa": "aɪ æm nɑt raɪtɪŋ ə letɜr",
+      "word_cues": {
+        "writing": "卷舌近音 /r/：舌尖向后卷起但不碰上颚，不要读成 /l/。",
+        "letter": "舌边音 /l/：舌尖抵住上齿龈，尾音不要含糊吞掉。"
+      },
+      "word_bank": [
+        "am",
+        "with",
+        "I",
+        "letter",
+        "writing",
+        "didn't",
+        "not",
+        "a"
+      ],
+      "focus_words": [
+        "writing",
+        "letter",
+        "not"
+      ]
+    },
+    {
+      "origin": "open_corpus",
+      "source_id": "tatoeba:277505:811821",
+      "license": "CC-BY-2.0-FR",
+      "attribution": "Tatoeba contributors (tatoeba.org)",
+      "review_status": "corpus_screened",
+      "ai_generated_flag": false,
+      "id": "dic_0006",
+      "chunk_ref": "tt_0045",
+      "en": "Can you speak either Chinese or Russian?",
+      "zh_tap_only": "你会讲中文或俄语吗？",
+      "cefr_ref": "A2",
+      "domain": "social",
+      "audio_asset_id": "aud_tat_0045",
+      "ipa": "kæn ju spik iðɜr tʃaɪniz ɔr rəʃən",
+      "word_cues": {
+        "speak": "长元音 /iː/：舌位高前、肌肉略紧张，保持长度。",
+        "either": "长元音 /iː/：舌位高前、肌肉略紧张，保持长度。",
+        "chinese": "长元音 /iː/：舌位高前、肌肉略紧张，保持长度。",
+        "russian": "卷舌近音 /r/：舌尖向后卷起但不碰上颚，不要读成 /l/。"
+      },
+      "word_bank": [
+        "Chinese",
+        "you",
+        "read",
+        "speak",
+        "Can",
+        "either",
+        "your",
+        "or",
+        "Russian"
+      ],
+      "focus_words": [
+        "chinese",
+        "russian",
+        "either"
+      ]
+    },
+    {
+      "origin": "open_corpus",
+      "source_id": "tatoeba:4765232:7772140",
+      "license": "CC-BY-2.0-FR",
+      "attribution": "Tatoeba contributors (tatoeba.org)",
+      "review_status": "corpus_screened",
+      "ai_generated_flag": false,
+      "id": "dic_0007",
+      "chunk_ref": "tt_0054",
+      "en": "You should come over.",
+      "zh_tap_only": "你该过来的。",
+      "cefr_ref": "A1",
+      "domain": "general",
+      "audio_asset_id": "aud_tat_0054",
+      "ipa": "ju ʃʊd kəm oʊvɜr",
+      "word_cues": {},
+      "word_bank": [
+        "come",
+        "over",
+        "You",
+        "coffee",
+        "don't",
+        "should"
+      ],
+      "focus_words": [
+        "should",
+        "come",
+        "over"
+      ]
+    },
+    {
+      "origin": "open_corpus",
+      "source_id": "tatoeba:68501:332872",
+      "license": "CC-BY-2.0-FR",
+      "attribution": "Tatoeba contributors (tatoeba.org)",
+      "review_status": "corpus_screened",
+      "ai_generated_flag": false,
+      "id": "dic_0008",
+      "chunk_ref": "tt_0052",
+      "en": "That gray building?",
+      "zh_tap_only": "那栋灰色的大楼吗？",
+      "cefr_ref": "A2",
+      "domain": "general",
+      "audio_asset_id": "aud_tat_0052",
+      "ipa": "ðæt greɪ bɪldɪŋ",
+      "word_cues": {
+        "gray": "卷舌近音 /r/：舌尖向后卷起但不碰上颚，不要读成 /l/。",
+        "building": "短元音 /ɪ/：短促放松，不要拖成长音 /iː/。"
+      },
+      "word_bank": [
+        "building",
+        "That",
+        "gray",
+        "too",
+        "hot"
+      ],
+      "focus_words": [
+        "building",
+        "gray",
+        "that"
+      ]
+    },
+    {
+      "origin": "open_corpus",
+      "source_id": "tatoeba:256196:616132",
+      "license": "CC-BY-2.0-FR",
+      "attribution": "Tatoeba contributors (tatoeba.org)",
+      "review_status": "corpus_screened",
+      "ai_generated_flag": false,
+      "id": "dic_0009",
+      "chunk_ref": "tt_0001",
+      "en": "I wrote a letter in English.",
+      "zh_tap_only": "我用英文写了一封信。",
+      "cefr_ref": "A1",
+      "domain": "study",
+      "audio_asset_id": "aud_tat_0001",
+      "ipa": "aɪ roʊt ə letɜr ɪn ɪŋglɪʃ",
+      "word_cues": {
+        "wrote": "卷舌近音 /r/：舌尖向后卷起但不碰上颚，不要读成 /l/。",
+        "letter": "舌边音 /l/：舌尖抵住上齿龈，尾音不要含糊吞掉。",
+        "english": "短元音 /ɪ/：短促放松，不要拖成长音 /iː/。"
+      },
+      "word_bank": [
+        "letter",
+        "I",
+        "down",
+        "doctor",
+        "a",
+        "in",
+        "English",
+        "wrote"
+      ],
+      "focus_words": [
+        "english",
+        "letter",
+        "wrote"
+      ]
+    },
+    {
+      "origin": "open_corpus",
+      "source_id": "tatoeba:6058781:10189708",
+      "license": "CC-BY-2.0-FR",
+      "attribution": "Tatoeba contributors (tatoeba.org)",
+      "review_status": "corpus_screened",
+      "ai_generated_flag": false,
+      "id": "dic_0010",
+      "chunk_ref": "tt_0077",
+      "en": "North Korea is weird.",
+      "zh_tap_only": "朝鲜很奇怪。",
+      "cefr_ref": "A2",
+      "domain": "general",
+      "audio_asset_id": "aud_tat_0077",
+      "ipa": "nɔrθ kɔriə ɪz wɪrd",
+      "word_cues": {
+        "north": "后圆唇元音 /ɔː/：口圆而张开，舌位靠后。",
+        "korea": "后圆唇元音 /ɔː/：口圆而张开，舌位靠后。",
+        "weird": "短元音 /ɪ/：短促放松，不要拖成长音 /iː/。"
+      },
+      "word_bank": [
+        "is",
+        "today",
+        "Korea",
+        "North",
+        "weird",
+        "this"
+      ],
+      "focus_words": [
+        "korea",
+        "north",
+        "weird"
+      ]
+    },
+    {
+      "origin": "open_corpus",
+      "source_id": "tatoeba:281598:366850",
+      "license": "CC-BY-2.0-FR",
+      "attribution": "Tatoeba contributors (tatoeba.org)",
+      "review_status": "corpus_screened",
+      "ai_generated_flag": false,
+      "id": "dic_0011",
+      "chunk_ref": "tt_0006",
+      "en": "Japan is a beautiful country.",
+      "zh_tap_only": "日本是个美丽的国家。",
+      "cefr_ref": "A1",
+      "domain": "general",
+      "audio_asset_id": "aud_tat_0006",
+      "ipa": "dʒəpæn ɪz ə bjutəfəl kəntri",
+      "word_cues": {
+        "japan": "前低元音 /æ/：口张大、舌位靠前，和 /e/ 区分开。",
+        "beautiful": "长元音 /uː/：双唇收圆前突，保持长度。",
+        "country": "卷舌近音 /r/：舌尖向后卷起但不碰上颚，不要读成 /l/。"
+      },
+      "word_bank": [
+        "country",
+        "Japan",
+        "a",
+        "here",
+        "is",
+        "train",
+        "beautiful"
+      ],
+      "focus_words": [
+        "beautiful",
+        "country",
+        "japan"
+      ]
+    },
+    {
+      "origin": "open_corpus",
+      "source_id": "tatoeba:3099852:8742180",
+      "license": "CC-BY-2.0-FR",
+      "attribution": "Tatoeba contributors (tatoeba.org)",
+      "review_status": "corpus_screened",
+      "ai_generated_flag": false,
+      "id": "dic_0012",
+      "chunk_ref": "tt_0026",
+      "en": "He comes from France.",
+      "zh_tap_only": "他是从法国来的。",
+      "cefr_ref": "A1",
+      "domain": "general",
+      "audio_asset_id": "aud_tat_0026",
+      "ipa": "hi kəmz frəm fræns",
+      "word_cues": {
+        "france": "卷舌近音 /r/：舌尖向后卷起但不碰上颚，不要读成 /l/。"
+      },
+      "word_bank": [
+        "going",
+        "from",
+        "France",
+        "tea",
+        "comes",
+        "He"
+      ],
+      "focus_words": [
+        "france",
+        "comes",
+        "from"
+      ]
+    },
+    {
+      "origin": "open_corpus",
+      "source_id": "tatoeba:9460806:866058",
+      "license": "CC-BY-2.0-FR",
+      "attribution": "Tatoeba contributors (tatoeba.org)",
+      "review_status": "corpus_screened",
+      "ai_generated_flag": false,
+      "id": "dic_0013",
+      "chunk_ref": "tt_0027",
+      "en": "They're talking in the kitchen.",
+      "zh_tap_only": "他们正在厨房里说话。",
+      "cefr_ref": "A1",
+      "domain": "general",
+      "audio_asset_id": "aud_tat_0027",
+      "ipa": "ðer tɔkɪŋ ɪn ðə kɪtʃən",
+      "word_cues": {
+        "they're": "咬舌浊音 /ð/：舌尖轻触上齿并振动声带，不要读成 /z/。",
+        "talking": "后圆唇元音 /ɔː/：口圆而张开，舌位靠后。",
+        "kitchen": "短元音 /ɪ/：短促放松，不要拖成长音 /iː/。"
+      },
+      "word_bank": [
+        "kitchen",
+        "talking",
+        "They're",
+        "there",
+        "free",
+        "in",
+        "the"
+      ],
+      "focus_words": [
+        "kitchen",
+        "talking",
+        "they're"
+      ]
+    },
+    {
+      "origin": "open_corpus",
+      "source_id": "tatoeba:1852:502798",
+      "license": "CC-BY-2.0-FR",
+      "attribution": "Tatoeba contributors (tatoeba.org)",
+      "review_status": "corpus_screened",
+      "ai_generated_flag": false,
+      "id": "dic_0014",
+      "chunk_ref": "tt_0011",
+      "en": "What is your greatest source of inspiration?",
+      "zh_tap_only": "什么是您最大的灵感来源？",
+      "cefr_ref": "A2",
+      "domain": "general",
+      "audio_asset_id": "aud_tat_0011",
+      "ipa": "wət ɪz jɔr greɪtəst sɔrs əv ɪnspɜreɪʃən",
+      "word_cues": {
+        "greatest": "卷舌近音 /r/：舌尖向后卷起但不碰上颚，不要读成 /l/。",
+        "source": "后圆唇元音 /ɔː/：口圆而张开，舌位靠后。",
+        "inspiration": "短元音 /ɪ/：短促放松，不要拖成长音 /iː/。"
+      },
+      "word_bank": [
+        "always",
+        "have",
+        "is",
+        "of",
+        "greatest",
+        "What",
+        "inspiration",
+        "source",
+        "your"
+      ],
+      "focus_words": [
+        "inspiration",
+        "greatest",
+        "source"
+      ]
+    },
+    {
+      "origin": "open_corpus",
+      "source_id": "tatoeba:1354298:819315",
+      "license": "CC-BY-2.0-FR",
+      "attribution": "Tatoeba contributors (tatoeba.org)",
+      "review_status": "corpus_screened",
+      "ai_generated_flag": false,
+      "id": "dic_0015",
+      "chunk_ref": "tt_0039",
+      "en": "I am not a student.",
+      "zh_tap_only": "我不是学生。",
+      "cefr_ref": "A1",
+      "domain": "study",
+      "audio_asset_id": "aud_tat_0039",
+      "ipa": "aɪ æm nɑt ə studənt",
+      "word_cues": {
+        "student": "长元音 /uː/：双唇收圆前突，保持长度。"
+      },
+      "word_bank": [
+        "a",
+        "was",
+        "student",
+        "meeting",
+        "I",
+        "am",
+        "not"
+      ],
+      "focus_words": [
+        "student",
+        "not",
+        "am"
+      ]
+    },
+    {
+      "origin": "open_corpus",
+      "source_id": "tatoeba:10206318:10206418",
+      "license": "CC-BY-2.0-FR",
+      "attribution": "Tatoeba contributors (tatoeba.org)",
+      "review_status": "corpus_screened",
+      "ai_generated_flag": false,
+      "id": "dic_0016",
+      "chunk_ref": "tt_0074",
+      "en": "Non-native speakers are speakers, too.",
+      "zh_tap_only": "非母语使用者也是使用者。",
+      "cefr_ref": "A2",
+      "domain": "general",
+      "audio_asset_id": "aud_tat_0074",
+      "ipa": "nɑn neɪtɪv spikɜrz ɑr spikɜrz tu",
+      "word_cues": {
+        "native": "短元音 /ɪ/：短促放松，不要拖成长音 /iː/。",
+        "speakers": "长元音 /iː/：舌位高前、肌肉略紧张，保持长度。"
+      },
+      "word_bank": [
+        "office",
+        "tea",
+        "speakers",
+        "speakers",
+        "are",
+        "Non",
+        "native",
+        "too"
+      ],
+      "focus_words": [
+        "speakers",
+        "native",
+        "are"
+      ]
+    },
+    {
+      "origin": "open_corpus",
+      "source_id": "tatoeba:297108:469250",
+      "license": "CC-BY-2.0-FR",
+      "attribution": "Tatoeba contributors (tatoeba.org)",
+      "review_status": "corpus_screened",
+      "ai_generated_flag": false,
+      "id": "dic_0017",
+      "chunk_ref": "tt_0050",
+      "en": "He has three elder sisters.",
+      "zh_tap_only": "他有三个姐姐。",
+      "cefr_ref": "A2",
+      "domain": "general",
+      "audio_asset_id": "aud_tat_0050",
+      "ipa": "hi hæz θri eldɜr sɪstɜrz",
+      "word_cues": {
+        "three": "咬舌清音 /θ/：舌尖轻放在上下齿之间送气，不要读成 /s/。",
+        "elder": "前中元音 /e/：开口小于 /æ/，下巴放松。",
+        "sisters": "短元音 /ɪ/：短促放松，不要拖成长音 /iː/。"
+      },
+      "word_bank": [
+        "sisters",
+        "doesn't",
+        "three",
+        "He",
+        "elder",
+        "down",
+        "has"
+      ],
+      "focus_words": [
+        "sisters",
+        "elder",
+        "three"
+      ]
+    },
+    {
+      "origin": "open_corpus",
+      "source_id": "tatoeba:294042:1169097",
+      "license": "CC-BY-2.0-FR",
+      "attribution": "Tatoeba contributors (tatoeba.org)",
+      "review_status": "corpus_screened",
+      "ai_generated_flag": false,
+      "id": "dic_0018",
+      "chunk_ref": "tt_0019",
+      "en": "He is speaking English.",
+      "zh_tap_only": "他在说英语。",
+      "cefr_ref": "A1",
+      "domain": "study",
+      "audio_asset_id": "aud_tat_0019",
+      "ipa": "hi ɪz spikɪŋ ɪŋglɪʃ",
+      "word_cues": {
+        "speaking": "长元音 /iː/：舌位高前、肌肉略紧张，保持长度。",
+        "english": "短元音 /ɪ/：短促放松，不要拖成长音 /iː/。"
+      },
+      "word_bank": [
+        "English",
+        "He",
+        "is",
+        "very",
+        "speaking",
+        "three"
+      ],
+      "focus_words": [
+        "speaking",
+        "english",
+        "he"
+      ]
+    },
+    {
+      "origin": "open_corpus",
+      "source_id": "tatoeba:7763808:9928692",
+      "license": "CC-BY-2.0-FR",
+      "attribution": "Tatoeba contributors (tatoeba.org)",
+      "review_status": "corpus_screened",
+      "ai_generated_flag": false,
+      "id": "dic_0019",
+      "chunk_ref": "tt_0058",
+      "en": "Without me, you wouldn't accomplish anything.",
+      "zh_tap_only": "如果没有我，你什么也做不到。",
+      "cefr_ref": "A2",
+      "domain": "general",
+      "audio_asset_id": "aud_tat_0058",
+      "ipa": "wɪθaʊt mi ju wʊdənt əkɑmplɪʃ eniθɪŋ",
+      "word_cues": {
+        "without": "短元音 /ɪ/：短促放松，不要拖成长音 /iː/。",
+        "wouldn't": "短元音 /ʊ/：短促收圆，不要拖成长音 /uː/。",
+        "accomplish": "舌边音 /l/：舌尖抵住上齿龈，尾音不要含糊吞掉。",
+        "anything": "前中元音 /e/：开口小于 /æ/，下巴放松。"
+      },
+      "word_bank": [
+        "me",
+        "made",
+        "accomplish",
+        "anything",
+        "you",
+        "Without",
+        "our",
+        "wouldn't"
+      ],
+      "focus_words": [
+        "accomplish",
+        "anything",
+        "wouldn't"
+      ]
+    },
+    {
+      "origin": "open_corpus",
+      "source_id": "tatoeba:9996034:9992088",
+      "license": "CC-BY-2.0-FR",
+      "attribution": "Tatoeba contributors (tatoeba.org)",
+      "review_status": "corpus_screened",
+      "ai_generated_flag": false,
+      "id": "dic_0020",
+      "chunk_ref": "tt_0005",
+      "en": "He's learning German.",
+      "zh_tap_only": "他在学习德语。",
+      "cefr_ref": "A1",
+      "domain": "general",
+      "audio_asset_id": "aud_tat_0005",
+      "ipa": "hiz lɜrnɪŋ dʒɜrmən",
+      "word_cues": {
+        "he's": "长元音 /iː/：舌位高前、肌肉略紧张，保持长度。",
+        "learning": "舌边音 /l/：舌尖抵住上齿龈，尾音不要含糊吞掉。",
+        "german": "儿化元音 /ɜːr/：舌位居中并卷舌，不要漏掉卷舌。"
+      },
+      "word_bank": [
+        "sky",
+        "without",
+        "learning",
+        "German",
+        "He's"
+      ],
+      "focus_words": [
+        "learning",
+        "german",
+        "he's"
+      ]
+    },
+    {
+      "origin": "open_corpus",
+      "source_id": "tatoeba:32356:891017",
+      "license": "CC-BY-2.0-FR",
+      "attribution": "Tatoeba contributors (tatoeba.org)",
+      "review_status": "corpus_screened",
+      "ai_generated_flag": false,
+      "id": "dic_0021",
+      "chunk_ref": "tt_0075",
+      "en": "Maria takes piano lessons once a week.",
+      "zh_tap_only": "玛丽亚每周上一次钢琴课。",
+      "cefr_ref": "A2",
+      "domain": "general",
+      "audio_asset_id": "aud_tat_0075",
+      "ipa": "mɜriə teɪks piænoʊ lesənz wəns ə wik",
+      "word_cues": {
+        "maria": "儿化元音 /ɜːr/：舌位居中并卷舌，不要漏掉卷舌。",
+        "piano": "长元音 /iː/：舌位高前、肌肉略紧张，保持长度。",
+        "lessons": "舌边音 /l/：舌尖抵住上齿龈，尾音不要含糊吞掉。",
+        "week": "长元音 /iː/：舌位高前、肌肉略紧张，保持长度。"
+      },
+      "word_bank": [
+        "piano",
+        "can't",
+        "Maria",
+        "week",
+        "all",
+        "once",
+        "a",
+        "takes",
+        "lessons"
+      ],
+      "focus_words": [
+        "lessons",
+        "maria",
+        "piano"
+      ]
+    },
+    {
+      "origin": "open_corpus",
+      "source_id": "tatoeba:2364:405195",
+      "license": "CC-BY-2.0-FR",
+      "attribution": "Tatoeba contributors (tatoeba.org)",
+      "review_status": "corpus_screened",
+      "ai_generated_flag": false,
+      "id": "dic_0022",
+      "chunk_ref": "tt_0040",
+      "en": "I didn't know he drank so much.",
+      "zh_tap_only": "我不知道他喝那么多酒。",
+      "cefr_ref": "A2",
+      "domain": "general",
+      "audio_asset_id": "aud_tat_0040",
+      "ipa": "aɪ dɪdənt noʊ hi dræŋk soʊ mətʃ",
+      "word_cues": {
+        "didn't": "短元音 /ɪ/：短促放松，不要拖成长音 /iː/。",
+        "drank": "卷舌近音 /r/：舌尖向后卷起但不碰上颚，不要读成 /l/。"
+      },
+      "word_bank": [
+        "can't",
+        "I",
+        "days",
+        "didn't",
+        "he",
+        "so",
+        "know",
+        "much",
+        "drank"
+      ],
+      "focus_words": [
+        "didn't",
+        "drank",
+        "know"
+      ]
+    },
+    {
+      "origin": "open_corpus",
+      "source_id": "tatoeba:288326:426419",
+      "license": "CC-BY-2.0-FR",
+      "attribution": "Tatoeba contributors (tatoeba.org)",
+      "review_status": "corpus_screened",
+      "ai_generated_flag": false,
+      "id": "dic_0023",
+      "chunk_ref": "tt_0010",
+      "en": "He said, \"I'm from Canada.\"",
+      "zh_tap_only": "他说：“我是加拿大来的。”",
+      "cefr_ref": "A1",
+      "domain": "general",
+      "audio_asset_id": "aud_tat_0010",
+      "ipa": "hi sed aɪm frəm kænədə",
+      "word_cues": {
+        "said": "前中元音 /e/：开口小于 /æ/，下巴放松。",
+        "canada": "前低元音 /æ/：口张大、舌位靠前，和 /e/ 区分开。"
+      },
+      "word_bank": [
+        "said",
+        "from",
+        "Canada",
+        "ticket",
+        "I'm",
+        "coffee",
+        "He"
+      ],
+      "focus_words": [
+        "canada",
+        "from",
+        "said"
+      ]
+    },
+    {
+      "origin": "open_corpus",
+      "source_id": "tatoeba:17153:334888",
+      "license": "CC-BY-2.0-FR",
+      "attribution": "Tatoeba contributors (tatoeba.org)",
+      "review_status": "corpus_screened",
+      "ai_generated_flag": false,
+      "id": "dic_0024",
+      "chunk_ref": "tt_0009",
+      "en": "Your conduct is perfectly legal.",
+      "zh_tap_only": "你的行为完全合法。",
+      "cefr_ref": "A2",
+      "domain": "general",
+      "audio_asset_id": "aud_tat_0009",
+      "ipa": "jɔr kɑndəkt ɪz pɜrfəktli ligəl",
+      "word_cues": {
+        "perfectly": "儿化元音 /ɜːr/：舌位居中并卷舌，不要漏掉卷舌。",
+        "legal": "舌边音 /l/：舌尖抵住上齿龈，尾音不要含糊吞掉。"
+      },
+      "word_bank": [
+        "was",
+        "camera",
+        "conduct",
+        "perfectly",
+        "legal",
+        "Your",
+        "is"
+      ],
+      "focus_words": [
+        "perfectly",
+        "conduct",
+        "legal"
+      ]
+    },
+    {
+      "origin": "open_corpus",
+      "source_id": "tatoeba:312603:333193",
+      "license": "CC-BY-2.0-FR",
+      "attribution": "Tatoeba contributors (tatoeba.org)",
+      "review_status": "corpus_screened",
+      "ai_generated_flag": false,
+      "id": "dic_0025",
+      "chunk_ref": "tt_0062",
+      "en": "She kept crying all night long.",
+      "zh_tap_only": "她一整晚都在哭。",
+      "cefr_ref": "A1",
+      "domain": "general",
+      "audio_asset_id": "aud_tat_0062",
+      "ipa": "ʃi kept kraɪɪŋ ɔl naɪt lɔŋ",
+      "word_cues": {
+        "kept": "前中元音 /e/：开口小于 /æ/，下巴放松。",
+        "crying": "卷舌近音 /r/：舌尖向后卷起但不碰上颚，不要读成 /l/。",
+        "all": "后圆唇元音 /ɔː/：口圆而张开，舌位靠后。",
+        "long": "舌边音 /l/：舌尖抵住上齿龈，尾音不要含糊吞掉。"
+      },
+      "word_bank": [
+        "last",
+        "long",
+        "night",
+        "all",
+        "crying",
+        "She",
+        "kept",
+        "computer"
+      ],
+      "focus_words": [
+        "crying",
+        "night",
+        "kept"
+      ]
+    },
+    {
+      "origin": "open_corpus",
+      "source_id": "tatoeba:1467082:1944777",
+      "license": "CC-BY-2.0-FR",
+      "attribution": "Tatoeba contributors (tatoeba.org)",
+      "review_status": "corpus_screened",
+      "ai_generated_flag": false,
+      "id": "dic_0026",
+      "chunk_ref": "tt_0022",
+      "en": "That is a hotel.",
+      "zh_tap_only": "那是一家宾馆。",
+      "cefr_ref": "A2",
+      "domain": "travel",
+      "audio_asset_id": "aud_tat_0022",
+      "ipa": "ðæt ɪz ə hoʊtel",
+      "word_cues": {
+        "hotel": "前中元音 /e/：开口小于 /æ/，下巴放松。"
+      },
+      "word_bank": [
+        "very",
+        "That",
+        "is",
+        "hotel",
+        "mary",
+        "a"
+      ],
+      "focus_words": [
+        "hotel",
+        "that",
+        "is"
+      ]
+    },
+    {
+      "origin": "open_corpus",
+      "source_id": "tatoeba:19137:810762",
+      "license": "CC-BY-2.0-FR",
+      "attribution": "Tatoeba contributors (tatoeba.org)",
+      "review_status": "corpus_screened",
+      "ai_generated_flag": false,
+      "id": "dic_0027",
+      "chunk_ref": "tt_0035",
+      "en": "Teaching is learning.",
+      "zh_tap_only": "教学相长。",
+      "cefr_ref": "A2",
+      "domain": "general",
+      "audio_asset_id": "aud_tat_0035",
+      "ipa": "titʃɪŋ ɪz lɜrnɪŋ",
+      "word_cues": {
+        "teaching": "长元音 /iː/：舌位高前、肌肉略紧张，保持长度。",
+        "learning": "舌边音 /l/：舌尖抵住上齿龈，尾音不要含糊吞掉。"
+      },
+      "word_bank": [
+        "learning",
+        "is",
+        "buy",
+        "Teaching",
+        "can't"
+      ],
+      "focus_words": [
+        "learning",
+        "teaching",
+        "is"
+      ]
+    },
+    {
+      "origin": "open_corpus",
+      "source_id": "tatoeba:281616:542440",
+      "license": "CC-BY-2.0-FR",
+      "attribution": "Tatoeba contributors (tatoeba.org)",
+      "review_status": "corpus_screened",
+      "ai_generated_flag": false,
+      "id": "dic_0028",
+      "chunk_ref": "tt_0004",
+      "en": "Welcome to Japan.",
+      "zh_tap_only": "日本欢迎您。",
+      "cefr_ref": "A2",
+      "domain": "social",
+      "audio_asset_id": "aud_tat_0004",
+      "ipa": "welkəm tu dʒəpæn",
+      "word_cues": {
+        "welcome": "前中元音 /e/：开口小于 /æ/，下巴放松。",
+        "japan": "前低元音 /æ/：口张大、舌位靠前，和 /e/ 区分开。"
+      },
+      "word_bank": [
+        "Japan",
+        "Welcome",
+        "had",
+        "not",
+        "to"
+      ],
+      "focus_words": [
+        "welcome",
+        "japan",
+        "to"
+      ]
+    },
+    {
+      "origin": "open_corpus",
+      "source_id": "tatoeba:5509165:2035068",
+      "license": "CC-BY-2.0-FR",
+      "attribution": "Tatoeba contributors (tatoeba.org)",
+      "review_status": "corpus_screened",
+      "ai_generated_flag": false,
+      "id": "dic_0029",
+      "chunk_ref": "tt_0003",
+      "en": "There's a hole in the ceiling.",
+      "zh_tap_only": "天花板上有洞。",
+      "cefr_ref": "A2",
+      "domain": "general",
+      "audio_asset_id": "aud_tat_0003",
+      "ipa": "ðerz ə hoʊl ɪn ðə silɪŋ",
+      "word_cues": {
+        "there's": "咬舌浊音 /ð/：舌尖轻触上齿并振动声带，不要读成 /z/。",
+        "hole": "舌边音 /l/：舌尖抵住上齿龈，尾音不要含糊吞掉。",
+        "ceiling": "长元音 /iː/：舌位高前、肌肉略紧张，保持长度。"
+      },
+      "word_bank": [
+        "ceiling",
+        "hole",
+        "a",
+        "the",
+        "There's",
+        "train",
+        "in",
+        "got"
+      ],
+      "focus_words": [
+        "ceiling",
+        "there's",
+        "hole"
+      ]
+    },
+    {
+      "origin": "open_corpus",
+      "source_id": "tatoeba:1670:72",
+      "license": "CC-BY-2.0-FR",
+      "attribution": "Tatoeba contributors (tatoeba.org)",
+      "review_status": "corpus_screened",
+      "ai_generated_flag": false,
+      "id": "dic_0030",
+      "chunk_ref": "tt_0031",
+      "en": "Not wanting is the same as having.",
+      "zh_tap_only": "没有欲望就等于拥有。",
+      "cefr_ref": "A2",
+      "domain": "general",
+      "audio_asset_id": "aud_tat_0031",
+      "ipa": "nɑt wɑntɪŋ ɪz ðə seɪm æz hævɪŋ",
+      "word_cues": {
+        "wanting": "短元音 /ɪ/：短促放松，不要拖成长音 /iː/。",
+        "having": "前低元音 /æ/：口张大、舌位靠前，和 /e/ 区分开。"
+      },
+      "word_bank": [
+        "should",
+        "having",
+        "why",
+        "the",
+        "same",
+        "is",
+        "wanting",
+        "Not",
+        "as"
+      ],
+      "focus_words": [
+        "wanting",
+        "having",
+        "same"
+      ]
+    },
+    {
+      "origin": "open_corpus",
+      "source_id": "tatoeba:1879760:2694207",
+      "license": "CC-BY-2.0-FR",
+      "attribution": "Tatoeba contributors (tatoeba.org)",
+      "review_status": "corpus_screened",
+      "ai_generated_flag": false,
+      "id": "dic_0031",
+      "chunk_ref": "tt_0007",
+      "en": "I'm from France.",
+      "zh_tap_only": "我来自法国.",
+      "cefr_ref": "A1",
+      "domain": "general",
+      "audio_asset_id": "aud_tat_0007",
+      "ipa": "aɪm frəm fræns",
+      "word_cues": {
+        "france": "卷舌近音 /r/：舌尖向后卷起但不碰上颚，不要读成 /l/。"
+      },
+      "word_bank": [
+        "France",
+        "went",
+        "from",
+        "I'm",
+        "were"
+      ],
+      "focus_words": [
+        "france",
+        "from",
+        "i'm"
+      ]
+    },
+    {
+      "origin": "open_corpus",
+      "source_id": "tatoeba:19321:7980310",
+      "license": "CC-BY-2.0-FR",
+      "attribution": "Tatoeba contributors (tatoeba.org)",
+      "review_status": "corpus_screened",
+      "ai_generated_flag": false,
+      "id": "dic_0032",
+      "chunk_ref": "tt_0025",
+      "en": "There are many old temples in Kyoto.",
+      "zh_tap_only": "京都有许多古刹。",
+      "cefr_ref": "A2",
+      "domain": "general",
+      "audio_asset_id": "aud_tat_0025",
+      "ipa": "ðer ɑr meni oʊld tempəlz ɪn kjoʊtoʊ",
+      "word_cues": {
+        "many": "前中元音 /e/：开口小于 /æ/，下巴放松。",
+        "old": "舌边音 /l/：舌尖抵住上齿龈，尾音不要含糊吞掉。",
+        "temples": "前中元音 /e/：开口小于 /æ/，下巴放松。"
+      },
+      "word_bank": [
+        "in",
+        "are",
+        "There",
+        "temples",
+        "i'll",
+        "Kyoto",
+        "many",
+        "old",
+        "rain"
+      ],
+      "focus_words": [
+        "temples",
+        "kyoto",
+        "there"
+      ]
+    },
+    {
+      "origin": "open_corpus",
+      "source_id": "tatoeba:307957:780076",
+      "license": "CC-BY-2.0-FR",
+      "attribution": "Tatoeba contributors (tatoeba.org)",
+      "review_status": "corpus_screened",
+      "ai_generated_flag": false,
+      "id": "dic_0033",
+      "chunk_ref": "tt_0008",
+      "en": "She has a husband and two daughters.",
+      "zh_tap_only": "她有丈夫和两个女儿。",
+      "cefr_ref": "A2",
+      "domain": "general",
+      "audio_asset_id": "aud_tat_0008",
+      "ipa": "ʃi hæz ə həzbənd ənd tu dɔtɜrz",
+      "word_cues": {
+        "two": "长元音 /uː/：双唇收圆前突，保持长度。",
+        "daughters": "后圆唇元音 /ɔː/：口圆而张开，舌位靠后。"
+      },
+      "word_bank": [
+        "two",
+        "has",
+        "daughters",
+        "long",
+        "coffee",
+        "and",
+        "husband",
+        "She",
+        "a"
+      ],
+      "focus_words": [
+        "daughters",
+        "husband",
+        "and"
+      ]
+    },
+    {
+      "origin": "open_corpus",
+      "source_id": "tatoeba:313443:345991",
+      "license": "CC-BY-2.0-FR",
+      "attribution": "Tatoeba contributors (tatoeba.org)",
+      "review_status": "corpus_screened",
+      "ai_generated_flag": false,
+      "id": "dic_0034",
+      "chunk_ref": "tt_0053",
+      "en": "She writes to me once a month.",
+      "zh_tap_only": "她一个月写一次信给我。",
+      "cefr_ref": "A2",
+      "domain": "general",
+      "audio_asset_id": "aud_tat_0053",
+      "ipa": "ʃi raɪts tu mi wəns ə mənθ",
+      "word_cues": {
+        "writes": "卷舌近音 /r/：舌尖向后卷起但不碰上颚，不要读成 /l/。",
+        "month": "咬舌清音 /θ/：舌尖轻放在上下齿之间送气，不要读成 /s/。"
+      },
+      "word_bank": [
+        "me",
+        "was",
+        "to",
+        "when",
+        "writes",
+        "once",
+        "She",
+        "month",
+        "a"
+      ],
+      "focus_words": [
+        "writes",
+        "month",
+        "once"
+      ]
+    },
+    {
+      "origin": "open_corpus",
+      "source_id": "tatoeba:245079:841292",
+      "license": "CC-BY-2.0-FR",
+      "attribution": "Tatoeba contributors (tatoeba.org)",
+      "review_status": "corpus_screened",
+      "ai_generated_flag": false,
+      "id": "dic_0035",
+      "chunk_ref": "tt_0079",
+      "en": "Mountains are not necessarily green.",
+      "zh_tap_only": "山不一定是绿色的。",
+      "cefr_ref": "A2",
+      "domain": "general",
+      "audio_asset_id": "aud_tat_0079",
+      "ipa": "maʊntənz ɑr nɑt nesəserəli grin",
+      "word_cues": {
+        "necessarily": "前中元音 /e/：开口小于 /æ/，下巴放松。",
+        "green": "卷舌近音 /r/：舌尖向后卷起但不碰上颚，不要读成 /l/。"
+      },
+      "word_bank": [
+        "green",
+        "not",
+        "phone",
+        "should",
+        "are",
+        "necessarily",
+        "Mountains"
+      ],
+      "focus_words": [
+        "necessarily",
+        "mountains",
+        "green"
+      ]
+    },
+    {
+      "origin": "open_corpus",
+      "source_id": "tatoeba:72205:1112850",
+      "license": "CC-BY-2.0-FR",
+      "attribution": "Tatoeba contributors (tatoeba.org)",
+      "review_status": "corpus_screened",
+      "ai_generated_flag": false,
+      "id": "dic_0036",
+      "chunk_ref": "tt_0034",
+      "en": "I like L.A. better.",
+      "zh_tap_only": "我比较喜欢洛杉矶。",
+      "cefr_ref": "A1",
+      "domain": "general",
+      "audio_asset_id": "aud_tat_0034",
+      "ipa": "aɪ laɪk el ə betɜr",
+      "word_cues": {
+        "like": "舌边音 /l/：舌尖抵住上齿龈，尾音不要含糊吞掉。",
+        "l": "前中元音 /e/：开口小于 /æ/，下巴放松。",
+        "better": "前中元音 /e/：开口小于 /æ/，下巴放松。"
+      },
+      "word_bank": [
+        "I",
+        "A",
+        "L",
+        "speak",
+        "like",
+        "better",
+        "long"
+      ],
+      "focus_words": [
+        "better",
+        "like",
+        "a"
+      ]
+    },
+    {
+      "origin": "open_corpus",
+      "source_id": "tatoeba:33780:918115",
+      "license": "CC-BY-2.0-FR",
+      "attribution": "Tatoeba contributors (tatoeba.org)",
+      "review_status": "corpus_screened",
+      "ai_generated_flag": false,
+      "id": "dic_0037",
+      "chunk_ref": "tt_0056",
+      "en": "Henry is old enough to support himself.",
+      "zh_tap_only": "亨利年纪够大足以养活自己。",
+      "cefr_ref": "A2",
+      "domain": "general",
+      "audio_asset_id": "aud_tat_0056",
+      "ipa": "henri ɪz oʊld ɪnəf tu səpɔrt hɪmself",
+      "word_cues": {
+        "henry": "前中元音 /e/：开口小于 /æ/，下巴放松。",
+        "old": "舌边音 /l/：舌尖抵住上齿龈，尾音不要含糊吞掉。",
+        "enough": "短元音 /ɪ/：短促放松，不要拖成长音 /iː/。",
+        "support": "后圆唇元音 /ɔː/：口圆而张开，舌位靠后。",
+        "himself": "短元音 /ɪ/：短促放松，不要拖成长音 /iː/。"
+      },
+      "word_bank": [
+        "old",
+        "is",
+        "Henry",
+        "very",
+        "himself",
+        "support",
+        "to",
+        "enough",
+        "where"
+      ],
+      "focus_words": [
+        "himself",
+        "support",
+        "enough"
+      ]
+    },
+    {
+      "origin": "open_corpus",
+      "source_id": "tatoeba:7646927:1228439",
+      "license": "CC-BY-2.0-FR",
+      "attribution": "Tatoeba contributors (tatoeba.org)",
+      "review_status": "corpus_screened",
+      "ai_generated_flag": false,
+      "id": "dic_0038",
+      "chunk_ref": "tt_0049",
+      "en": "He sleeps like a baby.",
+      "zh_tap_only": "他睡得像个宝贝似的。",
+      "cefr_ref": "A2",
+      "domain": "general",
+      "audio_asset_id": "aud_tat_0049",
+      "ipa": "hi slips laɪk ə beɪbi",
+      "word_cues": {
+        "sleeps": "舌边音 /l/：舌尖抵住上齿龈，尾音不要含糊吞掉。",
+        "like": "舌边音 /l/：舌尖抵住上齿龈，尾音不要含糊吞掉。",
+        "baby": "长元音 /iː/：舌位高前、肌肉略紧张，保持长度。"
+      },
+      "word_bank": [
+        "many",
+        "like",
+        "a",
+        "sleeps",
+        "baby",
+        "fish",
+        "He"
+      ],
+      "focus_words": [
+        "sleeps",
+        "baby",
+        "like"
+      ]
+    },
+    {
+      "origin": "open_corpus",
+      "source_id": "tatoeba:322076:1428130",
+      "license": "CC-BY-2.0-FR",
+      "attribution": "Tatoeba contributors (tatoeba.org)",
+      "review_status": "corpus_screened",
+      "ai_generated_flag": false,
+      "id": "dic_0039",
+      "chunk_ref": "tt_0030",
+      "en": "Choose a book carefully.",
+      "zh_tap_only": "细致地选择一本书。",
+      "cefr_ref": "A2",
+      "domain": "study",
+      "audio_asset_id": "aud_tat_0030",
+      "ipa": "tʃuz ə bʊk kerfəli",
+      "word_cues": {
+        "choose": "长元音 /uː/：双唇收圆前突，保持长度。",
+        "book": "短元音 /ʊ/：短促收圆，不要拖成长音 /uː/。",
+        "carefully": "前中元音 /e/：开口小于 /æ/，下巴放松。"
+      },
+      "word_bank": [
+        "book",
+        "over",
+        "a",
+        "carefully",
+        "Choose",
+        "computer"
+      ],
+      "focus_words": [
+        "carefully",
+        "choose",
+        "book"
+      ]
+    },
+    {
+      "origin": "open_corpus",
+      "source_id": "tatoeba:31292:346897",
+      "license": "CC-BY-2.0-FR",
+      "attribution": "Tatoeba contributors (tatoeba.org)",
+      "review_status": "corpus_screened",
+      "ai_generated_flag": false,
+      "id": "dic_0040",
+      "chunk_ref": "tx_0401",
+      "en": "Would you speak more slowly, please?",
+      "zh_tap_only": "你可以说慢一点吗？",
+      "cefr_ref": "A1",
+      "domain": "social",
+      "audio_asset_id": null,
+      "ipa": "wʊd ju spik mɔr sloʊli pliz",
+      "word_cues": {
+        "speak": "长元音 /iː/：舌位高前、肌肉略紧张，保持长度。",
+        "more": "后圆唇元音 /ɔː/：口圆而张开，舌位靠后。",
+        "slowly": "舌边音 /l/：舌尖抵住上齿龈，尾音不要含糊吞掉。",
+        "please": "舌边音 /l/：舌尖抵住上齿龈，尾音不要含糊吞掉。"
+      },
+      "word_bank": [
+        "sky",
+        "you",
+        "Would",
+        "slowly",
+        "speak",
+        "please",
+        "more",
+        "his"
+      ],
+      "focus_words": [
+        "please",
+        "slowly",
+        "speak"
+      ]
+    },
+    {
+      "origin": "open_corpus",
+      "source_id": "tatoeba:44609:385476",
+      "license": "CC-BY-2.0-FR",
+      "attribution": "Tatoeba contributors (tatoeba.org)",
+      "review_status": "corpus_screened",
+      "ai_generated_flag": false,
+      "id": "dic_0041",
+      "chunk_ref": "tx_0504",
+      "en": "The weather varies from day to day.",
+      "zh_tap_only": "天气每天都在变。",
+      "cefr_ref": "A2",
+      "domain": "weather",
+      "audio_asset_id": null,
+      "ipa": "ðə weðɜr veriz frəm deɪ tu deɪ",
+      "word_cues": {
+        "weather": "前中元音 /e/：开口小于 /æ/，下巴放松。",
+        "varies": "唇齿音 /v/：上齿轻咬下唇并振动声带，不要读成 /w/。"
+      },
+      "word_bank": [
+        "off",
+        "day",
+        "weather",
+        "varies",
+        "day",
+        "The",
+        "from",
+        "been",
+        "to"
+      ],
+      "focus_words": [
+        "weather",
+        "varies",
+        "from"
+      ]
+    },
+    {
+      "origin": "open_corpus",
+      "source_id": "tatoeba:2264384:9415400",
+      "license": "CC-BY-2.0-FR",
+      "attribution": "Tatoeba contributors (tatoeba.org)",
+      "review_status": "corpus_screened",
+      "ai_generated_flag": false,
+      "id": "dic_0042",
+      "chunk_ref": "tx_0260",
+      "en": "The coffee is all gone.",
+      "zh_tap_only": "咖啡都没了。",
+      "cefr_ref": "A1",
+      "domain": "food",
+      "audio_asset_id": null,
+      "ipa": "ðə kɑfi ɪz ɔl gɔn",
+      "word_cues": {
+        "coffee": "长元音 /iː/：舌位高前、肌肉略紧张，保持长度。",
+        "all": "后圆唇元音 /ɔː/：口圆而张开，舌位靠后。",
+        "gone": "后圆唇元音 /ɔː/：口圆而张开，舌位靠后。"
+      },
+      "word_bank": [
+        "gone",
+        "The",
+        "money",
+        "is",
+        "fish",
+        "coffee",
+        "all"
+      ],
+      "focus_words": [
+        "coffee",
+        "gone",
+        "all"
+      ]
+    },
+    {
+      "origin": "open_corpus",
+      "source_id": "tatoeba:70139:819824",
+      "license": "CC-BY-2.0-FR",
+      "attribution": "Tatoeba contributors (tatoeba.org)",
+      "review_status": "corpus_screened",
+      "ai_generated_flag": false,
+      "id": "dic_0043",
+      "chunk_ref": "tx_0186",
+      "en": "What did you do with your camera?",
+      "zh_tap_only": "你用你的照相机做了什么？",
+      "cefr_ref": "A2",
+      "domain": "tech",
+      "audio_asset_id": null,
+      "ipa": "wət dɪd ju du wɪð jɔr kæmɜrə",
+      "word_cues": {
+        "camera": "前低元音 /æ/：口张大、舌位靠前，和 /e/ 区分开。"
+      },
+      "word_bank": [
+        "camera",
+        "did",
+        "with",
+        "your",
+        "she",
+        "What",
+        "you",
+        "i'm",
+        "do"
+      ],
+      "focus_words": [
+        "camera",
+        "what",
+        "with"
+      ]
+    },
+    {
+      "origin": "open_corpus",
+      "source_id": "tatoeba:301704:431574",
+      "license": "CC-BY-2.0-FR",
+      "attribution": "Tatoeba contributors (tatoeba.org)",
+      "review_status": "corpus_screened",
+      "ai_generated_flag": false,
+      "id": "dic_0044",
+      "chunk_ref": "tx_0685",
+      "en": "He likes to work in the garden.",
+      "zh_tap_only": "他喜欢园艺。",
+      "cefr_ref": "A2",
+      "domain": "work",
+      "audio_asset_id": null,
+      "ipa": "hi laɪks tu wɜrk ɪn ðə gɑrdən",
+      "word_cues": {
+        "likes": "舌边音 /l/：舌尖抵住上齿龈，尾音不要含糊吞掉。",
+        "work": "儿化元音 /ɜːr/：舌位居中并卷舌，不要漏掉卷舌。",
+        "garden": "卷舌近音 /r/：舌尖向后卷起但不碰上颚，不要读成 /l/。"
+      },
+      "word_bank": [
+        "garden",
+        "the",
+        "work",
+        "should",
+        "likes",
+        "to",
+        "in",
+        "He",
+        "doesn't"
+      ],
+      "focus_words": [
+        "garden",
+        "likes",
+        "work"
+      ]
+    },
+    {
+      "origin": "open_corpus",
+      "source_id": "tatoeba:1639850:2199711",
+      "license": "CC-BY-2.0-FR",
+      "attribution": "Tatoeba contributors (tatoeba.org)",
+      "review_status": "corpus_screened",
+      "ai_generated_flag": false,
+      "id": "dic_0045",
+      "chunk_ref": "tx_0546",
+      "en": "Taste buds are very useful.",
+      "zh_tap_only": "味蕾很有用。",
+      "cefr_ref": "A2",
+      "domain": "food",
+      "audio_asset_id": null,
+      "ipa": "teɪst bədz ɑr veri jusfəl",
+      "word_cues": {
+        "useful": "长元音 /uː/：双唇收圆前突，保持长度。"
+      },
+      "word_bank": [
+        "Taste",
+        "very",
+        "see",
+        "useful",
+        "are",
+        "more",
+        "buds"
+      ],
+      "focus_words": [
+        "useful",
+        "taste",
+        "buds"
+      ]
+    },
+    {
+      "origin": "open_corpus",
+      "source_id": "tatoeba:778982:778980",
+      "license": "CC-BY-2.0-FR",
+      "attribution": "Tatoeba contributors (tatoeba.org)",
+      "review_status": "corpus_screened",
+      "ai_generated_flag": false,
+      "id": "dic_0046",
+      "chunk_ref": "tx_0494",
+      "en": "This website seems quite good.",
+      "zh_tap_only": "这个网站看起来不错。",
+      "cefr_ref": "A1",
+      "domain": "tech",
+      "audio_asset_id": null,
+      "ipa": "ðɪs websaɪt simz kwaɪt gʊd",
+      "word_cues": {
+        "website": "前中元音 /e/：开口小于 /æ/，下巴放松。",
+        "seems": "长元音 /iː/：舌位高前、肌肉略紧张，保持长度。",
+        "good": "短元音 /ʊ/：短促收圆，不要拖成长音 /uː/。"
+      },
+      "word_bank": [
+        "business",
+        "This",
+        "quite",
+        "good",
+        "seems",
+        "english",
+        "website"
+      ],
+      "focus_words": [
+        "website",
+        "quite",
+        "seems"
+      ]
+    },
+    {
+      "origin": "open_corpus",
+      "source_id": "tatoeba:2311504:2298232",
+      "license": "CC-BY-2.0-FR",
+      "attribution": "Tatoeba contributors (tatoeba.org)",
+      "review_status": "corpus_screened",
+      "ai_generated_flag": false,
+      "id": "dic_0047",
+      "chunk_ref": "tx_0332",
+      "en": "What did you have this evening?",
+      "zh_tap_only": "你今晚吃了什么？",
+      "cefr_ref": "A1",
+      "domain": "daily",
+      "audio_asset_id": null,
+      "ipa": "wət dɪd ju hæv ðɪs ivnɪŋ",
+      "word_cues": {
+        "evening": "长元音 /iː/：舌位高前、肌肉略紧张，保持长度。"
+      },
+      "word_bank": [
+        "has",
+        "you",
+        "over",
+        "did",
+        "What",
+        "this",
+        "have",
+        "evening"
+      ],
+      "focus_words": [
+        "evening",
+        "have",
+        "this"
+      ]
+    },
+    {
+      "origin": "open_corpus",
+      "source_id": "tatoeba:62701:836115",
+      "license": "CC-BY-2.0-FR",
+      "attribution": "Tatoeba contributors (tatoeba.org)",
+      "review_status": "corpus_screened",
+      "ai_generated_flag": false,
+      "id": "dic_0048",
+      "chunk_ref": "tx_0199",
+      "en": "Kate came home by bus.",
+      "zh_tap_only": "凯特坐公共汽车回家。",
+      "cefr_ref": "A1",
+      "domain": "travel",
+      "audio_asset_id": null,
+      "ipa": "keɪt keɪm hoʊm baɪ bəs",
+      "word_cues": {},
+      "word_bank": [
+        "came",
+        "by",
+        "home",
+        "wants",
+        "Kate",
+        "bus",
+        "house"
+      ],
+      "focus_words": [
+        "came",
+        "home",
+        "kate"
+      ]
+    },
+    {
+      "origin": "open_corpus",
+      "source_id": "tatoeba:296897:836398",
+      "license": "CC-BY-2.0-FR",
+      "attribution": "Tatoeba contributors (tatoeba.org)",
+      "review_status": "corpus_screened",
+      "ai_generated_flag": false,
+      "id": "dic_0049",
+      "chunk_ref": "tx_0222",
+      "en": "He did not eat anything yesterday.",
+      "zh_tap_only": "他昨天没有吃任何东西。",
+      "cefr_ref": "A1",
+      "domain": "daily",
+      "audio_asset_id": null,
+      "ipa": "hi dɪd nɑt it eniθɪŋ jestɜrdeɪ",
+      "word_cues": {
+        "eat": "长元音 /iː/：舌位高前、肌肉略紧张，保持长度。",
+        "anything": "前中元音 /e/：开口小于 /æ/，下巴放松。",
+        "yesterday": "前中元音 /e/：开口小于 /æ/，下巴放松。"
+      },
+      "word_bank": [
+        "did",
+        "please",
+        "He",
+        "anything",
+        "hot",
+        "eat",
+        "not",
+        "yesterday"
+      ],
+      "focus_words": [
+        "yesterday",
+        "anything",
+        "did"
+      ]
+    },
+    {
+      "origin": "open_corpus",
+      "source_id": "tatoeba:5738384:6091724",
+      "license": "CC-BY-2.0-FR",
+      "attribution": "Tatoeba contributors (tatoeba.org)",
+      "review_status": "corpus_screened",
+      "ai_generated_flag": false,
+      "id": "dic_0050",
+      "chunk_ref": "tx_0749",
+      "en": "How did your journey begin?",
+      "zh_tap_only": "你的旅行是怎么开始的？",
+      "cefr_ref": "A1",
+      "domain": "travel",
+      "audio_asset_id": null,
+      "ipa": "haʊ dɪd jɔr dʒɜrni bɪgɪn",
+      "word_cues": {
+        "journey": "儿化元音 /ɜːr/：舌位居中并卷舌，不要漏掉卷舌。",
+        "begin": "短元音 /ɪ/：短促放松，不要拖成长音 /iː/。"
+      },
+      "word_bank": [
+        "she",
+        "begin",
+        "journey",
+        "will",
+        "did",
+        "How",
+        "your"
+      ],
+      "focus_words": [
+        "journey",
+        "begin",
+        "your"
+      ]
+    },
+    {
+      "origin": "open_corpus",
+      "source_id": "tatoeba:31118:5706094",
+      "license": "CC-BY-2.0-FR",
+      "attribution": "Tatoeba contributors (tatoeba.org)",
+      "review_status": "corpus_screened",
+      "ai_generated_flag": false,
+      "id": "dic_0051",
+      "chunk_ref": "tx_0040",
+      "en": "We don't have any more bread.",
+      "zh_tap_only": "我们没面包了。",
+      "cefr_ref": "A1",
+      "domain": "food",
+      "audio_asset_id": null,
+      "ipa": "wi doʊnt hæv eni mɔr bred",
+      "word_cues": {
+        "any": "前中元音 /e/：开口小于 /æ/，下巴放松。",
+        "more": "后圆唇元音 /ɔː/：口圆而张开，舌位靠后。",
+        "bread": "卷舌近音 /r/：舌尖向后卷起但不碰上颚，不要读成 /l/。"
+      },
+      "word_bank": [
+        "bread",
+        "any",
+        "i'll",
+        "have",
+        "more",
+        "come",
+        "We",
+        "don't"
+      ],
+      "focus_words": [
+        "bread",
+        "don't",
+        "have"
+      ]
+    },
+    {
+      "origin": "open_corpus",
+      "source_id": "tatoeba:4665366:14013527",
+      "license": "CC-BY-2.0-FR",
+      "attribution": "Tatoeba contributors (tatoeba.org)",
+      "review_status": "corpus_screened",
+      "ai_generated_flag": false,
+      "id": "dic_0052",
+      "chunk_ref": "tx_0745",
+      "en": "A smile doesn't cost anything.",
+      "zh_tap_only": "笑一笑不会少一块肉。",
+      "cefr_ref": "A1",
+      "domain": "shopping",
+      "audio_asset_id": null,
+      "ipa": "ə smaɪl dəzənt kɑst eniθɪŋ",
+      "word_cues": {
+        "smile": "舌边音 /l/：舌尖抵住上齿龈，尾音不要含糊吞掉。",
+        "anything": "前中元音 /e/：开口小于 /æ/，下巴放松。"
+      },
+      "word_bank": [
+        "doesn't",
+        "down",
+        "A",
+        "anything",
+        "smile",
+        "buy",
+        "cost"
+      ],
+      "focus_words": [
+        "anything",
+        "doesn't",
+        "smile"
+      ]
+    },
+    {
+      "origin": "open_corpus",
+      "source_id": "tatoeba:1017210:2030788",
+      "license": "CC-BY-2.0-FR",
+      "attribution": "Tatoeba contributors (tatoeba.org)",
+      "review_status": "corpus_screened",
+      "ai_generated_flag": false,
+      "id": "dic_0053",
+      "chunk_ref": "tx_0158",
+      "en": "I speak English every day.",
+      "zh_tap_only": "我每天都说英语。",
+      "cefr_ref": "A1",
+      "domain": "study",
+      "audio_asset_id": null,
+      "ipa": "aɪ spik ɪŋglɪʃ evɜri deɪ",
+      "word_cues": {
+        "speak": "长元音 /iː/：舌位高前、肌肉略紧张，保持长度。",
+        "english": "短元音 /ɪ/：短促放松，不要拖成长音 /iː/。",
+        "every": "前中元音 /e/：开口小于 /æ/，下巴放松。"
+      },
+      "word_bank": [
+        "I",
+        "day",
+        "every",
+        "please",
+        "talk",
+        "speak",
+        "English"
+      ],
+      "focus_words": [
+        "english",
+        "every",
+        "speak"
+      ]
+    },
+    {
+      "origin": "open_corpus",
+      "source_id": "tatoeba:321008:835673",
+      "license": "CC-BY-2.0-FR",
+      "attribution": "Tatoeba contributors (tatoeba.org)",
+      "review_status": "corpus_screened",
+      "ai_generated_flag": false,
+      "id": "dic_0054",
+      "chunk_ref": "tx_0488",
+      "en": "Let's play basketball after school.",
+      "zh_tap_only": "让我们放学后打篮球。",
+      "cefr_ref": "A1",
+      "domain": "study",
+      "audio_asset_id": null,
+      "ipa": "lets pleɪ bæskətbɔl æftɜr skul",
+      "word_cues": {
+        "let's": "舌边音 /l/：舌尖抵住上齿龈，尾音不要含糊吞掉。",
+        "play": "舌边音 /l/：舌尖抵住上齿龈，尾音不要含糊吞掉。",
+        "basketball": "前低元音 /æ/：口张大、舌位靠前，和 /e/ 区分开。",
+        "after": "前低元音 /æ/：口张大、舌位靠前，和 /e/ 区分开。",
+        "school": "长元音 /uː/：双唇收圆前突，保持长度。"
+      },
+      "word_bank": [
+        "after",
+        "Let's",
+        "book",
+        "play",
+        "more",
+        "school",
+        "basketball"
+      ],
+      "focus_words": [
+        "basketball",
+        "school",
+        "after"
+      ]
+    },
+    {
+      "origin": "open_corpus",
+      "source_id": "tatoeba:306018:616554",
+      "license": "CC-BY-2.0-FR",
+      "attribution": "Tatoeba contributors (tatoeba.org)",
+      "review_status": "corpus_screened",
+      "ai_generated_flag": false,
+      "id": "dic_0055",
+      "chunk_ref": "tx_0606",
+      "en": "They take their meals at the hotel.",
+      "zh_tap_only": "他们在酒店吃饭。",
+      "cefr_ref": "A2",
+      "domain": "travel",
+      "audio_asset_id": null,
+      "ipa": "ðeɪ teɪk ðer milz æt ðə hoʊtel",
+      "word_cues": {
+        "meals": "长元音 /iː/：舌位高前、肌肉略紧张，保持长度。",
+        "hotel": "前中元音 /e/：开口小于 /æ/，下巴放松。"
+      },
+      "word_bank": [
+        "last",
+        "the",
+        "their",
+        "meals",
+        "at",
+        "how",
+        "hotel",
+        "They",
+        "take"
+      ],
+      "focus_words": [
+        "hotel",
+        "meals",
+        "their"
+      ]
+    },
+    {
+      "origin": "open_corpus",
+      "source_id": "tatoeba:34076:919760",
+      "license": "CC-BY-2.0-FR",
+      "attribution": "Tatoeba contributors (tatoeba.org)",
+      "review_status": "corpus_screened",
+      "ai_generated_flag": false,
+      "id": "dic_0056",
+      "chunk_ref": "tx_0500",
+      "en": "Fred followed my mother wherever she went.",
+      "zh_tap_only": "无论我母亲去哪里，弗雷德就跟着她去哪里。",
+      "cefr_ref": "A2",
+      "domain": "social",
+      "audio_asset_id": null,
+      "ipa": "fred fɑloʊd maɪ məðɜr werevɜr ʃi went",
+      "word_cues": {
+        "fred": "卷舌近音 /r/：舌尖向后卷起但不碰上颚，不要读成 /l/。",
+        "followed": "舌边音 /l/：舌尖抵住上齿龈，尾音不要含糊吞掉。",
+        "mother": "咬舌浊音 /ð/：舌尖轻触上齿并振动声带，不要读成 /z/。",
+        "wherever": "前中元音 /e/：开口小于 /æ/，下巴放松。",
+        "went": "前中元音 /e/：开口小于 /æ/，下巴放松。"
+      },
+      "word_bank": [
+        "Fred",
+        "free",
+        "followed",
+        "my",
+        "mother",
+        "she",
+        "car",
+        "wherever",
+        "went"
+      ],
+      "focus_words": [
+        "followed",
+        "wherever",
+        "mother"
+      ]
+    },
+    {
+      "origin": "open_corpus",
+      "source_id": "tatoeba:3911255:5630424",
+      "license": "CC-BY-2.0-FR",
+      "attribution": "Tatoeba contributors (tatoeba.org)",
+      "review_status": "corpus_screened",
+      "ai_generated_flag": false,
+      "id": "dic_0057",
+      "chunk_ref": "tx_0638",
+      "en": "I won't give up on her.",
+      "zh_tap_only": "我不会向她屈服。",
+      "cefr_ref": "A1",
+      "domain": "general",
+      "audio_asset_id": null,
+      "ipa": "aɪ woʊnt gɪv əp ɑn hɜr",
+      "word_cues": {
+        "give": "短元音 /ɪ/：短促放松，不要拖成长音 /iː/。"
+      },
+      "word_bank": [
+        "I",
+        "there",
+        "up",
+        "were",
+        "her",
+        "on",
+        "won't",
+        "give"
+      ],
+      "focus_words": [
+        "won't",
+        "give",
+        "her"
+      ]
+    },
+    {
+      "origin": "open_corpus",
+      "source_id": "tatoeba:259030:819428",
+      "license": "CC-BY-2.0-FR",
+      "attribution": "Tatoeba contributors (tatoeba.org)",
+      "review_status": "corpus_screened",
+      "ai_generated_flag": false,
+      "id": "dic_0058",
+      "chunk_ref": "tx_0276",
+      "en": "I've lost my ticket.",
+      "zh_tap_only": "我把票弄丢了。",
+      "cefr_ref": "A1",
+      "domain": "travel",
+      "audio_asset_id": null,
+      "ipa": "aɪv lɔst maɪ tɪkət",
+      "word_cues": {
+        "i've": "唇齿音 /v/：上齿轻咬下唇并振动声带，不要读成 /w/。",
+        "lost": "舌边音 /l/：舌尖抵住上齿龈，尾音不要含糊吞掉。",
+        "ticket": "短元音 /ɪ/：短促放松，不要拖成长音 /iː/。"
+      },
+      "word_bank": [
+        "came",
+        "my",
+        "I've",
+        "buy",
+        "lost",
+        "ticket"
+      ],
+      "focus_words": [
+        "ticket",
+        "i've",
+        "lost"
+      ]
+    },
+    {
+      "origin": "open_corpus",
+      "source_id": "tatoeba:427916:427918",
+      "license": "CC-BY-2.0-FR",
+      "attribution": "Tatoeba contributors (tatoeba.org)",
+      "review_status": "corpus_screened",
+      "ai_generated_flag": false,
+      "id": "dic_0059",
+      "chunk_ref": "tx_0249",
+      "en": "We have a really good cook.",
+      "zh_tap_only": "我们有一位非常好的厨师。",
+      "cefr_ref": "A1",
+      "domain": "food",
+      "audio_asset_id": null,
+      "ipa": "wi hæv ə rɪli gʊd kʊk",
+      "word_cues": {
+        "really": "卷舌近音 /r/：舌尖向后卷起但不碰上颚，不要读成 /l/。",
+        "good": "短元音 /ʊ/：短促收圆，不要拖成长音 /uː/。",
+        "cook": "短元音 /ʊ/：短促收圆，不要拖成长音 /uː/。"
+      },
+      "word_bank": [
+        "have",
+        "We",
+        "cook",
+        "last",
+        "a",
+        "good",
+        "not",
+        "really"
+      ],
+      "focus_words": [
+        "really",
+        "cook",
+        "good"
+      ]
+    },
+    {
+      "origin": "open_corpus",
+      "source_id": "tatoeba:4495115:6128461",
+      "license": "CC-BY-2.0-FR",
+      "attribution": "Tatoeba contributors (tatoeba.org)",
+      "review_status": "corpus_screened",
+      "ai_generated_flag": false,
+      "id": "dic_0060",
+      "chunk_ref": "tx_0346",
+      "en": "Tom is happy here.",
+      "zh_tap_only": "汤姆在这里很高兴。",
+      "cefr_ref": "A1",
+      "domain": "social",
+      "audio_asset_id": null,
+      "ipa": "tɑm ɪz hæpi hir",
+      "word_cues": {
+        "happy": "前低元音 /æ/：口张大、舌位靠前，和 /e/ 区分开。"
+      },
+      "word_bank": [
+        "very",
+        "happy",
+        "Tom",
+        "is",
+        "much",
+        "here"
+      ],
+      "focus_words": [
+        "happy",
+        "here",
+        "tom"
+      ]
+    },
+    {
+      "origin": "open_corpus",
+      "source_id": "tatoeba:34546:836304",
+      "license": "CC-BY-2.0-FR",
+      "attribution": "Tatoeba contributors (tatoeba.org)",
+      "review_status": "corpus_screened",
+      "ai_generated_flag": false,
+      "id": "dic_0061",
+      "chunk_ref": "tx_0524",
+      "en": "Bill did not commit the crime.",
+      "zh_tap_only": "比尔没有犯罪。",
+      "cefr_ref": "A2",
+      "domain": "food",
+      "audio_asset_id": null,
+      "ipa": "bɪl dɪd nɑt kəmɪt ðə kraɪm",
+      "word_cues": {
+        "bill": "短元音 /ɪ/：短促放松，不要拖成长音 /iː/。",
+        "commit": "短元音 /ɪ/：短促放松，不要拖成长音 /iː/。",
+        "crime": "卷舌近音 /r/：舌尖向后卷起但不碰上颚，不要读成 /l/。"
+      },
+      "word_bank": [
+        "the",
+        "not",
+        "crime",
+        "Bill",
+        "commit",
+        "did",
+        "where",
+        "know"
+      ],
+      "focus_words": [
+        "commit",
+        "crime",
+        "bill"
+      ]
+    },
+    {
+      "origin": "open_corpus",
+      "source_id": "tatoeba:770166:770207",
+      "license": "CC-BY-2.0-FR",
+      "attribution": "Tatoeba contributors (tatoeba.org)",
+      "review_status": "corpus_screened",
+      "ai_generated_flag": false,
+      "id": "dic_0062",
+      "chunk_ref": "tx_0126",
+      "en": "My father cannot lift it up.",
+      "zh_tap_only": "我父亲无法抬起它。",
+      "cefr_ref": "A2",
+      "domain": "social",
+      "audio_asset_id": null,
+      "ipa": "maɪ fɑðɜr kænɑt lɪft ɪt əp",
+      "word_cues": {
+        "father": "咬舌浊音 /ð/：舌尖轻触上齿并振动声带，不要读成 /z/。",
+        "cannot": "前低元音 /æ/：口张大、舌位靠前，和 /e/ 区分开。",
+        "lift": "舌边音 /l/：舌尖抵住上齿龈，尾音不要含糊吞掉。"
+      },
+      "word_bank": [
+        "about",
+        "father",
+        "it",
+        "My",
+        "lift",
+        "up",
+        "she",
+        "cannot"
+      ],
+      "focus_words": [
+        "cannot",
+        "father",
+        "lift"
+      ]
+    },
+    {
+      "origin": "open_corpus",
+      "source_id": "tatoeba:34622:332431",
+      "license": "CC-BY-2.0-FR",
+      "attribution": "Tatoeba contributors (tatoeba.org)",
+      "review_status": "corpus_screened",
+      "ai_generated_flag": false,
+      "id": "dic_0063",
+      "chunk_ref": "tx_0605",
+      "en": "Something might have happened to her.",
+      "zh_tap_only": "她可能出什么事了。",
+      "cefr_ref": "A1",
+      "domain": "general",
+      "audio_asset_id": null,
+      "ipa": "səmθɪŋ maɪt hæv hæpənd tu hɜr",
+      "word_cues": {
+        "something": "咬舌清音 /θ/：舌尖轻放在上下齿之间送气，不要读成 /s/。",
+        "happened": "前低元音 /æ/：口张大、舌位靠前，和 /e/ 区分开。"
+      },
+      "word_bank": [
+        "her",
+        "talk",
+        "have",
+        "to",
+        "might",
+        "Something",
+        "last",
+        "happened"
+      ],
+      "focus_words": [
+        "something",
+        "happened",
+        "might"
+      ]
+    },
+    {
+      "origin": "open_corpus",
+      "source_id": "tatoeba:6090298:6678480",
+      "license": "CC-BY-2.0-FR",
+      "attribution": "Tatoeba contributors (tatoeba.org)",
+      "review_status": "corpus_screened",
+      "ai_generated_flag": false,
+      "id": "dic_0064",
+      "chunk_ref": "tx_0561",
+      "en": "Tom thought Mary would like doing that.",
+      "zh_tap_only": "汤姆以为玛丽会喜欢那么做。",
+      "cefr_ref": "A2",
+      "domain": "general",
+      "audio_asset_id": null,
+      "ipa": "tɑm θɔt meri wʊd laɪk duɪŋ ðæt",
+      "word_cues": {
+        "thought": "咬舌清音 /θ/：舌尖轻放在上下齿之间送气，不要读成 /s/。",
+        "mary": "前中元音 /e/：开口小于 /æ/，下巴放松。",
+        "like": "舌边音 /l/：舌尖抵住上齿龈，尾音不要含糊吞掉。",
+        "doing": "长元音 /uː/：双唇收圆前突，保持长度。"
+      },
+      "word_bank": [
+        "and",
+        "like",
+        "doing",
+        "that",
+        "tea",
+        "Tom",
+        "Mary",
+        "would",
+        "thought"
+      ],
+      "focus_words": [
+        "thought",
+        "doing",
+        "would"
+      ]
+    }
+  ]
+}

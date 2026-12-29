@@ -5,8 +5,8 @@
 | ID | 类别 | 需求 | 依据章节 | 模块 | 验收用例 | L1 门禁 |
 |---|---|---|---|---|---|---|
 | REQ-01 | C | 英文直连物体/情境，中文释义点选才可见 | 3、19.1 | `app/android/.../ui/` | UI 默认不渲染中文；点选后才加载 | 无 |
-| REQ-02 | C | 内容表达层 100% 自产、逐件溯源 | 1、2、25 | `content/`、`pipeline/` | `asset_manifest` 100% 有 `origin=self_authored` | 著作权自产抽检 |
-| REQ-03 | C | 示范/测试音频由开放许可模型构建期合成 | 2.4、25.2–25.3 | `pipeline/build_assets.py` | 每件带 `model_id/license_id/dual_label` | 许可白名单 + 双标识 |
+| REQ-02 | C | 内容主体采用白名单开源语料，逐件溯源与署名 | 1、2、25 | `content/`、`pipeline/` | `asset_manifest` 100% 有 `origin/source_id/license/attribution`，且许可在白名单内 | 逐件许可与署名抽检 |
+| REQ-03 | C | 示范音优先使用开放许可真人录音；无录音时由端侧语音即时合成 | 2.4、25.2–25.3 | `pipeline/build_open_corpus.py`、`ImportedVoiceSynthesizer` | 真人录音带 `license_id/attribution`；合成音带 `ai_generated_flag=true` 与模型标识 | 许可白名单 + 合成标识 |
 | REQ-04 | A | 端侧「听→说→本机比对→反馈」闭环 | 7.2、23.3 | `OnDeviceEval.kt` | 离线飞行模式完成会话 | 无云 ASR |
 | REQ-05 | A | 可理解度优先，禁 ASR 裸分对外展示 | 7.3、8.1 | `FeedbackRules` | 禁用词扫描通过 | 宣称口径 |
 | REQ-06 | A | 积极反馈引导投入度，E0–E4 / T1–T3 分层 | 17.0、17.5 | `feedback_rules.json` | 每条夸赞绑定本机证据 ID | 禁人格表扬 |

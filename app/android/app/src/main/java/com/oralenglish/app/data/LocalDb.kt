@@ -29,7 +29,7 @@ data class ImportedItem(
  */
 class LocalDb(context: Context) : SQLiteOpenHelper(context.applicationContext, "db_l_encrypted.sqlite", null, DB_VERSION) {
     companion object {
-        const val DB_VERSION = 3
+        const val DB_VERSION = 4
         const val ALIAS = "oralenglish_dbl_key"
         const val SNAPSHOT_FIELDS = 8
     }
@@ -81,8 +81,9 @@ class LocalDb(context: Context) : SQLiteOpenHelper(context.applicationContext, "
             if (oldVersion < 3 && !hasColumn(db, "session_result", "accuracy")) {
                 db.execSQL("ALTER TABLE session_result ADD COLUMN accuracy INTEGER")
             }
-            // Every statement in the schema is "IF NOT EXISTS": re-running creates v2 and v3
-            // tables (experiment_event, local_crash_record, imported_item) and leaves rows intact.
+            // Every statement in the schema is "IF NOT EXISTS": re-running creates the additive
+            // tables (experiment_event, local_crash_record, imported_item, course_progress)
+            // and leaves existing rows intact.
             onCreate(db)
         }
     }
@@ -150,6 +151,18 @@ class LocalDb(context: Context) : SQLiteOpenHelper(context.applicationContext, "
         val out = mutableListOf<String>()
         readableDatabase.rawQuery(
             "SELECT item_id FROM dsr_state WHERE due_at <= ? ORDER BY due_at ASC LIMIT ?",
+            arrayOf(now.toString(), limit.toString())
+        ).use { c ->
+            while (c.moveToNext()) out.add(c.getString(0))
+        }
+        return out
+    }
+
+    /** Due dictation cards only; they share dsr_state but never pollute speaking evidence bands. */
+    fun dueDictationIds(now: Long = System.currentTimeMillis(), limit: Int = 30): List<String> {
+        val out = mutableListOf<String>()
+        readableDatabase.rawQuery(
+            "SELECT item_id FROM dsr_state WHERE item_id LIKE 'dic_%' AND due_at <= ? ORDER BY due_at ASC LIMIT ?",
             arrayOf(now.toString(), limit.toString())
         ).use { c ->
             while (c.moveToNext()) out.add(c.getString(0))
@@ -458,6 +471,7 @@ class LocalDb(context: Context) : SQLiteOpenHelper(context.applicationContext, "
         db.execSQL("DELETE FROM sync_queue")
         db.execSQL("DELETE FROM identity")
         db.execSQL("DELETE FROM imported_item")
+        db.execSQL("DELETE FROM course_progress")
     }
     // ------------------------------------------------------------------ engagement over time
 
@@ -604,4 +618,22 @@ class LocalDb(context: Context) : SQLiteOpenHelper(context.applicationContext, "
     }
 
     fun purgeCrashRecords(before: Long): Int = writableDatabase.delete("local_crash_record", "occurred_at<?", arrayOf(before.toString()))
+
+    // ------------------------------------------------------------------ course progress (local only)
+
+    fun completeCourseStage(courseId: String, stageKey: String) {
+        writableDatabase.insertWithOnConflict("course_progress", null, ContentValues().apply {
+            put("course_id", courseId)
+            put("stage_key", stageKey)
+            put("completed_at", System.currentTimeMillis())
+        }, SQLiteDatabase.CONFLICT_REPLACE)
+    }
+
+    fun completedCourseStages(courseId: String): Set<String> {
+        val out = mutableSetOf<String>()
+        readableDatabase.rawQuery(
+            "SELECT stage_key FROM course_progress WHERE course_id=?", arrayOf(courseId)
+        ).use { c -> while (c.moveToNext()) out.add(c.getString(0)) }
+        return out
+    }
 }
