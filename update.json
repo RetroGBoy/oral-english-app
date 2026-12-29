@@ -1,0 +1,10 @@
+{
+  "version_name": "2.1.0-20261229.5",
+  "version_code": 2026122905,
+  "release_date": "2026-12-29",
+  "apk_url": "https://github.com/RetroGBoy/oral-english-app/releases/download/v2.1.0-20261229.5/OralEnglish_2.1.0-20261229.5.apk",
+  "sha256": "57849c0059c90c8a3eae6714a614b6c1459a136d2e1ed30b70aef77e859c27a8",
+  "size_bytes": 166567186,
+  "notes": "新增听写卡片与词卡复习、分龄双语小故事、四阶段本地课程路径；修复课程进度同步与声波视觉锤绘制；预置应用内 OTA 源",
+  "min_version_code": 0
+}
